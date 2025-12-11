@@ -1,0 +1,112 @@
+DROP TABLE IF EXISTS favorites;
+DROP TABLE IF EXISTS chat_messages;
+DROP TABLE IF EXISTS participations;
+DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL, -- "If a username is already taken..." [cite: 160]
+    password_hash VARCHAR(255) NOT NULL,  -- Secure storage for passwords
+    role VARCHAR(20) NOT NULL DEFAULT 'REGISTERED_USER' CHECK (role IN ('REGISTERED_USER', 'ADMIN')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE events (
+    id SERIAL PRIMARY KEY,
+    organizer_id INT NOT NULL,
+    title VARCHAR(100) NOT NULL,
+    description TEXT,
+    category VARCHAR(50) NOT NULL CHECK (category IN ('Sport', 'Social', 'Learning', 'Culture', 'Other')), -- Categories from SRS [cite: 91]
+    event_date TIMESTAMP NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    max_participants INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign Key: Links the event to the user who created it (Organizer)
+    CONSTRAINT fk_organizer FOREIGN KEY (organizer_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+
+
+CREATE TABLE participations (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    event_id INT NOT NULL,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign Keys
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
+    
+    -- Constraint: A user can only join a specific event once
+    CONSTRAINT unique_participation UNIQUE (user_id, event_id)
+);
+
+
+
+CREATE TABLE chat_messages (
+    id SERIAL PRIMARY KEY,
+    event_id INT NOT NULL,
+    sender_id INT NOT NULL,
+    message_text TEXT NOT NULL,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    -- Foreign Keys
+    CONSTRAINT fk_chat_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
+    CONSTRAINT fk_chat_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE favorites (
+    user_id INT NOT NULL,
+    event_id INT NOT NULL,
+    saved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    PRIMARY KEY (user_id, event_id), -- Composite PK prevents duplicate favorites
+    CONSTRAINT fk_fav_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    CONSTRAINT fk_fav_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
+);
+
+-- 1. Create Dummy USERS
+-- (We use fake strings for password_hash for now. In the real app, these will be long encrypted strings)
+INSERT INTO users (username, password_hash, role) VALUES 
+('admin_alice', 'secret_hash_123', 'ADMIN'),
+('bob_builder', 'secret_hash_456', 'REGISTERED_USER'),
+('charlie_runner', 'secret_hash_789', 'REGISTERED_USER'),
+('diana_dev', 'secret_hash_000', 'REGISTERED_USER');
+
+-- 2. Create Dummy EVENTS
+-- (Note: organizer_id numbers 1-4 correspond to the users above)
+INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants) VALUES 
+(1, 'Sunday Soccer League', 'Friendly match for beginners.', 'Sport', '2025-12-01 10:00:00', 'Central Park Field 3', 22),
+(2, 'Javascript Workshop', 'Learn the basics of Node.js', 'Learning', '2025-12-05 18:00:00', 'Tech Hub Room A', 15),
+(3, 'Jazz Night', 'Live music and chill vibes.', 'Culture', '2025-12-10 20:00:00', 'Blue Note Club', 50),
+(1, 'Morning Yoga', 'Start your day with zen.', 'Sport', '2025-12-02 07:00:00', 'Community Center', 10);
+
+-- 3. Create PARTICIPATIONS (Who joined what?)
+-- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
+INSERT INTO participations (user_id, event_id) VALUES 
+(3, 1), -- Charlie joins Soccer
+(4, 1), -- Diana joins Soccer
+(1, 2), -- Alice joins JS Workshop
+(4, 2); -- Diana joins JS Workshop
+
+-- 4. Create CHAT MESSAGES
+INSERT INTO chat_messages (event_id, sender_id, message_text) VALUES 
+(1, 3, 'Do we need to bring our own ball?'),     -- Charlie asks in Soccer event
+(1, 1, 'No, I will bring the equipment!'),      -- Alice (Organizer) replies
+(2, 4, 'Is this suitable for absolute beginners?'); -- Diana asks in JS Workshop
+
+-- 5. Create FAVORITES (Saved events)
+INSERT INTO favorites (user_id, event_id) VALUES 
+(2, 3), -- Bob favorited the Jazz Night
+(4, 1); -- Diana favorited the Soccer match
+SELECT 
+    u.username AS participant_name, 
+    e.title AS event_title, 
+    e.category, 
+    e.location 
+FROM participations p
+JOIN users u ON p.user_id = u.id
+JOIN events e ON p.event_id = e.id;
