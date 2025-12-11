@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub – Event Overview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+    header {
+      background-color: #222;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      padding: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .event-card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .event-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+    .event-meta {
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <div style="max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <h1>JoinApp</h1>
+      <p>Find and join events based on your interests!</p>
+    </div>
+    <div id="login-area">
+      <input
+        type="text"
+        id="username-input"
+        placeholder="Your name"
+        style="padding: 0.2rem 0.4rem;"
+      />
+      <button id="login-button">Login</button>
+      <span id="login-status" style="margin-left: 0.5rem; font-size: 0.85rem;"></span>
+    </div>
+  </div>
+</header>
+  <main>
+  <h2>Upcoming Events</h2>
+  <div id="event-list" class="event-list">
+    <!-- Events will be inserted here by JavaScript -->
+  </div>
+
+  <hr style="margin: 2rem 0;" />
+
+  <section>
+    <h2>Create Event</h2>
+    <p style="font-size: 0.9rem; color: #555;">
+      Only logged-in users can create new events.
+    </p>
+    <form id="create-event-form" style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 500px;">
+      <input type="text" id="event-title" placeholder="Title *" required />
+      <textarea id="event-description" placeholder="Description" rows="3"></textarea>
+
+      <select id="event-category">
+        <option value="SPORTS">Sports</option>
+        <option value="SOCIAL">Social</option>
+        <option value="LEARNING">Learning</option>
+        <option value="CULTURE">Culture</option>
+        <option value="OTHER">Other</option>
+      </select>
+
+      <input type="text" id="event-city" placeholder="City *" required />
+      <input type="text" id="event-address" placeholder="Address" />
+
+      <label style="font-size: 0.9rem;">
+        Start time *:
+        <input type="datetime-local" id="event-startTime" required />
+      </label>
+
+      <input type="number" id="event-maxParticipants" placeholder="Max participants (default 10)" min="1" />
+      <input type="number" id="event-price" placeholder="Price in € (0 = free)" min="0" step="0.5" />
+
+      <button type="submit">Create Event</button>
+    </form>
+  </section>
+</main>
+
+  <script src="index.js" defer></script>
+</body>
+</html>

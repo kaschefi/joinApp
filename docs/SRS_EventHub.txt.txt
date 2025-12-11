@@ -1,0 +1,428 @@
+1. Project Overview
+
+System Name (Working Title):
+
+EventHub (placeholder – ihr könnt später einen eigenen Namen wählen)
+
+Purpose:
+The system is a web application that allows users to discover, create and join local events (sports, social, learning, culture, etc.). It is inspired by the JUGAD football app but generalized to support all event types, not only football.
+
+Scope:
+
+Web-based application (desktop + mobile responsive)
+
+Users can:
+
+Find events in their city
+
+Filter by category (e.g. football, basketball, board games, parties, study group, language exchange)
+
+View event details and participants
+
+Join / leave events
+
+Create and manage their own events
+
+Communicate with participants (basic chat or comments)
+
+Optional / advanced:
+
+Ratings & reviews
+
+Favourite events/organisers
+
+Basic payment info or external ticket link (no full payment integration required)
+
+2. Stakeholders and User Roles
+2.1 Stakeholders
+
+End Users: People who want to discover and join events.
+
+Event Organisers: Users who create and manage events.
+
+Admin: Maintains the platform, handles reports and abuse.
+
+2.2 User Roles
+
+Guest (not logged in)
+
+Can browse events
+
+Can filter and search
+
+Can view event details
+
+Prompted to sign up when trying to join/create
+
+Registered User
+
+All guest permissions
+
+Create, edit and cancel own events
+
+Join and leave events
+
+See participant list
+
+Use event chat / comments
+
+Manage own profile
+
+Admin
+
+All registered user permissions
+
+Delete inappropriate events and messages
+
+Block or deactivate users
+
+View basic statistics (e.g. number of events, users)
+
+3. Overall System Description
+3.1 User Types and Characteristics
+
+Casual users, not necessarily tech-savvy.
+
+Often on mobile; interface must be simple and clean.
+
+Typical use case: “I want to play football tonight”, “We need 2 more people for a board game”, “We want to host a study session”.
+
+3.2 Assumptions and Dependencies
+
+Users have internet access and a modern browser.
+
+Map service available (e.g. Google Maps or OpenStreetMap).
+
+Email service for account verification and notifications.
+
+4. Functional Requirements
+
+Ich gebe dir die wichtigsten Features als Liste mit ID, Beschreibung und Priorität.
+
+4.1 User Registration & Authentication
+
+FR-1: User Registration (Must)
+
+The system shall allow users to create an account with:
+
+Name
+
+Email
+
+Password
+
+Optional: sign up with Google/other providers (Could).
+
+FR-2: User Login (Must)
+
+The system shall allow users to log in using email and password.
+
+FR-3: Password Management (Should)
+
+Password reset via email link.
+
+FR-4: User Profile (Should)
+
+Users can edit:
+
+Display name
+
+Profile picture (optional)
+
+Short bio
+
+Preferred event categories (e.g. sports, music, study)
+
+4.2 Event Browsing & Discovery
+
+FR-5: Event List View (Must)
+
+The system shall display a list of upcoming events with:
+
+Title
+
+Category (e.g. Football, Basketball, Party, Study Session)
+
+Date & time
+
+Location (city + short address)
+
+Number of participants / max spots
+
+Price info (e.g. “free”, “5 € per person”)
+
+FR-6: Filters & Search (Must)
+
+Users shall be able to filter events by:
+
+Category
+
+Date (today / this week / custom)
+
+City / location
+
+Free vs paid
+
+Users shall be able to search by keyword (event title, description).
+
+FR-7: Map View (Should)
+
+The system should provide a map view to display event locations.
+
+4.3 Event Details
+
+FR-8: Event Detail Page (Must)
+For each event, the system shall show:
+
+Event title and description
+
+Category (sports, social, learning, culture, etc.)
+
+Date and time
+
+Exact location (address + map pin)
+
+Number of spots (max participants)
+
+Current participants list (names, maybe avatars)
+
+Organiser information (name, profile link)
+
+Price information (if any)
+
+Equipment / “what to bring” (e.g. football, shoes, board games, laptop)
+
+Event rules or notes (e.g. “No smoking”, “Beginner friendly”)
+
+FR-9: Spots Left Indicator (Must)
+
+Show how many spots are left (e.g. “7/10 spots taken”).
+(An idea directly inspired by JUGAD’s “how many spots left” feature. 
+JUGAD
++1
+)
+
+4.4 Event Participation
+
+FR-10: Join Event (Must)
+
+Logged-in users can join an event if:
+
+There are free spots
+
+They are not already a participant
+
+FR-11: Leave Event (Must)
+
+Participants can leave an event before a configurable deadline (e.g. X hours before start).
+
+FR-12: Waiting List (Should)
+
+If an event is full, users can join a waiting list.
+
+When a spot becomes free, the first waiting user is notified and can join.
+
+FR-13: Guest Participation (Could)
+
+Option: allow “guest participation” via shareable link without full registration (inspired by JUGAD allowing guests to join sessions easily). 
+JUGAD
++1
+
+4.5 Event Creation & Management
+
+FR-14: Create Event (Must)
+
+The system shall allow registered users to create events by specifying:
+
+Title
+
+Category (select from list, e.g. Football, Volleyball, Party, Study, Language Exchange, Concert, Workshop, etc.)
+
+Date & time (start, optional end)
+
+Location (address, city; optional integration with map)
+
+Max participants
+
+Price (numeric + currency or “free”)
+
+Equipment needed / “who brings what” (for sports: ball, bibs; for board games: specific game; etc.)
+
+Event description (free text)
+
+Repeating event (weekly/bi-weekly) – optional (Could)
+
+FR-15: Edit / Cancel Event (Must)
+
+Organiser can:
+
+Edit event details (only future events or before a deadline)
+
+Cancel the event (all participants are notified)
+
+FR-16: Equipment Responsibility (Should)
+
+The organiser can assign responsibilities like “brings the ball” or “brings speakers” to specific participants (inspired by JUGAD’s “who brings the ball” idea). 
+JUGAD
+
+4.6 Communication & Social Features
+
+FR-17: Event Chat / Comments (Should)
+
+Each event has:
+
+A simple chat or comment section for participants and organiser.
+
+Users can ask questions (“Where exactly is the entrance?”).
+
+FR-18: Announcements (Should)
+
+Organiser can post pinned updates (e.g. “We moved the location”, “Bring indoor shoes”).
+
+FR-19: Social Sharing (Could)
+
+Share event via link / WhatsApp / Telegram / etc.
+
+4.7 Categories & General Events
+
+FR-20: Event Categories (Must)
+
+Predefined category list, e.g.:
+
+Sports: Football, Basketball, Volleyball, Running, Gym, Yoga…
+
+Social: Party, Pub Meetup, Board Games, Cinema…
+
+Learning: Study Group, Coding Session, Language Exchange…
+
+Culture: Concert, Exhibition, Museum Visit…
+
+Other: Custom category
+
+FR-21: Multi-Category Events (Could)
+
+Optionally allow multiple categories (e.g. “Football + Charity Event”).
+
+4.8 Ratings & Reviews (optional but nice)
+
+FR-22: Rate Event / Organiser (Could)
+
+After an event, users can:
+
+Rate the event (1–5 stars)
+
+Leave a short review
+
+Rating is shown on organiser profile and event type in the future.
+
+4.9 Notifications
+
+FR-23: Basic Email Notifications (Must)
+
+The system shall send email notifications for:
+
+Successful registration
+
+Event join / leave confirmations
+
+Event cancellation by organiser
+
+FR-24: Reminder Notification (Should)
+
+Optional reminder email X hours before event starts.
+
+FR-25: Advanced Notifications (Could)
+
+Browser or push notifications if later implemented as PWA.
+
+4.10 Administration
+
+FR-26: Admin Panel (Should)
+
+Admin can:
+
+View list of users and events
+
+Delete inappropriate events
+
+Block abusive users
+
+FR-27: Report Abuse (Should)
+
+Users can report an event or user to admins.
+
+5. Non-Functional Requirements
+
+NFR-1: Usability
+
+The UI must be simple, intuitive and mobile-friendly.
+
+Main flows (browse events, view details, join event) should be reachable within max. 3 clicks.
+
+NFR-2: Performance
+
+Event list should load within 2–3 seconds under normal conditions.
+
+Search and filter should respond quickly (ideally <1 second after request).
+
+NFR-3: Security
+
+Passwords must be hashed and never stored in plain text.
+
+Input validation to avoid SQL/NoSQL injection and XSS.
+
+NFR-4: Availability
+
+System should be available 24/7 except planned maintenance (for a student project, this can be “best effort”).
+
+NFR-5: Maintainability
+
+Code should be modular (separate frontend, backend, database layers).
+
+Clear documentation for setup and deployment.
+
+NFR-6: Localization (Should)
+
+Core UI texts should be separated so that German and English versions are possible later.
+
+6. Data Model (High Level)
+
+Ihr könnt das später noch als ER-Diagramm zeichnen – hier eine einfache Liste:
+
+User
+
+id, name, email, passwordHash, bio, avatarUrl, preferredCategories, role (user/admin)
+
+Event
+
+id, title, description, category, dateTimeStart, dateTimeEnd, city, address, latitude, longitude, maxParticipants, price, currency, organiserId (User), equipmentList, rules, createdAt, updatedAt
+
+Participation
+
+id, userId, eventId, status (joined, waiting_list, cancelled), createdAt
+
+ChatMessage
+
+id, eventId, userId, messageText, createdAt
+
+Rating (optional)
+
+id, eventId, userId, stars, comment, createdAt
+
+7. Suggested Tech Stack (optional, könnt ihr im SRS erwähnen)
+
+Frontend:
+
+HTML, CSS, JavaScript (oder React, falls erlaubt)
+
+Responsive design (Bootstrap oder Tailwind, falls ihr wollt)
+
+Backend:
+
+Node.js + Express (oder ein anderes Framework, das eure FH mag)
+
+REST API Endpoints für Events, Users, Participation, Chat
+
+Database:
+
+PostgreSQL oder MongoDB (oder sogar nur SQLite für ein Schulprojekt)
