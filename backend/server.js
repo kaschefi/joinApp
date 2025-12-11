@@ -4,6 +4,7 @@ const path = require('path');
 
 // --- CONFIGURATION ---
 const PORT = 3000;
+//const HOST = '0.0.0.0';
 
 // --- MIDDLEWARE ---
 // This allows the server to read JSON bodies (useful for your future POST requests)
