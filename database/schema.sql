@@ -6,12 +6,11 @@ DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(50) UNIQUE NOT NULL, -- "If a username is already taken..." [cite: 160]
+    username VARCHAR(50) NOT NULL, 
     password_hash VARCHAR(255) NOT NULL,  -- Secure storage for passwords
     role VARCHAR(20) NOT NULL DEFAULT 'REGISTERED_USER' CHECK (role IN ('REGISTERED_USER', 'ADMIN')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 
 CREATE TABLE events (
     id SERIAL PRIMARY KEY,
