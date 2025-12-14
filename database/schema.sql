@@ -6,11 +6,12 @@ DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(50) NOT NULL, 
+    username VARCHAR(50) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,  -- Secure storage for passwords
     role VARCHAR(20) NOT NULL DEFAULT 'REGISTERED_USER' CHECK (role IN ('REGISTERED_USER', 'ADMIN')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
 
 CREATE TABLE events (
     id SERIAL PRIMARY KEY,
@@ -21,6 +22,8 @@ CREATE TABLE events (
     event_date TIMESTAMP NOT NULL,
     location VARCHAR(255) NOT NULL,
     max_participants INT NOT NULL,
+	price INT NOT NULL DEFAULT 0,
+    duration INT NOT NULL DEFAULT 60,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     
     -- Foreign Key: Links the event to the user who created it (Organizer)
@@ -77,12 +80,11 @@ INSERT INTO users (username, password_hash, role) VALUES
 
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
-INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants) VALUES 
-(1, 'Sunday Soccer League', 'Friendly match for beginners.', 'Sport', '2025-12-01 10:00:00', 'Central Park Field 3', 22),
-(2, 'Javascript Workshop', 'Learn the basics of Node.js', 'Learning', '2025-12-05 18:00:00', 'Tech Hub Room A', 15),
-(3, 'Jazz Night', 'Live music and chill vibes.', 'Culture', '2025-12-10 20:00:00', 'Blue Note Club', 50),
-(1, 'Morning Yoga', 'Start your day with zen.', 'Sport', '2025-12-02 07:00:00', 'Community Center', 10);
-
+INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants, price, duration) VALUES 
+(1, 'Sunday Soccer League', 'Friendly match.', 'Sport', '2025-12-01 10:00:00', 'Central Park', 22, 5, 90),
+(2, 'Javascript Workshop', 'Node.js basics.', 'Learning', '2025-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
+(3, 'Jazz Night', 'Live music.', 'Culture', '2025-12-10 20:00:00', 'Blue Note', 50, 20, 180),
+(1, 'Morning Yoga', 'Zen start.', 'Sport', '2025-12-02 07:00:00', 'Community Center', 10, 10, 60);
 -- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
 INSERT INTO participations (user_id, event_id) VALUES 

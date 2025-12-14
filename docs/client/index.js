@@ -129,7 +129,7 @@ async function loadEvents() {
   listElement.textContent = 'Loading events...';
 
   try {
-    const response = await fetch('/api/events');
+    const response = await fetch('/events');
     if (!response.ok) {
       throw new Error('HTTP error ' + response.status);
     }
