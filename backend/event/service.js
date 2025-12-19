@@ -5,6 +5,9 @@ class EventService {
 
         return await eventRepository.findAll();
     }
+    async createEvent(eventData) {
+        return await eventRepository.create(eventData);
+    }
 }
 
 module.exports = new EventService();
