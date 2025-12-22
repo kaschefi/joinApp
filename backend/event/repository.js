@@ -78,6 +78,14 @@ class EventRepository {
     const result = await db.query(query, [userId, eventId]);
     return result.rowCount; // 0 = nichts gelöscht, 1 = Teilnahme entfernt
   }
+  // delete Event
+  async deleteEvent(eventId) {
+    const query = `
+      DELETE FROM events
+      WHERE id = $1
+    `;
+    await db.query(query, [eventId]);
+  }
 }
 
 module.exports = new EventRepository();

@@ -45,6 +45,15 @@ class EventService {
       throw error;
     }
   }
+  async deleteEvent(eventId) {
+    const event = await eventRepository.findById(eventId);
+    if (!event) {
+      const error = new Error('Event not found');
+      error.statusCode = 404;
+      throw error;
+    }
+    await eventRepository.deleteEvent(eventId);
+  }
 }
 
 module.exports = new EventService();
