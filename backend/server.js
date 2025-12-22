@@ -9,13 +9,7 @@ const userController = require('./user/controller');
 
 // --- CONFIGURATION ---
 const PORT = 3000;
-//const HOST = '0.0.0.0';
 
-/*app.use((req, res, next) => {
-    const time = new Date().toLocaleTimeString();
-    console.log(`[${time}] ${req.method} request to ${req.url} from ${req.ip}`);
-    next();
-});*/
 // --- MIDDLEWARE ---
 app.use(express.json());
 
