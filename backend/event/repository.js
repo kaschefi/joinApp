@@ -81,6 +81,7 @@ async function addParticipation(userId, eventId) {
   return rows[0];
 }
 
+  // Teilnahme wieder löschen (Cancel)
 async function removeParticipation(userId, eventId) {
   const sql = `
     DELETE FROM participations
@@ -88,8 +89,10 @@ async function removeParticipation(userId, eventId) {
     RETURNING id, user_id, event_id, joined_at;
   `;
   const { rows } = await db.query(sql, [userId, eventId]);
-  return rows[0] || null;
+  return rows[0] || null; // null = nichts gelöscht
 }
+
+
 
 module.exports = {
   findAll,

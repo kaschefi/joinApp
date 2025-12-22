@@ -173,6 +173,11 @@ function createEventCard(event) {
   cancelButton.style.marginTop = '0.5rem';
   cancelButton.style.marginLeft = '0.5rem';
 
+  const deleteButton = document.createElement('button');
+  deleteButton.textContent = 'Delete Event';
+  deleteButton.style.marginTop = '0.5rem';
+  deleteButton.style.marginLeft = '0.5rem';
+
   // Join-Logik
   joinButton.addEventListener('click', async () => {
     const user = getCurrentUser();
@@ -234,13 +239,46 @@ function createEventCard(event) {
       alert('Error while cancelling participation');
     }
   });
+  // Delete-Logik (Admin only)
+  deleteButton.addEventListener('click', async () => {
+    const user = getCurrentUser();
+
+    if (!user || user.role !== 'ADMIN') {
+      alert('You do not have permission to delete this event.');
+      return;
+    }
+
+    try {
+      const response = await fetch(`/events/${event.id}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId: user.id })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.error || 'Could not delete event');
+        return;
+      }
+
+      await loadEvents();
+    } catch (err) {
+      console.error(err);
+      alert('Error while deleting event');
+    }
+  });
 
   card.appendChild(title);
   card.appendChild(meta);
   card.appendChild(description);
   card.appendChild(joinButton);
   card.appendChild(cancelButton);
-
+  if (getCurrentUser()?.role === 'ADMIN') {
+    card.appendChild(deleteButton);
+  }
   return card;
 }
 

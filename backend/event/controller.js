@@ -47,5 +47,14 @@ router.post('/:id/cancel', async (req, res) => {
     return res.status(status).json({ error: error.message });
   }
 });
-
+router.delete('/:id', async (req, res) => {
+  const eventId = parseInt(req.params.id, 10);
+  try {
+    await eventService.deleteEvent(eventId);
+    return res.json({ message: 'Event deleted successfully' });
+  } catch (error) {
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message });
+  }
+});
 module.exports = router;
