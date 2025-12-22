@@ -27,9 +27,10 @@ function setCurrentUser(user) {
 function updateLoginUI() {
   const statusEl = document.getElementById('login-status');
   const usernameInput = document.getElementById('login-username');
+  const passwordInput = document.getElementById('login-password');
   const loginButton = document.getElementById('login-button');
 
-  if (!statusEl || !usernameInput || !loginButton) return;
+  if (!statusEl || !usernameInput || !passwordInput || !loginButton) return;
 
   const user = getCurrentUser();
 
@@ -37,42 +38,49 @@ function updateLoginUI() {
     statusEl.textContent = `Logged in as ${user.username} (${user.role})`;
     loginButton.textContent = 'Logout';
     usernameInput.style.display = 'none';
+    passwordInput.style.display = 'none';
+    passwordInput.value = '';
   } else {
     statusEl.textContent = '';
     loginButton.textContent = 'Login';
     usernameInput.style.display = 'inline-block';
+    passwordInput.style.display = 'inline-block';
   }
 }
 
 function setupLoginHandlers() {
   const loginButton = document.getElementById('login-button');
+  const signupButton = document.getElementById('signup-button');
   const usernameInput = document.getElementById('login-username');
+  const passwordInput = document.getElementById('login-password');
 
-  if (!loginButton || !usernameInput) return;
+  if (!loginButton || !signupButton || !usernameInput || !passwordInput) return;
 
+  // LOGIN / LOGOUT
   loginButton.addEventListener('click', async () => {
     const current = getCurrentUser();
 
     // Logout
     if (current) {
       setCurrentUser(null);
+      await loadEvents(); // reload events
       return;
     }
 
     // Login
     const username = usernameInput.value.trim();
-    if (!username) {
-      alert('Please enter a username.');
+    const password = passwordInput.value;
+
+    if (!username || !password) {
+      alert('Please enter username and password.');
       return;
     }
 
     try {
       const response = await fetch('/users/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ username })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
       });
 
       const data = await response.json();
@@ -82,14 +90,47 @@ function setupLoginHandlers() {
         return;
       }
 
-      // data = { id, username, role }
       setCurrentUser(data);
+      await loadEvents(); // reload events
     } catch (err) {
       console.error(err);
       alert('Error while logging in');
     }
   });
+
+  // SIGNUP
+  signupButton.addEventListener('click', async () => {
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!username || !password) {
+      alert('Please enter username and password.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/users/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.error || 'Signup failed');
+        return;
+      }
+
+      alert('Signup successful! You can now login.');
+      passwordInput.value = '';
+    } catch (err) {
+      console.error(err);
+      alert('Error while signing up');
+    }
+  });
 }
+
 
 // --- Event Cards ---
 
