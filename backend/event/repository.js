@@ -92,12 +92,19 @@ async function removeParticipation(userId, eventId) {
   return rows[0] || null; // null = nichts gelöscht
 }
 
-
+async function deleteEvent(eventId) {
+  const sql = `
+    DELETE FROM events
+    WHERE id = $1;
+  `;
+  await db.query(sql, [eventId]);
+}
 
 module.exports = {
   findAll,
   findById,
   countParticipants,
   addParticipation,
-  removeParticipation
+  removeParticipation,
+  deleteEvent
 };
