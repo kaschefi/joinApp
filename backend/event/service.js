@@ -23,9 +23,15 @@ class EventService {
     try {
       await eventRepository.addParticipation(userId, eventId);
     } catch (err) {
-      // z.B. UNIQUE(user_id, event_id) verletzt -> schon gejoint
-      const error = new Error('User already joined this event');
-      error.statusCode = 400;
+      // Optional: nur UNIQUE-Fehler als "already joined" behandeln
+      if (err && err.code === '23505') {
+        const error = new Error('User already joined this event');
+        error.statusCode = 400;
+        throw error;
+      }
+
+      const error = new Error('Could not join event');
+      error.statusCode = 500;
       throw error;
     }
   }
@@ -38,12 +44,14 @@ class EventService {
       throw error;
     }
 
-    const affected = await eventRepository.removeParticipation(userId, eventId);
-    if (affected === 0) {
+    const deletedRow = await eventRepository.removeParticipation(userId, eventId);
+    if (!deletedRow) {
       const error = new Error('User is not registered for this event');
       error.statusCode = 400;
       throw error;
     }
+
+    return deletedRow;
   }
   async deleteEvent(eventId) {
     const event = await eventRepository.findById(eventId);

@@ -4,10 +4,10 @@ DROP TABLE IF EXISTS participations;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS users;
 
-CREATE TABLE users (
+CCREATE TABLE users (
     id SERIAL PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,  -- Secure storage for passwords
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'REGISTERED_USER' CHECK (role IN ('REGISTERED_USER', 'ADMIN')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -73,10 +73,10 @@ CREATE TABLE favorites (
 -- 1. Create Dummy USERS
 -- (We use fake strings for password_hash for now. In the real app, these will be long encrypted strings)
 INSERT INTO users (username, password_hash, role) VALUES 
-('admin_alice', 'secret_hash_123', 'ADMIN'),
-('bob_builder', 'secret_hash_456', 'REGISTERED_USER'),
-('charlie_runner', 'secret_hash_789', 'REGISTERED_USER'),
-('diana_dev', 'secret_hash_000', 'REGISTERED_USER');
+('admin_alice', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'ADMIN'),
+('bob_builder', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER'),
+('charlie_runner', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER'),
+('diana_dev', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER');
 
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
