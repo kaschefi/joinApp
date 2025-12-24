@@ -12,6 +12,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.post('/', async (req, res) => {
+    try {
+        const eventData = req.body;
+        const newEvent = await eventService.createEvent(eventData);
+        res.status(201).json(newEvent);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
 // POST /events/:id/join  -> Event beitreten
 router.post('/:id/join', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
@@ -58,5 +68,23 @@ router.delete('/:id', async (req, res) => {
     const status = error.statusCode || 500;
     return res.status(status).json({ error: error.message });
   }
+});
+
+// GET /envents/:id/chatRoom -> chat history of the event 
+router.get('/:id/chatRoom', async (req, res) => {
+  try {
+    const chatHistory = await eventService.getChatHistory(req.params.id);
+    res.json(chatHistory);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+router.post('/:id/chatRoom', async (req, res) => {
+  try{
+
+  }
+  catch(error){}
+  res.status(501).json({ error: 'Not implemented' });
 });
 module.exports = router;

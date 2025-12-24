@@ -31,6 +31,23 @@ async function findAll() {
   return rows;
 }
 
+async function create(eventData) {
+        try {
+            const { title, description, category, event_date, location, max_participants, price, duration, organizer_id } = eventData;
+            const query = `
+            INSERT INTO events 
+                (title, description, category, event_date, location, max_participants, price, duration, organizer_id)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+            RETURNING *
+        `;
+            const values = [title, description, category, event_date, location, max_participants, price, duration, organizer_id];
+            const { rows } = await db.query(query, values);
+            return rows[0];
+        } catch (error) {
+            throw new Error(error);
+        }
+  }
+
 async function findById(eventId) {
   const sql = `
     SELECT
@@ -100,11 +117,24 @@ async function deleteEvent(eventId) {
   await db.query(sql, [eventId]);
 }
 
+async function getChatHistory(eventId){
+  const sql = `
+    SELECT c.id, c.event_id, c.user_id, u.username AS user_name, c.message, c.sent_at
+    FROM chat_messages c
+    JOIN users u ON u.id = c.user_id
+    WHERE c.event_id = $1
+    ORDER BY c.sent_at ASC;
+  `;
+  const { rows } = await db.query(sql, [eventId]);
+  return rows;
+}
 module.exports = {
   findAll,
+  create,
   findById,
   countParticipants,
   addParticipation,
   removeParticipation,
-  deleteEvent
+  deleteEvent,
+  getChatHistory
 };

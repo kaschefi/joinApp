@@ -5,6 +5,10 @@ class EventService {
     return await eventRepository.findAll();
   }
 
+  async createEvent(eventData) {
+    return await eventRepository.create(eventData);
+  }
+
   async joinEvent(eventId, userId) {
     const event = await eventRepository.findById(eventId);
     if (!event) {
@@ -61,6 +65,9 @@ class EventService {
       throw error;
     }
     await eventRepository.deleteEvent(eventId);
+  }
+  async getChatHistory(eventId){
+    return await eventRepository.getChatHistory(eventId);
   }
 }
 
