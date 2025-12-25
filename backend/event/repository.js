@@ -128,6 +128,15 @@ async function getChatHistory(eventId){
   const { rows } = await db.query(sql, [eventId]);
   return rows;
 }
+async function addNewMessage(message){
+  const sql = `
+    INSERT INTO chat_messages (event_id, user_id, message)
+    VALUES ($1, $2, $3)
+    RETURNING id, event_id, user_id, message, sent_at;
+  `;
+  const { rows } = await db.query(sql, [message.event_id, message.user_id, message.content]);
+  return rows[0];
+}
 module.exports = {
   findAll,
   create,
@@ -136,5 +145,6 @@ module.exports = {
   addParticipation,
   removeParticipation,
   deleteEvent,
-  getChatHistory
+  getChatHistory,
+  addNewMessage
 };

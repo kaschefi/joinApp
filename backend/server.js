@@ -15,10 +15,13 @@ const HOST = '0.0.0.0';
 app.use(express.json());
 
 // Statische Dateien (Frontend)
-const frontendPath = path.join(__dirname, '../frontend/homePage');
-app.use(express.static(frontendPath));
+// 1. Serve the 'homepage' folder as the default (Runs when you go to localhost:3000/)
+app.use(express.static(path.join(__dirname, '../frontend/homepage')));
 
+// 2. Serve the 'frontend' folder generally (Runs when you ask for /chatRoom/...)
+app.use(express.static(path.join(__dirname, '../frontend')));
 // Root: index.html schicken
+const frontendPath = path.join(__dirname, '../frontend/homepage');
 app.get('/', (req, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });

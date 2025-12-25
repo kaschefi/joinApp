@@ -70,7 +70,7 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// GET /envents/:id/chatRoom -> chat history of the event 
+// GET /events/:id/chatRoom -> chat history of the event 
 router.get('/:id/chatRoom', async (req, res) => {
   try {
     const chatHistory = await eventService.getChatHistory(req.params.id);
@@ -81,10 +81,12 @@ router.get('/:id/chatRoom', async (req, res) => {
 });
 
 router.post('/:id/chatRoom', async (req, res) => {
-  try{
-
-  }
-  catch(error){}
-  res.status(501).json({ error: 'Not implemented' });
+    try {
+        const message = req.body;
+        const newMessage = await eventService.addNewMessage(message);
+        res.status(201).json(newMessage);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 module.exports = router;

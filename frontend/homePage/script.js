@@ -177,7 +177,12 @@ function createEventCard(event) {
   deleteButton.textContent = 'Delete Event';
   deleteButton.style.marginTop = '0.5rem';
   deleteButton.style.marginLeft = '0.5rem';
-
+  
+  const chatButton = document.createElement('button');
+  chatButton.textContent = 'Chat Room';
+  chatButton.style.marginTop = '0.5rem';
+  chatButton.style.marginLeft = '0.5rem';
+  
   // Join-Logik
   joinButton.addEventListener('click', async () => {
     const user = getCurrentUser();
@@ -270,7 +275,9 @@ function createEventCard(event) {
       alert('Error while deleting event');
     }
   });
-
+  chatButton.addEventListener('click', () => {
+    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+  });
   card.appendChild(title);
   card.appendChild(meta);
   card.appendChild(description);
@@ -279,6 +286,7 @@ function createEventCard(event) {
   if (getCurrentUser()?.role === 'ADMIN') {
     card.appendChild(deleteButton);
   }
+  card.appendChild(chatButton);
   return card;
 }
 

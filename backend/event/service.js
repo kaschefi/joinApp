@@ -69,6 +69,14 @@ class EventService {
   async getChatHistory(eventId){
     return await eventRepository.getChatHistory(eventId);
   }
+  async addNewMessage(message){
+    if(!message.event_id || !message.user_id || !message.content){
+      const error = new Error('Missing required message fields');
+      error.statusCode = 400;
+      throw error;
+    }
+    return await eventRepository.addNewMessage(message);
+  }
 }
 
 module.exports = new EventService();
