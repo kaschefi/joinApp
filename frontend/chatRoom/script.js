@@ -1,4 +1,4 @@
-async function loadChatRoom(eventId){
+async function loadChatRoom(eventId) {
     const messagesArea = document.getElementById('messages-area');
     try {
         const response = await fetch(`/events/${eventId}/chatRoom`);
@@ -6,12 +6,15 @@ async function loadChatRoom(eventId){
         if (!response.ok) {
           throw new Error('HTTP error ' + response.status);
         }
-        const chatHistory = await response.json();
+        const messages = await response.json();
 
         messagesArea.textContent = '';
-        chatHistory.messages.forEach(message => {
+
+        messages.forEach(msg => {
             const messageElement = document.createElement('div');
-            messageElement.textContent = `${message.user}: ${message.text}`;
+        
+            messageElement.textContent = `${msg.user_name}: ${msg.message_text} (${new Date(msg.sent_at).toLocaleString()})`;
+            
             messagesArea.appendChild(messageElement);
         });
     } catch (err) {
@@ -19,3 +22,16 @@ async function loadChatRoom(eventId){
         messagesArea.textContent = 'Error loading chat history. Check console.';
     }
 }
+document.addEventListener('DOMContentLoaded', () => {
+    // Get the query string (e.g., "?eventId=1")
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const eventId = urlParams.get('eventId');
+
+    if (eventId) {
+        loadChatRoom(eventId);
+    } else {
+        console.error('No eventId found in URL');
+        document.getElementById('messages-area').textContent = 'No event selected.';
+    }
+});

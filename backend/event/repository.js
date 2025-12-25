@@ -119,9 +119,9 @@ async function deleteEvent(eventId) {
 
 async function getChatHistory(eventId){
   const sql = `
-    SELECT c.id, c.event_id, c.user_id, u.username AS user_name, c.message, c.sent_at
+    SELECT c.id, c.event_id, c.sender_id, u.username AS user_name, c.message_text, c.sent_at
     FROM chat_messages c
-    JOIN users u ON u.id = c.user_id
+    JOIN users u ON u.id = c.sender_id
     WHERE c.event_id = $1
     ORDER BY c.sent_at ASC;
   `;
@@ -130,9 +130,9 @@ async function getChatHistory(eventId){
 }
 async function addNewMessage(message){
   const sql = `
-    INSERT INTO chat_messages (event_id, user_id, message)
+    INSERT INTO chat_messages (event_id, sender_id, message_text)
     VALUES ($1, $2, $3)
-    RETURNING id, event_id, user_id, message, sent_at;
+    RETURNING id, event_id, sender_id, message_text, sent_at;
   `;
   const { rows } = await db.query(sql, [message.event_id, message.user_id, message.content]);
   return rows[0];
