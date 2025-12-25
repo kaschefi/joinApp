@@ -8,7 +8,7 @@ async function loadChatRoom(eventId) {
         }
         const messages = await response.json();
 
-        messagesArea.textContent = '';
+        messagesArea.innerHTML = '';
 
         messages.forEach(msg => {
             const messageElement = document.createElement('div');
@@ -17,21 +17,96 @@ async function loadChatRoom(eventId) {
             
             messagesArea.appendChild(messageElement);
         });
+        // Auto-scroll to bottom
+        messagesArea.scrollTop = messagesArea.scrollHeight;
     } catch (err) {
         console.error(err);
         messagesArea.textContent = 'Error loading chat history. Check console.';
     }
 }
+function getCurrentUser() {
+    const raw = localStorage.getItem('joinapp.currentUser');
+    if (!raw) return null;
+    try {
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
+async function sendMessage(eventId){
+    const messageInput = document.getElementById('message-input');
+    let messageText
+     try {
+      const response = await fetch(`/events/${eventId}/join`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId: user.id })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.error || 'Could not join event');
+        return;
+      }
+    } catch (error){
+        console.error(err);
+    }
+}
 document.addEventListener('DOMContentLoaded', () => {
-    // Get the query string (e.g., "?eventId=1")
-    const queryString = window.location.search;
-    const urlParams = new URLSearchParams(queryString);
+    // Parse Event ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
     const eventId = urlParams.get('eventId');
 
     if (eventId) {
         loadChatRoom(eventId);
     } else {
-        console.error('No eventId found in URL');
-        document.getElementById('messages-area').textContent = 'No event selected.';
+        document.getElementById('messages-area').textContent = 'Error: No Event ID provided.';
+        return;
     }
+
+    // Handle "Send" Button
+    const sendButton = document.getElementById('send-button');
+    const messageInput = document.getElementById('message-input');
+
+    sendButton.addEventListener('click', async () => {
+        const user = getCurrentUser();
+        const text = messageInput.value.trim();
+
+        if (!user) {
+            alert('You must be logged in to send a message.');
+            return;
+        }
+        if (!text) return; // Do nothing if empty
+
+        try {
+            const response = await fetch(`/events/${eventId}/chatRoom`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                // Send payload matching Service requirements (event_id, user_id, content)
+                body: JSON.stringify({
+                    event_id: eventId,
+                    user_id: user.id,
+                    content: text
+                })
+            });
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.error || 'Failed to send message');
+            }
+
+            // Clear input and reload chat
+            messageInput.value = '';
+            loadChatRoom(eventId);
+
+        } catch (err) {
+            console.error(err);
+            alert('Error sending message: ' + err.message);
+        }
+    });
 });
