@@ -1,4 +1,5 @@
 async function loadChatRoom(eventId) {
+    const currentUser = getCurrentUser();
     const messagesArea = document.getElementById('messages-area');
     try {
         const response = await fetch(`/events/${eventId}/chatRoom`);
@@ -11,14 +12,36 @@ async function loadChatRoom(eventId) {
         messagesArea.innerHTML = '';
 
         messages.forEach(msg => {
-            const messageElement = document.createElement('div');
-        
-            messageElement.textContent = `${msg.user_name}: ${msg.message_text} (${new Date(msg.sent_at).toLocaleString()})`;
+            const messageContainer = document.createElement('div');
+            const messageElement = document.createElement('div');            
+            const messageSender = document.createElement('div')
+            const messageText = document.createElement('div')
+            const messageTime = document.createElement('div')
             
-            messagesArea.appendChild(messageElement);
+            messageContainer.classList.add('message-container');
+            messageElement.classList.add('message-bubble');
+
+            if (msg.sender_id === currentUser.id){
+                messageElement.classList.add('own-message');
+                msg.user_name = 'Me';
+            }else{
+                messageElement.classList.add('other-message');
+            }
+
+            messageSender.textContent = msg.user_name;
+            messageText.textContent = msg.message_text;
+            messageTime.textContent = new Date(msg.sent_at).toLocaleString();
+
+            messageElement.appendChild(messageSender);
+            messageElement.appendChild(messageText);
+            messageElement.appendChild(messageTime);
+            messageContainer.appendChild(messageElement);
+            messagesArea.appendChild(messageContainer);
         });
         // Auto-scroll to bottom
-        messagesArea.scrollTop = messagesArea.scrollHeight;
+        setTimeout(() => {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }, 50);
     } catch (err) {
         console.error(err);
         messagesArea.textContent = 'Error loading chat history. Check console.';
@@ -31,28 +54,6 @@ function getCurrentUser() {
         return JSON.parse(raw);
     } catch {
         return null;
-    }
-}
-async function sendMessage(eventId){
-    const messageInput = document.getElementById('message-input');
-    let messageText
-     try {
-      const response = await fetch(`/events/${eventId}/join`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ userId: user.id })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        alert(data.error || 'Could not join event');
-        return;
-      }
-    } catch (error){
-        console.error(err);
     }
 }
 document.addEventListener('DOMContentLoaded', () => {

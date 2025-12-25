@@ -1,0 +1,38 @@
+#messages-area {
+    height: 80vh;       
+    overflow-y: auto;    
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.message-container{
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    margin: 0.5rem 0;
+}
+.message-bubble{
+    max-width: 50%;
+    padding: 0.5rem 1rem;
+}
+.own-message{
+    background-color: #dedede;
+    align-self: flex-end;
+    border-radius: 15px 15px 0 15px;
+}
+.other-message{
+    background-color: #989898;
+    align-self: flex-start;
+    border-radius: 15px 15px 15px 0;
+}
+#input-area{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
