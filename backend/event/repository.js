@@ -30,7 +30,6 @@ async function findAll() {
   const { rows } = await db.query(sql);
   return rows;
 }
-
 async function create(eventData) {
         try {
             const { title, description, category, event_date, location, max_participants, price, duration, organizer_id } = eventData;
@@ -46,7 +45,7 @@ async function create(eventData) {
         } catch (error) {
             throw new Error(error);
         }
-  }
+}
 
 async function findById(eventId) {
   const sql = `

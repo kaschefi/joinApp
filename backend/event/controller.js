@@ -21,7 +21,19 @@ router.post('/', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
-
+// GET /events/:id  -> a specific Event
+router.get('/:id', async (req, res) => {
+  const eventId = parseInt(req.params.id, 10);
+  try {
+    const event = await eventService.getEventById(eventId);
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+    return res.json(event);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });  
+  }
+});
 // POST /events/:id/join  -> Event beitreten
 router.post('/:id/join', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);

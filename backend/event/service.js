@@ -4,7 +4,9 @@ class EventService {
   async getAllEvents() {
     return await eventRepository.findAll();
   }
-
+  async getEventById(eventId) {
+    return await eventRepository.findById(eventId);
+  }
   async createEvent(eventData) {
     return await eventRepository.create(eventData);
   }

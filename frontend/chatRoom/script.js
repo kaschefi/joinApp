@@ -1,5 +1,18 @@
 async function loadChatRoom(eventId) {
     const currentUser = getCurrentUser();
+    const chatTitle = document.getElementById('chat-title');
+    chatTitle.textContent = `Chat Room`;
+    try {
+        const eventResponse = await fetch(`/events/${eventId}`);
+        if (!eventResponse.ok) {
+            throw new Error('HTTP error ' + eventResponse.status);
+        }
+        const eventData = await eventResponse.json();
+        chatTitle.textContent = `Chat Room - ${eventData.title}`;
+    } catch (err) {
+        console.error(err);
+    }
+
     const messagesArea = document.getElementById('messages-area');
     try {
         const response = await fetch(`/events/${eventId}/chatRoom`);
