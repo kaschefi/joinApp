@@ -1,5 +1,5 @@
+let isfirstload = true;// flag to check if its first load so it scrolls to bottom 
 async function loadChatRoom(eventId) {
-    const currentUser = getCurrentUser();
     const chatTitle = document.getElementById('chat-title');
     chatTitle.textContent = `Chat Room`;
     try {
@@ -12,7 +12,11 @@ async function loadChatRoom(eventId) {
     } catch (err) {
         console.error(err);
     }
-
+    await loadMessages(eventId);
+}
+async function loadMessages(eventId){
+    let lastCount = 0;
+    const currentUser = getCurrentUser();
     const messagesArea = document.getElementById('messages-area');
     try {
         const response = await fetch(`/events/${eventId}/chatRoom`);
@@ -21,7 +25,9 @@ async function loadChatRoom(eventId) {
           throw new Error('HTTP error ' + response.status);
         }
         const messages = await response.json();
-
+        //Only rebuild if there are actually new messages
+        if (messages.length === lastCount) return;
+        lastCount = messages.length;
         messagesArea.innerHTML = '';
 
         messages.forEach(msg => {
@@ -52,9 +58,11 @@ async function loadChatRoom(eventId) {
             messagesArea.appendChild(messageContainer);
         });
         // Auto-scroll to bottom
-        setTimeout(() => {
+        const isNearBottom = messagesArea.scrollHeight - messagesArea.scrollTop <= messagesArea.clientHeight + 100;
+        if (isfirstload||isNearBottom) {
             messagesArea.scrollTop = messagesArea.scrollHeight;
-        }, 50);
+            isfirstload = false;
+        }
     } catch (err) {
         console.error(err);
         messagesArea.textContent = 'Error loading chat history. Check console.';
@@ -76,6 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (eventId) {
         loadChatRoom(eventId);
+        setInterval(() => {
+            loadMessages(eventId);
+        }, 3000); // refresh every 3 seconds to get new messages
     } else {
         document.getElementById('messages-area').textContent = 'Error: No Event ID provided.';
         return;
