@@ -4,7 +4,7 @@ DROP TABLE IF EXISTS participations;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS users;
 
-CCREATE TABLE users (
+CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
@@ -97,7 +97,7 @@ INSERT INTO participations (user_id, event_id) VALUES
 INSERT INTO chat_messages (event_id, sender_id, message_text) VALUES 
 (1, 3, 'Do we need to bring our own ball?'),     -- Charlie asks in Soccer event
 (1, 1, 'No, I will bring the equipment!'),      -- Alice (Organizer) replies
-(2, 4, 'Is this suitable for absolute beginners?'); -- Diana asks in JS Workshop
+(2, 4, 'Is this suitable for absolute beginners?'), -- Diana asks in JS Workshop
 (3, 2, 'Looking forward to the Jazz Night!'); -- Bob in Jazz Night
 -- 5. Create FAVORITES (Saved events)
 INSERT INTO favorites (user_id, event_id) VALUES 
