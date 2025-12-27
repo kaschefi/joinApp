@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (response.ok) {
                 alert("Event erfolgreich erstellt!");
-                window.location.href = "index.html#events"; // Redirect to home
+                window.location.href = "/#events"; // Redirect to home
             } else {
                 const errorData = await response.json();
                 throw new Error(errorData.message || "Fehler beim Speichern.");
