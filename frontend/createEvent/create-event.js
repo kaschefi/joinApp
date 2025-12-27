@@ -34,12 +34,13 @@ document.addEventListener('DOMContentLoaded', () => {
             max_participants: parseInt(eventData.max_participants),
             price: parseInt(eventData.price) || 0,
             duration: parseInt(eventData.duration) || 60,
+            organizer_id: 1,
             // organizer_id would usually be handled by the backend session
         };
 
         try {
             // 3. API Call
-            const response = await fetch('/api/events', {
+            const response = await fetch('/events', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -72,4 +73,13 @@ function checkUserAuth() {
     // Replace this with your actual auth logic (e.g., checking localStorage or a cookie)
     // For now, we return true so you can test the UI
     return true; 
+}
+function getCurrentUser() {
+    const raw = localStorage.getItem('joinapp.currentUser');
+    if (!raw) return null;
+    try {
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
 }
