@@ -71,6 +71,20 @@ class UserService {
 
     return created; // {id, username, role}
   }
+
+  async getFavorites(userId) {
+    const favorites = await userRepository.findFavoritesByUserId(userId);
+    if (!favorites){
+      return [];
+    }else{
+      return favorites;
+    }
+  }
+
+  async setFavorite(userId, eventId){
+    const result = await userRepository.addFavorite(userId, eventId);
+    return result;
+  }
 }
 
 module.exports = new UserService();

@@ -29,4 +29,27 @@ router.post('/login', async (req, res) => {
   }
 });
 
+router.get('/:userId/favorites', async (req, res) => {
+  const { userId } = req.params;
+  try{
+    const favorites = await userService.getFavorites(userId);
+    return res.json(favorites);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});
+  }
+})
+
+router.post('/:userId/:eventId/favorites', async (req, res) => {
+  const { userId, eventId } = req.params;
+  try{
+  const result = await userService.setFavorite(userId, eventId);
+  return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});
+  }
+})
+
+
 module.exports = router;
