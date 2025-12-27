@@ -1,46 +1,153 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joinapp</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoinApp – Events entdecken</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-      <header>
-  <div style="max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
-    <div>
-      <h1>JoinApp</h1>
-      <p>Find and join events based on your interests!</p>
+
+<body id="top">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="navbar-container">
+
+      <a class="logo-link" href="index.html" aria-label="Go to homepage">
+        <span class="logo">
+          <img src="assets/logo.svg" alt="JoinApp Logo" />
+          <span class="logo-text">Join<span class="accent">App</span></span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#events">Events</a>
+        <a href="#categories">Kategorien</a>
+        <a href="#create">Event erstellen</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#">Login</a>
+        <a class="btn-primary" href="#">Registrieren</a>
+      </div>
+
     </div>
-    <div id="login-area">
-  <input
-    type="text"
-    id="login-username"
-    placeholder="Username"
-    style="padding: 0.2rem 0.4rem;"
-  />
-  <input
-    type="password"
-    id="login-password"
-    placeholder="Password"
-    style="padding: 0.2rem 0.4rem; margin-left: 0.3rem;"
-    />
-    <button id="login-button">Login</button>
+  </header>
 
-    <button id="signup-button" style="margin-left: 0.3rem;">Sign Up</button>
-
-    <span id="login-status" style="margin-left: 0.5rem; font-size: 0.85rem;"></span>
-    </div>
-  </div>
-</header>
-
+  <!-- ================= MAIN ================= -->
   <main>
-    <h2>Upcoming Events</h2>
-    <div id="event-list" class="event-list">
-        <!-- Events will be inserted here by JavaScript -->
-    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero">
+      <div class="hero-container">
+
+        <div class="hero-content">
+          <h1>
+            Finde Events.<br />
+            Triff Menschen.<br />
+            Erlebe mehr.
+          </h1>
+
+          <p>
+            Entdecke Events in deiner Nähe oder erstelle dein eigenes
+            und vernetze dich mit neuen Leuten.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn-primary" type="button">Events entdecken</button>
+            <button class="btn-accent" type="button">Event erstellen</button>
+          </div>
+
+          <div class="hero-search">
+            <input type="text" placeholder="Nach Events suchen..." />
+          </div>
+        </div>
+
+        <div class="hero-illustration">
+          <img src="assets/hero.png" alt="Hero Illustration" />
+        </div>
+
+      </div>
+
+      <a href="#events" class="scroll-down" aria-label="Zu Events scrollen">↓</a>
+    </section>
+
+   <!-- ========== CATEGORIES (CONTAINER) ========== -->
+    <section class="categories" id="categories">
+      <div class="container">
+        <h2 class="section-title">KATEGORIEN</h2>
+
+        <div class="category-grid">
+          <button class="cat" type="button" data-category="music">
+            <span class="cat-icon">
+              <img src="assets/music.svg" alt="" />
+            </span>
+            <span class="cat-label">Musik</span>
+          </button>
+
+          <button class="cat" type="button" data-category="sport">
+            <span class="cat-icon">
+              <img src="assets/sport.svg" alt="" />
+            </span>
+            <span class="cat-label">Sport</span>
+          </button>
+
+          <button class="cat" type="button" data-category="gaming">
+            <span class="cat-icon">
+              <img src="assets/gaming.svg" alt="" />
+            </span>
+            <span class="cat-label">Gaming</span>
+          </button>
+
+          <button class="cat" type="button" data-category="learning">
+            <span class="cat-icon">
+              <img src="assets/learn.svg" alt="" />
+            </span>
+            <span class="cat-label">Lernen</span>
+          </button>
+
+          <button class="cat" type="button" data-category="culture">
+            <span class="cat-icon">
+              <img src="assets/culture.svg" alt="" />
+            </span>
+            <span class="cat-label">Kunst &amp; Kultur</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EVENTS (CONTAINER) ========== -->
+    <section class="events" id="events">
+      <div class="container">
+        <h2 class="section-title">EVENTS</h2>
+
+        <div class="section-actions">
+          <a class="section-link" href="#events">Alle Events anzeigen →</a>
+        </div>
+
+        <div id="event-list" class="event-grid"></div>
+      </div>
+    </section>
+
+    <!-- ========== CTA (FULL WIDTH) ========== -->
+    <section class="cta" id="create">
+      <div class="cta-container">
+        <h2>Du hast eine Idee für ein Event?</h2>
+        <p>Erstelle dein eigenes Event und bring Leute zusammen.</p>
+        <button class="btn-accent" type="button">Jetzt Event erstellen</button>
+      </div>
+
+      <!-- Up Button -->
+      <a href="#top" class="scroll-up-fab" aria-label="Nach oben">↑</a>
+    </section>
+
   </main>
-    <script src="script.js"></script>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>© 2025 JoinApp</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
