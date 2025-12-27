@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             max_participants: parseInt(eventData.max_participants),
             price: parseInt(eventData.price) || 0,
             duration: parseInt(eventData.duration) || 60,
-            organizer_id: 1,
+            organizer_id: getCurrentUser().id,
             // organizer_id would usually be handled by the backend session
         };
 
