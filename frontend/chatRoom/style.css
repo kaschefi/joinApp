@@ -1,6 +1,7 @@
 #messages-area {
     height: 80vh;       
-    overflow-y: auto;    
+    overflow-y: auto;   
+    overflow-x: hidden; 
     border: 1px solid #ccc;
     padding: 10px;
     background-color: transparent;
