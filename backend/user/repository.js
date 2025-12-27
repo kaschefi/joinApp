@@ -46,6 +46,35 @@ class UserRepository {
       throw new Error('Database error: ' + error.message);
     }
   }
-}
 
+  async findFavoritesByUserId(userId){
+    try{
+    const query = `
+      SELECT e.* FROM events e
+      JOIN favorites f ON e.id = f.event_id
+      WHERE f.user_id = $1
+      ORDER BY f.saved_at DESC; -- Shows most recently favorited first
+    `;
+      const {rows} = await db.query(query, [userId]);
+      return rows;
+    }catch(error){
+      throw new Error('Database error: ' + error.message);  
+    }
+  }
+
+  async addFavorite(userId, eventId){
+    try{
+      const query = `
+        INSERT INTO favorites (user_id, event_id, saved_at)
+        VALUES ($1, $2, NOW())
+        ON CONFLICT (user_id, event_id) DO NOTHING
+        RETURNING *;
+      `;
+      const {rows} = await db.query(query, [userId, eventId]);
+      return rows[0];
+    }catch(error){
+      throw new Error('Database error: ' + error.message);
+    }
+  }
+}
 module.exports = new UserRepository();
