@@ -18,7 +18,7 @@ CREATE TABLE events (
     organizer_id INT NOT NULL,
     title VARCHAR(100) NOT NULL,
     description TEXT,
-    category VARCHAR(50) NOT NULL CHECK (category IN ('Sport', 'Music', 'Learning', 'Art & Culture', 'Gaming')), -- Categories from SRS [cite: 91]
+    category VARCHAR(50) NOT NULL CHECK (category IN ('Sport', 'MusiK', 'Lernen', 'Kunst & Kultur', 'Gaming')), -- Categories from SRS [cite: 91]
     event_date TIMESTAMP NOT NULL,
     location VARCHAR(255) NOT NULL,
     max_participants INT NOT NULL,
