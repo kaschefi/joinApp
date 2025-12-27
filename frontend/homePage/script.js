@@ -131,163 +131,196 @@ function setupLoginHandlers() {
   });
 }
 
+// --- Category → Icon mapping ---
+const CATEGORY_MAP = {
+  sport:    { label: 'Sport', icon: 'assets/sport.svg' },
+  music:    { label: 'Musik', icon: 'assets/music.svg' },
+  musik:    { label: 'Musik', icon: 'assets/music.svg' },
 
-// --- Event Cards ---
+  gaming:   { label: 'Gaming', icon: 'assets/gaming.svg' },
 
-// Function to build the Event Card
+  learning: { label: 'Lernen', icon: 'assets/learn.svg' },
+  lernen:   { label: 'Lernen', icon: 'assets/learn.svg' },
+
+  culture:  { label: 'Kunst & Kultur', icon: 'assets/culture.svg' },
+  'kunst & kultur': { label: 'Kunst & Kultur', icon: 'assets/culture.svg' }
+};
+
+
 function createEventCard(event) {
-  const card = document.createElement('div');
+  const rawCategory = String(event.category ?? '').trim().toLowerCase();
+
+  const category = CATEGORY_MAP[rawCategory] ?? {
+    label: rawCategory || 'Unbekannt',
+    icon: 'assets/music.svg'
+  };
+
+  const card = document.createElement('article');
   card.className = 'event-card';
 
-  const title = document.createElement('div');
+  /* ================= HEADER ================= */
+  const header = document.createElement('div');
+  header.className = 'event-media';
+
+  const favBtn = document.createElement('button');
+  favBtn.className = 'event-fav';
+  favBtn.type = 'button';
+  favBtn.setAttribute('aria-label', 'Favorit');
+
+  favBtn.innerHTML = `
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+    </svg>
+  `;
+
+  const favKey = `joinapp.fav.${event.id}`;
+  favBtn.classList.toggle('active', localStorage.getItem(favKey) === '1');
+
+  favBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const now = !(localStorage.getItem(favKey) === '1');
+    localStorage.setItem(favKey, now ? '1' : '0');
+    favBtn.classList.toggle('active', now);
+  });
+
+  const icon = document.createElement('img');
+  icon.className = 'event-cat-icon';
+  icon.src = category.icon;
+  icon.alt = category.label;
+
+  const badge = document.createElement('span');
+  badge.className = 'event-badge';
+  badge.textContent = category.label;
+
+  header.appendChild(favBtn);
+  header.appendChild(icon);
+  header.appendChild(badge);
+
+  /* ================= BODY ================= */
+  const body = document.createElement('div');
+  body.className = 'event-body';
+
+  const title = document.createElement('h3');
   title.className = 'event-title';
   title.textContent = event.title;
 
-  const meta = document.createElement('div');
+  const meta = document.createElement('ul');
   meta.className = 'event-meta';
 
-  const date = new Date(event.event_date);
-  const dateString = date.toLocaleString('de-AT', {
+  const date = new Date(event.event_date).toLocaleString('de-AT', {
     dateStyle: 'medium',
     timeStyle: 'short'
   });
 
   const currentParticipants = event.current_participants ?? 0;
 
-  meta.textContent =
-    `${event.category} | ${event.location} | ${dateString} | ` +
-    `Spots: ${currentParticipants}/${event.max_participants} | ` +
-    (event.price === 0 ? 'Free' : `${event.price} €`) +
-    ` | Duration: ${event.duration} min | ` +
-    `Organizer: ${event.organizer_name || 'Unknown'}`;
+  meta.innerHTML = `
+    <li class="meta-item">
+      <span class="meta-label">Datum</span>
+      <span class="meta-value">${date}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">Ort</span>
+      <span class="meta-value">${event.location}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">Teilnehmer</span>
+      <span class="meta-value">${currentParticipants}/${event.max_participants}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">Preis</span>
+      <span class="meta-value">${event.price === 0 ? 'Gratis' : `${event.price} €`}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">Dauer</span>
+      <span class="meta-value">${event.duration} min</span>
+    </li>
+  `;
 
   const description = document.createElement('p');
   description.textContent = event.description;
 
-  const joinButton = document.createElement('button');
-  joinButton.textContent = 'Join';
-  joinButton.style.marginTop = '0.5rem';
+  /* ================= ACTIONS ================= */
+    const actions = document.createElement('div');
+    actions.className = 'event-actions';
 
-  const cancelButton = document.createElement('button');
-  cancelButton.textContent = 'Cancel participation';
-  cancelButton.style.marginTop = '0.5rem';
-  cancelButton.style.marginLeft = '0.5rem';
+    const joinButton = document.createElement('button');
+    joinButton.className = 'btn-primary btn-join';
+    joinButton.type = 'button';
+    joinButton.textContent = 'Joinen';
 
-  const deleteButton = document.createElement('button');
-  deleteButton.textContent = 'Delete Event';
-  deleteButton.style.marginTop = '0.5rem';
-  deleteButton.style.marginLeft = '0.5rem';
-  
-  const chatButton = document.createElement('button');
-  chatButton.textContent = 'Chat Room';
-  chatButton.style.marginTop = '0.5rem';
-  chatButton.style.marginLeft = '0.5rem';
-  
-  // Join-Logik
-  joinButton.addEventListener('click', async () => {
-    const user = getCurrentUser();
-    if (!user) {
-      alert('Please login before joining an event.');
-      return;
-    }
+    const chatButton = document.createElement('button');
+    chatButton.type = 'button';
+    chatButton.textContent = 'Chat';
 
-    try {
+    joinButton.addEventListener('click', async () => {
+      const user = getCurrentUser();
+      if (!user) {
+        alert('Bitte melde dich an, um einem Event beizutreten.');
+        return;
+      }
+
       const response = await fetch(`/events/${event.id}/join`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.id })
       });
 
-      const data = await response.json();
+      if (response.ok) loadEvents();
+    });
 
-      if (!response.ok) {
-        alert(data.error || 'Could not join event');
-        return;
-      }
+    chatButton.addEventListener('click', () => {
+      window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+    });
 
-      await loadEvents();
-    } catch (err) {
-      console.error(err);
-      alert('Error while joining event');
-    }
-  });
+    /* ================= ASSEMBLE ================= */
+    actions.appendChild(joinButton);
 
-  // Cancel-Logik
-  cancelButton.addEventListener('click', async () => {
-    const user = getCurrentUser();
-    if (!user) {
-      alert('Please login before cancelling participation.');
-      return;
-    }
+    if (getCurrentUser()?.role === 'ADMIN') {
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'Delete';
 
-    try {
-      const response = await fetch(`/events/${event.id}/cancel`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ userId: user.id })
+      deleteButton.addEventListener('click', async () => {
+        const user = getCurrentUser();
+        if (!user || user.role !== 'ADMIN') {
+          alert('Du hast keine Berechtigung, dieses Event zu löschen.');
+          return;
+        }
+
+        const response = await fetch(`/events/${event.id}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id })
+        });
+
+        if (response.ok) loadEvents();
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        alert(data.error || 'Could not cancel participation');
-        return;
-      }
-
-      await loadEvents();
-    } catch (err) {
-      console.error(err);
-      alert('Error while cancelling participation');
-    }
-  });
-  // Delete-Logik (Admin only)
-  deleteButton.addEventListener('click', async () => {
-    const user = getCurrentUser();
-
-    if (!user || user.role !== 'ADMIN') {
-      alert('You do not have permission to delete this event.');
-      return;
+      actions.appendChild(deleteButton);
     }
 
-    try {
-      const response = await fetch(`/events/${event.id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ userId: user.id })
-      });
+    actions.appendChild(chatButton);
 
-      const data = await response.json();
 
-      if (!response.ok) {
-        alert(data.error || 'Could not delete event');
-        return;
-      }
+    body.appendChild(title);
+    body.appendChild(meta);
+    body.appendChild(description);
+    body.appendChild(actions);
 
-      await loadEvents();
-    } catch (err) {
-      console.error(err);
-      alert('Error while deleting event');
-    }
-  });
-  chatButton.addEventListener('click', () => {
-    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
-  });
-  card.appendChild(title);
-  card.appendChild(meta);
-  card.appendChild(description);
-  card.appendChild(joinButton);
-  card.appendChild(cancelButton);
-  if (getCurrentUser()?.role === 'ADMIN') {
-    card.appendChild(deleteButton);
-  }
-  card.appendChild(chatButton);
-  return card;
+    card.appendChild(header);
+    card.appendChild(body);
+
+    return card;
 }
 
 // Function to load events from Backend
