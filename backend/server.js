@@ -26,6 +26,14 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
+// Serve the assets inside createEvent folder under the /create-event path
+app.use('/create-event', express.static(path.join(__dirname, '../frontend/createEvent')));
+
+// Specific route to serve the create-event.html file
+app.get('/create-event', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/createEvent/create-event.html'));
+});
+
 // Routen
 // /users -> userController (Login)
 app.use('/users', userController);
