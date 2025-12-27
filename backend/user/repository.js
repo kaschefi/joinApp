@@ -61,7 +61,8 @@ class UserRepository {
       throw new Error('Database error: ' + error.message);  
     }
   }
-  async addFAvorite(userId, eventId){
+
+  async addFavorite(userId, eventId){
     try{
       const query = `
         INSERT INTO favorites (user_id, event_id, saved_at)
