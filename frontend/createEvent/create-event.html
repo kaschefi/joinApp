@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event erstellen – JoinApp</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/create-event/create-event.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <a class="logo-link" href="/">
+        <span class="logo">
+          <img src="/assets/logo.svg" alt="JoinApp Logo" />
+          <span class="logo-text">Join<span class="accent">App</span></span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#events">Events</a>
+        <a href="index.html#categories">Kategorien</a>
+        <a href="/create-event">Event erstellen</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="user-profile">Hallo, Organiser!</span>
+        <a class="btn-primary" href="#">Abmelden</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="create-event-section">
+      <div class="container form-card">
+        <div class="form-header">
+          <h1>Neues Event erstellen</h1>
+          <p>Fülle die Details aus, um dein Event zu veröffentlichen.</p>
+        </div>
+
+        <form action="/api/events" method="POST" class="event-form">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title">Titel des Events</label>
+              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required maxlength="100">
+            </div>
+            
+            <div class="form-group">
+              <label for="category">Kategorie</label>
+              <select id="category" name="category" required>
+                <option value="" disabled selected>Kategorie wählen</option>
+                <option value="Musik">Musik</option>
+                <option value="Sport">Sport</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Lernen">Lernen</option>
+                <option value="Kunst & Kultur">Kunst & Kultur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Beschreibung</label>
+            <textarea id="description" name="description" rows="4" placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event_date">Datum & Uhrzeit</label>
+              <input type="datetime-local" id="event_date" name="event_date" required>
+            </div>
+            <div class="form-group">
+              <label for="location">Ort</label>
+              <input type="text" id="location" name="location" placeholder="Straße, Stadt oder Location" required>
+            </div>
+          </div>
+
+          <div class="form-row triple">
+            <div class="form-group">
+              <label for="max_participants">Max. Teilnehmer</label>
+              <input type="number" id="max_participants" name="max_participants" min="1" placeholder="z.B. 10" required>
+            </div>
+            <div class="form-group">
+              <label for="price">Preis (in €)</label>
+              <input type="number" id="price" name="price" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="duration">Dauer (Minuten)</label>
+              <input type="number" id="duration" name="duration" min="15" step="15" value="60" required>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="button" class="btn-secondary" onclick="window.history.back()">Abbrechen</button>
+            <button type="submit" class="btn-accent">Event erstellen</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 JoinApp</p>
+  </footer>
+
+  <script src="/create-event/create-event.js"></script>
+
+</body>
+</html>
