@@ -82,8 +82,8 @@ INSERT INTO users (username, password_hash, role) VALUES
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
 INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants, price, duration) VALUES 
 (1, 'Sunday Soccer League', 'Friendly match.', 'Sport', '2025-12-01 10:00:00', 'Central Park', 22, 5, 90),
-(2, 'Javascript Workshop', 'Node.js basics.', 'Learning', '2025-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
-(3, 'Jazz Night', 'Live music.', 'Culture', '2025-12-10 20:00:00', 'Blue Note', 50, 20, 180),
+(2, 'Javascript Workshop', 'Node.js basics.', 'Lernen', '2025-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
+(3, 'Jazz Night', 'Live music.', 'Kunst & Kultur', '2025-12-10 20:00:00', 'Blue Note', 50, 20, 180),
 (1, 'Morning Yoga', 'Zen start.', 'Sport', '2025-12-02 07:00:00', 'Community Center', 10, 10, 60);
 -- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
