@@ -1,5 +1,7 @@
 let isfirstload = true;// flag to check if its first load so it scrolls to bottom 
+let lastCount = 0; // to track number of messages loaded
 async function loadChatRoom(eventId) {
+    lastCount = 0;
     const chatTitle = document.getElementById('chat-title');
     chatTitle.textContent = `Chat Room`;
     try {
@@ -15,7 +17,6 @@ async function loadChatRoom(eventId) {
     await loadMessages(eventId);
 }
 async function loadMessages(eventId){
-    let lastCount = 0;
     const currentUser = getCurrentUser();
     const messagesArea = document.getElementById('messages-area');
     try {
@@ -27,6 +28,7 @@ async function loadMessages(eventId){
         const messages = await response.json();
         //Only rebuild if there are actually new messages
         if (messages.length === lastCount) return;
+        const isNearBottom = messagesArea.scrollHeight - messagesArea.scrollTop <= messagesArea.clientHeight + 100;
         lastCount = messages.length;
         messagesArea.innerHTML = '';
 
@@ -58,8 +60,7 @@ async function loadMessages(eventId){
             messagesArea.appendChild(messageContainer);
         });
         // Auto-scroll to bottom
-        const isNearBottom = messagesArea.scrollHeight - messagesArea.scrollTop <= messagesArea.clientHeight + 100;
-        if (isfirstload||isNearBottom) {
+        if (isfirstload|| isNearBottom) {
             messagesArea.scrollTop = messagesArea.scrollHeight;
             isfirstload = false;
         }
@@ -96,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendButton = document.getElementById('send-button');
     const messageInput = document.getElementById('message-input');
 
-    sendButton.addEventListener('click', async () => {
+const sendMessage = async () => {
         const user = getCurrentUser();
         const text = messageInput.value.trim();
 
@@ -109,10 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await fetch(`/events/${eventId}/chatRoom`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                // Send payload matching Service requirements (event_id, user_id, content)
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     event_id: eventId,
                     user_id: user.id,
@@ -125,13 +123,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(data.error || 'Failed to send message');
             }
 
-            // Clear input and reload chat
+            // Clear input and reload chat immediately
             messageInput.value = '';
             loadChatRoom(eventId);
 
         } catch (err) {
             console.error(err);
             alert('Error sending message: ' + err.message);
+        }
+    };
+   
+    sendButton.addEventListener('click', sendMessage);
+
+    messageInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault(); // Prevents default form behavior
+            sendMessage();
         }
     });
 });
