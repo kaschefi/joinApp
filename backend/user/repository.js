@@ -76,5 +76,18 @@ class UserRepository {
       throw new Error('Database error: ' + error.message);
     }
   }
+  async removeFavorite(userId, eventId){
+    try{
+      const query = `
+        DELETE FROM favorites
+        WHERE user_id = $1 AND event_id = $2
+        RETURNING *;
+      `;
+      const {rows} = await db.query(query, [userId, eventId]);
+      return rows[0];
+    }catch(error){  
+      throw new Error('Database error: ' + error.message);
+    }
+  }
 }
 module.exports = new UserRepository();

@@ -180,14 +180,26 @@ function createEventCard(event) {
   const favKey = `joinapp.fav.${event.id}`;
   favBtn.classList.toggle('active', localStorage.getItem(favKey) === '1');
 
-  favBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const now = !(localStorage.getItem(favKey) === '1');
-    localStorage.setItem(favKey, now ? '1' : '0');
-    favBtn.classList.toggle('active', now);
-  });
-
+  favBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const user = getCurrentUser();
+    const isActive = favBtn.classList.contains('active');
+      try {
+        if (isActive) {
+          favBtn.classList.remove('active');
+          localStorage.setItem(favKey, '0'); 
+          await deletefavorite(event.id, user.id);
+        } else {
+          favBtn.classList.add('active');
+          localStorage.setItem(favKey, '1');
+          await addFavorite(event.id, user.id);
+        }
+      } catch (err) {
+        console.error('Failed to toggle favorite:', err);
+        alert('Something went wrong updating your favorites.');
+      }
+    });
   const icon = document.createElement('img');
   icon.className = 'event-cat-icon';
   icon.src = category.icon;
@@ -360,6 +372,29 @@ async function loadEvents() {
   }
 }
 
+async function addFavorite(eventId, userId) {
+  try{
+    const response = await fetch(`users/${userId}/${eventId}/favorites`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: userId, eventId: eventId })
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function deletefavorite(eventId, userId) {
+  try{
+    const response = await fetch(`users/${userId}/${eventId}/favorites`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: userId, eventId: eventId })
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
 // Start when page loads
 document.addEventListener('DOMContentLoaded', () => {
   setupLoginHandlers();

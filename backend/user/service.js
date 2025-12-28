@@ -85,6 +85,10 @@ class UserService {
     const result = await userRepository.addFavorite(userId, eventId);
     return result;
   }
+  async deleteFavorite(userId, eventId){
+    const result = await userRepository.removeFavorite(userId, eventId);
+    return result;
+  }
 }
 
 module.exports = new UserService();

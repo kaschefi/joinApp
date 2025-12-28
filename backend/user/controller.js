@@ -50,6 +50,15 @@ router.post('/:userId/:eventId/favorites', async (req, res) => {
     return res.status(status).json({ error: error.message});
   }
 })
-
+router.delete('/:userId/:eventId/favorites', async (req, res) => {
+  const { userId, eventId } = req.params;
+  try{
+  const result = await userService.deleteFavorite(userId, eventId);
+  return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});
+  }
+})
 
 module.exports = router;
