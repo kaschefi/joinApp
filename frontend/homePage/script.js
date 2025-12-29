@@ -57,17 +57,21 @@ function setupLoginHandlers() {
   if (!loginButton || !signupButton || !usernameInput || !passwordInput) return;
 
   // LOGIN / LOGOUT
-  loginButton.addEventListener('click', async () => {
+  loginButton.addEventListener('click', async (e) => {
     const current = getCurrentUser();
 
     // Logout
     if (current) {
+      e.preventDefault();
       setCurrentUser(null);
       await loadEvents(); // reload events
       return;
     }
 
     // Login
+    // Redirecting to /login
+    return; 
+
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
 
@@ -100,6 +104,10 @@ function setupLoginHandlers() {
 
   // SIGNUP
   signupButton.addEventListener('click', async () => {
+
+    // Redirecting to /login?mode=signup
+    return;
+    
     const username = usernameInput.value.trim();
     const password = passwordInput.value;
 

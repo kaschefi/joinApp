@@ -7,6 +7,7 @@ const errorBox = document.getElementById('error-message');
 const passwordInput = document.getElementById('password');
 const togglePasswordBtn = document.getElementById('toggle-password');
 const eyeIcon = document.getElementById('eye-icon');
+const STORAGE_KEY_USER = 'joinapp.currentUser';
 
 let isLoginMode = true;
 
@@ -87,7 +88,7 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem('joinapp.currentUser', JSON.stringify(data));
+            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
             window.location.href = '/'; 
         } else {
             showError(data.error || "Ein Fehler ist aufgetreten.");
@@ -98,7 +99,7 @@ authForm.addEventListener('submit', async (e) => {
     }
 });
 
-// Definiere die Pfade zu deinen SVG-Dateien
+// Handle show/hide password
 const iconShow = "/assets/icons/eye-show.svg";
 const iconHide = "/assets/icons/eye-hide.svg";
 
@@ -107,3 +108,11 @@ togglePasswordBtn.addEventListener('click', () => {
     passwordInput.type = isPassword ? 'text' : 'password';
     eyeIcon.src = isPassword ? iconHide : iconShow;
 });
+
+// Handle back button
+const backButton = document.getElementById('back-btn');
+if (backButton) {
+    backButton.addEventListener('click', () => {
+        window.location.href = '/';
+    });
+}

@@ -55,6 +55,11 @@ button{font:inherit;cursor:pointer}
 }
 .nav-actions a:hover{background:rgba(255,255,255,.08)}
 
+/* Hide "Registrieren" button when logged in */
+#login-status:not(:empty) ~ #signup-button {
+    display: none;
+}
+
 /* ============ BUTTONS ============ */
 .btn-primary,.btn-accent{
   border:none;border-radius:14px;padding:12px 18px;

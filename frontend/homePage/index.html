@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,10 +28,16 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="/login">Login</a>
-        <a href="/login?mode=signup" class="btn-primary">Registrieren</a>
-      </div>
+        <span id="login-status"></span>
 
+        <div style="display: none;">
+          <input type="text" id="login-username">
+          <input type="password" id="login-password">
+        </div>
+
+        <a href="/login" id="login-button">Login</a>
+        <a href="/login?mode=signup" id="signup-button" class="btn-primary">Registrieren</a>
+      </div>
     </div>
   </header>
 
@@ -72,7 +79,7 @@
       <a href="#events" class="scroll-down" aria-label="Zu Events scrollen">↓</a>
     </section>
 
-   <!-- ========== CATEGORIES (CONTAINER) ========== -->
+    <!-- ========== CATEGORIES (CONTAINER) ========== -->
     <section class="categories" id="categories">
       <div class="container">
         <h2 class="section-title">KATEGORIEN</h2>
@@ -119,12 +126,12 @@
     <!-- ========== EVENTS (CONTAINER) ========== -->
     <section class="events" id="events">
       <div class="container">
-        
+
         <div class="section-header">
           <h2 class="section-title">EVENTS</h2>
           <a class="section-link" href="#events">Alle Events anzeigen →</a>
         </div>
-        
+
         <div id="event-list" class="event-grid"></div>
       </div>
     </section>
@@ -150,4 +157,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
