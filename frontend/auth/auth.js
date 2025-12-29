@@ -4,7 +4,6 @@ const authSubtitle = document.getElementById('auth-subtitle');
 const submitBtn = document.getElementById('submit-btn');
 const toggleText = document.getElementById('toggle-text');
 const errorBox = document.getElementById('error-message');
-
 let isLoginMode = true;
 
 // Error Function
@@ -63,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // 4. Form Submission
 authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-
     // Hide the old error message before each new attempt
     if (errorBox) errorBox.style.display = 'none';
 
@@ -81,7 +79,7 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem('user', JSON.stringify(data));
+            localStorage.setItem('joinapp.currentUser', JSON.stringify(data));
             window.location.href = '/'; 
         } else {
             // HIER: alert ersetzt durch showError
