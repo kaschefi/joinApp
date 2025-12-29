@@ -1,38 +1,60 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event erstellen – JoinApp</title>
+  <title>JoinApp - Event erstellen</title>
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/create-event/create-event.css" />
 </head>
 
 <body>
 
-  <header class="navbar">
+    <header class="navbar">
     <div class="navbar-container">
-      <a class="logo-link" href="/">
+
+      <a class="logo-link" href="/" aria-label="Go to homepage">
         <span class="logo">
-          <img src="/assets/logo.svg" alt="JoinApp Logo" />
+          <img src="../homePage/assets/logo.svg" alt="JoinApp Logo" />
           <span class="logo-text">Join<span class="accent">App</span></span>
         </span>
       </a>
 
       <nav class="nav-links">
-        <a href="index.html#events">Events</a>
-        <a href="index.html#categories">Kategorien</a>
+        <a href="#events">Events</a>
+        <a href="#categories">Kategorien</a>
         <a href="/create-event">Event erstellen</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="user-profile">Hallo, Organiser!</span>
-        <a class="btn-primary" href="#">Abmelden</a>
+        <span id="login-status"></span>
+
+        <div style="display: none;">
+          <input type="text" id="login-username">
+          <input type="password" id="login-password">
+        </div>
+
+        <a href="/login" id="login-button">Login</a>
+        <a href="/login?mode=signup" id="signup-button" class="btn-primary">Registrieren</a>
       </div>
     </div>
   </header>
 
   <main>
+    <div id="auth-error-banner" class="error-banner" style="display: none;">
+      <div class="banner-content">
+        <p id="error-text">Du musst eingeloggt sein, um ein Event zu erstellen.</p>
+        <div class="banner-actions">
+          <a href="/" class="back-btn">Zurück</a>
+          <a href="/login" class="btn-accent">Login</a>
+        </div>
+        <div class="auth-footer">
+            <p>Noch kein Konto? <a href="/login?mode=signup">Jetzt registrieren</a></p>
+        </div>
+      </div>
+    </div>
+
     <section class="create-event-section">
       <div class="container form-card">
         <div class="form-header">
@@ -41,13 +63,14 @@
         </div>
 
         <form action="/api/events" method="POST" class="event-form">
-          
+
           <div class="form-row">
             <div class="form-group">
               <label for="title">Titel des Events</label>
-              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required maxlength="100">
+              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required
+                maxlength="100">
             </div>
-            
+
             <div class="form-group">
               <label for="category">Kategorie</label>
               <select id="category" name="category" required>
@@ -63,7 +86,8 @@
 
           <div class="form-group">
             <label for="description">Beschreibung</label>
-            <textarea id="description" name="description" rows="4" placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
+            <textarea id="description" name="description" rows="4"
+              placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
           </div>
 
           <div class="form-row">
@@ -108,4 +132,5 @@
   <script src="/create-event/create-event.js"></script>
 
 </body>
+
 </html>

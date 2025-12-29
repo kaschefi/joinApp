@@ -1,12 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const eventForm = document.querySelector('.event-form');
-    
-    // 1. Access Control Check (Prototype Logic)
-    // In a real app, this would check a JWT token or a session cookie
-    const isLoggedIn = checkUserAuth(); 
-    if (!isLoggedIn) {
-        alert("Bitte logge dich ein, um ein Event zu erstellen.");
-        window.location.href = "login.html"; // Redirect to login
+    const eventContainer = document.querySelector('.event-creation-section') || document.querySelector('.event-form').parentElement;
+    const errorBanner = document.getElementById('auth-error-banner');
+
+    // 1. Access Control Check
+    const user = getCurrentUser();
+
+    // Update Navbar UI
+    updateLoginUI(user);
+
+    if (!user) {
+        // Hide event creation form
+        if (eventContainer) {
+            eventContainer.style.display = 'none';
+        }
+
+        // Display banner
+        if (errorBanner) {
+            errorBanner.style.display = 'block';
+
+            document.body.style.overflow = 'hidden';
+            document.body.style.height = '100vh';
+        }
         return;
     }
 
@@ -66,14 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-/**
- * Mock function to simulate authentication check
- */
-function checkUserAuth() {
-    // Replace this with your actual auth logic (e.g., checking localStorage or a cookie)
-    // For now, we return true so you can test the UI
-    return true; 
-}
 function getCurrentUser() {
     const raw = localStorage.getItem('joinapp.currentUser');
     if (!raw) return null;
@@ -82,4 +88,37 @@ function getCurrentUser() {
     } catch {
         return null;
     }
+}
+
+function updateLoginUI() {
+    const statusEl = document.getElementById('login-status');
+    const usernameInput = document.getElementById('login-username');
+    const passwordInput = document.getElementById('login-password');
+    const loginButton = document.getElementById('login-button');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    if (!statusEl || !usernameInput || !passwordInput || !loginButton) return;
+
+    const user = getCurrentUser();
+
+    if (user) {
+        statusEl.textContent = `Logged in as ${user.username} (${user.role})`;
+        loginButton.textContent = 'Logout';
+        usernameInput.style.display = 'none';
+        passwordInput.style.display = 'none';
+        passwordInput.value = '';
+
+    } else {
+        statusEl.textContent = '';
+        loginButton.textContent = 'Login';
+        usernameInput.style.display = 'inline-block';
+        passwordInput.style.display = 'inline-block';
+    }
+}
+
+function handleLogout() {
+    localStorage.removeItem('joinapp.currentUser');
+
+    // Zurück zur Startseite
+    window.location.href = "/";
 }
