@@ -131,7 +131,99 @@
     margin-right: 10px;
 }
 
-/* Footer Buttons */
+/* Auth Error Banner */
+#auth-error-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    /* Card Styling */
+    width: 90%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    border: 1px solid #f3f4f6;
+    text-align: center;
+}
+
+.banner-content img {
+    width: 48px;
+    margin-bottom: 16px;
+}
+
+.banner-content p {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 24px;
+}
+
+/* Button group in banner */
+.banner-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Back Button in banner */
+.back-btn {
+    border-radius: 14px;
+    padding: 12px 18px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background: #fafafa;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 14px;
+    
+    color: #374151;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.back-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0,0,0,.08);
+}
+
+.back-btn:active {
+  transform: translateY(0);
+}
+
+/* Error message */
+#error-text {
+    color: #dc2626;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* Auth Footer */
+.auth-footer {
+    color: var(--muted);
+}
+
+.auth-footer p {
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: var(--purple);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Form Footer */
 .form-footer {
     margin-top: 20px;
     display: flex;
