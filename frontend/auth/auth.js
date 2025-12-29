@@ -4,6 +4,9 @@ const authSubtitle = document.getElementById('auth-subtitle');
 const submitBtn = document.getElementById('submit-btn');
 const toggleText = document.getElementById('toggle-text');
 const errorBox = document.getElementById('error-message');
+const passwordInput = document.getElementById('password');
+const togglePasswordBtn = document.getElementById('toggle-password');
+const eyeIcon = document.getElementById('eye-icon');
 
 let isLoginMode = true;
 
@@ -25,6 +28,10 @@ function toggleAuthMode() {
     if (errorBox) {
         errorBox.style.display = 'none';
     }
+
+    // Reset eye icon
+    passwordInput.type = 'password';
+    eyeIcon.src = "/assets/icons/eye-show.svg";
 
     // Clear fields
     document.getElementById('username').value = '';
@@ -81,15 +88,23 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem('user', JSON.stringify(data));
+            localStorage.setItem('joinapp.currentUser', JSON.stringify(data));
             window.location.href = '/'; 
         } else {
-            // HIER: alert ersetzt durch showError
             showError(data.error || "Ein Fehler ist aufgetreten.");
         }
     } catch (error) {
         console.error("Auth error:", error);
-        // HIER: alert ersetzt durch showError
         showError("Server nicht erreichbar. Bitte versuche es später erneut.");
     }
+});
+
+// Definiere die Pfade zu deinen SVG-Dateien
+const iconShow = "/assets/icons/eye-show.svg";
+const iconHide = "/assets/icons/eye-hide.svg";
+
+togglePasswordBtn.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    eyeIcon.src = isPassword ? iconHide : iconShow;
 });
