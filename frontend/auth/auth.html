@@ -31,7 +31,12 @@
                 </div>
                 <div class="form-group">
                     <label for="password">Passwort</label>
-                    <input type="password" id="password" required>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <button type="button" id="toggle-password" class="eye-btn">
+                            <img src="/assets/icons/eye-show.svg" id="eye-icon" alt="Passwort zeigen">
+                        </button>
+                    </div>
                 </div>
                 <button type="submit" class="btn-accent" id="submit-btn">Einloggen</button>
                 <div id="error-message" class="error-box" style="display: none;"></div>
