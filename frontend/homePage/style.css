@@ -46,9 +46,9 @@ button{font:inherit;cursor:pointer}
 .nav-links{display:flex;gap:18px;align-items:center}
 .nav-links a{color:rgba(255,255,255,.92);font-weight:600;padding:8px 10px;border-radius:12px}
 .nav-links a:hover{background:rgba(255,255,255,.08)}
-.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-actions{display:flex;gap:12px;align-items:center}
 
-/* Login/Register/Logout links */
+/* Links (Login/Register/Logout) */
 .nav-actions a{
   color:#fff;font-weight:700;
   padding:10px 14px;border-radius:14px;
@@ -57,24 +57,20 @@ button{font:inherit;cursor:pointer}
 }
 .nav-actions a:hover{background:rgba(255,255,255,.08)}
 
-/* Hallo, USER */
+/* Hallo Text OHNE Umrandung */
 .user-profile{
-  color: rgba(255,255,255,.92);
-  font-weight: 700;
-  padding: 0;
-  margin-right: 10px;
-
-  background: transparent;
-  border: none;
-  border-radius: 0;
-
-  display: inline;
-  box-shadow: none;
+  color:#fff;
+  font-weight:800;
+  padding:0;              /* wichtig */
+  border:none;            /* wichtig */
+  background:transparent; /* wichtig */
+  margin-right:6px;
+  white-space:nowrap;
 }
 
-/* make Logout look like the others */
+/* Logout soll wie Button aussehen, aber ohne lila "btn-primary" */
 #logout-link{
-  border:1px solid rgba(255,255,255,.35);
+  display:none; /* wird per JS gesetzt */
 }
 
 /* ============ BUTTONS ============ */
@@ -86,27 +82,6 @@ button{font:inherit;cursor:pointer}
 .btn-primary:hover{transform:translateY(-1px);background:#5b21b6}
 .btn-accent{background:var(--lime);color:#1f2937;box-shadow:0 10px 22px rgba(163,230,53,.22)}
 .btn-accent:hover{transform:translateY(-1px);background:#84cc16}
-
-/* Secondary action button inside cards (Canceln) */
-.btn-secondary-action{
-  width: 100%;
-  height: 44px;
-  border-radius: 14px;
-  border: 1.5px solid #e5e7eb;
-  background: #fafafa;
-  font-size: 15px;
-  font-weight: 800;
-  color: #374151;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,.06);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
-}
-.btn-secondary-action:hover{
-  transform: translateY(-1px);
-  background: #fff;
-  border-color: #c7d2fe;
-  box-shadow: 0 8px 16px rgba(0,0,0,.10);
-}
 
 /* ============ HERO ============ */
 .hero{
@@ -175,6 +150,7 @@ button{font:inherit;cursor:pointer}
   justify-content:center;
   align-items:center;
 }
+
 .hero-illustration img{
   width:100%;
   max-width:620px;
@@ -196,8 +172,15 @@ button{font:inherit;cursor:pointer}
 
 /* ============ SECTIONS ============ */
 main section{padding:54px 0;}
-#events,#categories,#create{scroll-margin-top: 96px;}
 
+/* Anchor offset for sticky navbar */
+#events,
+#categories,
+#create{
+  scroll-margin-top: 96px;
+}
+
+/* Section title */
 .section-title{
   text-align:center;
   letter-spacing:2px;
@@ -214,6 +197,7 @@ main section{padding:54px 0;}
   align-items:center;
   margin:0 0 18px;
 }
+
 .section-link{
   position:absolute;
   right:0;
@@ -222,7 +206,16 @@ main section{padding:54px 0;}
   text-decoration:none;
   white-space:nowrap;
 }
-.section-link:hover{text-decoration:underline}
+
+.section-link:hover{
+  text-decoration:underline;
+}
+
+.section-actions{
+  display:flex;
+  justify-content:center;
+  margin-bottom:18px;
+}
 
 /* ============ CATEGORIES ============ */
 .category-grid{
@@ -232,6 +225,7 @@ main section{padding:54px 0;}
   flex-wrap:wrap;
   margin-top:12px;
 }
+
 .cat{
   background:none;
   border:none;
@@ -242,33 +236,57 @@ main section{padding:54px 0;}
   gap:12px;
   cursor:pointer;
 }
+
 .cat-icon{
-  width:88px;height:88px;border-radius:999px;
+  width:88px;
+  height:88px;
+  border-radius:999px;
   background:#ffffff;
   border:1px solid var(--purple);
   box-shadow:0 10px 26px rgba(0,0,0,.06);
-  display:flex;align-items:center;justify-content:center;
-  transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease;
 }
+
 .cat-icon img{
-  width:34px;height:34px;
+  width:34px;
+  height:34px;
   filter:none;
   transition:filter .25s ease;
 }
+
 .cat-label{
   font-weight:800;
   color:#000;
   font-size:15px;
   transition:color .25s ease;
 }
+
 .cat:hover .cat-icon{
   background: var(--purple);
   border-color: var(--purple);
   transform: translateY(-3px);
-  box-shadow: 0 0 0 6px rgba(124,58,237,.15), 0 18px 40px rgba(124,58,237,.35);
+
+  box-shadow:
+    0 0 0 6px rgba(124,58,237,.15),
+    0 18px 40px rgba(124,58,237,.35);
 }
-.cat:hover .cat-icon img{filter: brightness(0) invert(1);}
-.cat:hover .cat-label{color: var(--purple);}
+
+.cat:hover .cat-icon img{
+  filter: brightness(0) invert(1);
+}
+
+.cat:hover .cat-label{
+  color: var(--purple);
+}
+
 .cat:focus-visible .cat-icon{
   outline:3px solid rgba(124,58,237,.45);
   outline-offset:4px;
@@ -302,11 +320,15 @@ main section{padding:54px 0;}
   border-bottom:1px solid var(--border);
 }
 
-.event-cat-icon{width:42px;height:42px}
+.event-cat-icon{
+  width:42px;
+  height:42px;
+}
 
 .event-badge{
   position:absolute;
-  top:12px; right:12px;
+  top:12px;
+  right:12px;
   background:var(--lime);
   color:#1f2937;
   font-weight:800;
@@ -317,19 +339,36 @@ main section{padding:54px 0;}
 
 .event-fav{
   position:absolute;
-  top:12px; left:12px;
+  top:12px;
+  left:12px;
   z-index:5;
-  width:42px;height:42px;border-radius:999px;
+
+  width:42px;
+  height:42px;
+  border-radius:999px;
+
   background:#fff;
   border:1px solid rgba(124,58,237,.25);
   box-shadow:0 10px 22px rgba(0,0,0,.12);
-  display:flex;align-items:center;justify-content:center;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
   cursor:pointer;
-  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  transition:
+    transform .15s ease,
+    background .15s ease,
+    box-shadow .15s ease;
 }
-.event-fav:hover{transform:scale(1.06)}
+
+.event-fav:hover{
+  transform:scale(1.06);
+}
+
 .event-fav svg{
-  width:20px;height:20px;
+  width:20px;
+  height:20px;
   stroke:#7c3aed;
   stroke-width:2;
   fill:none;
@@ -337,8 +376,16 @@ main section{padding:54px 0;}
   stroke-linejoin:round;
   transition:fill .15s ease, stroke .15s ease;
 }
-.event-fav.active{background:#7c3aed;border-color:#7c3aed;}
-.event-fav.active svg{fill:#fff;stroke:#fff;}
+
+.event-fav.active{
+  background:#7c3aed;
+  border-color:#7c3aed;
+}
+
+.event-fav.active svg{
+  fill:#fff;
+  stroke:#fff;
+}
 
 .event-body{
   padding:18px;
@@ -346,20 +393,29 @@ main section{padding:54px 0;}
   flex-direction:column;
   gap:12px;
 }
+
 .event-title{
   margin:0;
   font-size:20px;
   font-weight:900;
   letter-spacing:-.2px;
 }
+
 .event-meta{
   list-style:none;
-  padding:0;margin:0;
+  padding:0;
+  margin:0;
   display:grid;
   grid-template-columns: 1fr 1fr;
   gap:10px 20px;
 }
-.meta-item{display:flex;flex-direction:column;gap:2px}
+
+.meta-item{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
 .meta-label{
   font-size:12px;
   font-weight:800;
@@ -367,7 +423,12 @@ main section{padding:54px 0;}
   text-transform:uppercase;
   color:#9ca3af;
 }
-.meta-value{font-size:15px;font-weight:600;color:#111827}
+
+.meta-value{
+  font-size:15px;
+  font-weight:600;
+  color:#111827;
+}
 
 .event-actions{
   margin-top:16px;
@@ -375,6 +436,7 @@ main section{padding:54px 0;}
   flex-direction:column;
   gap:10px;
 }
+
 .event-actions .btn-primary{
   border:0;
   padding: 11px 16px;
@@ -391,7 +453,8 @@ main section{padding:54px 0;}
   filter: brightness(1.03);
   box-shadow: 0 16px 28px rgba(109,40,217,.26);
 }
-.event-actions button:not(.btn-primary):not(.btn-secondary-action){
+
+.event-actions button:not(.btn-primary){
   width: 100%;
   height: 44px;
   border-radius: 14px;
@@ -401,10 +464,16 @@ main section{padding:54px 0;}
   font-weight: 700;
   color: #374151;
   cursor: pointer;
+
   box-shadow: 0 4px 10px rgba(0,0,0,.06);
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    border-color .15s ease,
+    background .15s ease;
 }
-.event-actions button:not(.btn-primary):not(.btn-secondary-action):hover{
+
+.event-actions button:not(.btn-primary):hover{
   transform: translateY(-1px);
   background: #fff;
   border-color: #c7d2fe;
@@ -468,4 +537,6 @@ main section{padding:54px 0;}
 @media(max-width:600px){
   .hero-content h1{font-size:34px}
   .event-grid{grid-template-columns:1fr}
+  .nav-actions a{display:none}
+  .user-profile{display:none}
 }

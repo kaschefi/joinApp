@@ -8,11 +8,9 @@
 </head>
 
 <body id="top">
-
   <!-- ================= NAVBAR ================= -->
   <header class="navbar">
     <div class="navbar-container">
-
       <a class="logo-link" href="/" aria-label="Go to homepage">
         <span class="logo">
           <img src="assets/logo.svg" alt="JoinApp Logo" />
@@ -23,31 +21,24 @@
       <nav class="nav-links">
         <a href="#events">Events</a>
         <a href="#categories">Kategorien</a>
-        <a href="/create-event">Event erstellen</a>
+        <a href="/create-event" id="create-event-link">Event erstellen</a>
       </nav>
 
       <div class="nav-actions">
-        <!-- Wird nur gezeigt wenn eingeloggt -->
-        <span id="user-greeting" class="user-profile" style="display:none;"></span>
+        <span class="user-profile" id="nav-hello" style="display:none;"></span>
 
-        <!-- Wird nur gezeigt wenn NICHT eingeloggt -->
         <a href="/login" id="login-link">Login</a>
         <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
-
-        <!-- Wird nur gezeigt wenn eingeloggt -->
-        <a href="#" id="logout-link" style="display:none;">Logout</a>
+        <a href="#" id="logout-link">Logout</a>
       </div>
-
     </div>
   </header>
 
   <!-- ================= MAIN ================= -->
   <main>
-
     <!-- ========== HERO SECTION ========== -->
     <section class="hero">
       <div class="hero-container">
-
         <div class="hero-content">
           <h1>
             Finde Events.<br />
@@ -61,9 +52,7 @@
           </p>
 
           <div class="hero-actions">
-            <button class="btn-primary" type="button" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
-              Events entdecken
-            </button>
+            <button class="btn-primary" type="button">Events entdecken</button>
             <a href="/create-event" class="btn-accent">Event erstellen</a>
           </div>
 
@@ -75,13 +64,12 @@
         <div class="hero-illustration">
           <img src="assets/hero.png" alt="Hero Illustration" />
         </div>
-
       </div>
 
       <a href="#events" class="scroll-down" aria-label="Zu Events scrollen">↓</a>
     </section>
 
-    <!-- ========== CATEGORIES (CONTAINER) ========== -->
+    <!-- ========== CATEGORIES ========== -->
     <section class="categories" id="categories">
       <div class="container">
         <h2 class="section-title">KATEGORIEN</h2>
@@ -115,7 +103,7 @@
       </div>
     </section>
 
-    <!-- ========== EVENTS (CONTAINER) ========== -->
+    <!-- ========== EVENTS ========== -->
     <section class="events" id="events">
       <div class="container">
         <div class="section-header">
@@ -127,7 +115,7 @@
       </div>
     </section>
 
-    <!-- ========== CTA (FULL WIDTH) ========== -->
+    <!-- ========== CTA ========== -->
     <section class="cta" id="create">
       <div class="cta-container">
         <h2>Du hast eine Idee für ein Event?</h2>
@@ -137,7 +125,6 @@
 
       <a href="#top" class="scroll-up-fab" aria-label="Nach oben">↑</a>
     </section>
-
   </main>
 
   <!-- ================= FOOTER ================= -->

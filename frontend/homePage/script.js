@@ -2,7 +2,11 @@
 
 const STORAGE_KEY_USER = 'joinapp.currentUser';
 
-// ---------- Auth Helpers ----------
+// >>> HIER kannst du den Text ändern:
+const LABEL_JOIN = 'Joinen';
+const LABEL_CANCEL = 'Canceln'; // <- wenn du lieber "Stornieren" willst: "Stornieren"
+
+// --- User Helper ---
 function getCurrentUser() {
   const raw = localStorage.getItem(STORAGE_KEY_USER);
   if (!raw) return null;
@@ -16,66 +20,51 @@ function getCurrentUser() {
 function setCurrentUser(user) {
   if (user) localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(user));
   else localStorage.removeItem(STORAGE_KEY_USER);
-
-  updateNavbarAuthUI();
 }
 
-function clearJoinFlagsForUser(userId) {
-  // optional: join/cancel flags für diesen user wegwerfen
-  const prefix = `joinapp.joined.${userId}.`;
-  const keysToRemove = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith(prefix)) keysToRemove.push(k);
-  }
-  keysToRemove.forEach(k => localStorage.removeItem(k));
-}
-
-function updateNavbarAuthUI() {
+// --- Navbar UI ---
+function updateNavbar() {
   const user = getCurrentUser();
 
-  const greeting = document.getElementById('user-greeting');
-  const loginLink = document.getElementById('login-link');
-  const signupLink = document.getElementById('signup-link');
-  const logoutLink = document.getElementById('logout-link');
+  const hello = document.getElementById('nav-hello');
+  const login = document.getElementById('login-link');
+  const signup = document.getElementById('signup-link');
+  const logout = document.getElementById('logout-link');
 
-  if (!greeting || !loginLink || !signupLink || !logoutLink) return;
+  if (!hello || !login || !signup || !logout) return;
 
   if (user) {
-    greeting.style.display = 'inline-block';
-    greeting.textContent = `Hallo, ${user.username}!`;
+    hello.style.display = 'inline';
+    hello.textContent = `Hallo, ${user.username}!`;
 
-    loginLink.style.display = 'none';
-    signupLink.style.display = 'none';
+    login.style.display = 'none';
+    signup.style.display = 'none';
 
-    logoutLink.style.display = 'inline-block';
+    logout.style.display = 'inline-block';
   } else {
-    greeting.style.display = 'none';
-    greeting.textContent = '';
+    hello.style.display = 'none';
+    hello.textContent = '';
 
-    loginLink.style.display = 'inline-block';
-    signupLink.style.display = 'inline-block';
+    login.style.display = 'inline-block';
+    signup.style.display = 'inline-block';
 
-    logoutLink.style.display = 'none';
+    logout.style.display = 'none';
   }
 }
 
-function setupLogoutHandler() {
-  const logoutLink = document.getElementById('logout-link');
-  if (!logoutLink) return;
+function setupLogout() {
+  const logout = document.getElementById('logout-link');
+  if (!logout) return;
 
-  logoutLink.addEventListener('click', async (e) => {
+  logout.addEventListener('click', async (e) => {
     e.preventDefault();
-
-    const user = getCurrentUser();
-    if (user) clearJoinFlagsForUser(user.id);
-
     setCurrentUser(null);
+    updateNavbar();
     await loadEvents();
   });
 }
 
-// ---------- Category → Icon mapping ----------
+// --- Category → Icon mapping ---
 const CATEGORY_MAP = {
   sport:    { label: 'Sport', icon: 'assets/sport.svg' },
   music:    { label: 'Musik', icon: 'assets/music.svg' },
@@ -87,28 +76,44 @@ const CATEGORY_MAP = {
   'kunst & kultur': { label: 'Kunst & Kultur', icon: 'assets/culture.svg' }
 };
 
-// ---------- Join-State (Prototype) ----------
+// --- Join State (Prototype) ---
 function joinKey(userId, eventId) {
   return `joinapp.joined.${userId}.${eventId}`;
 }
-
-function isJoinedLocal(userId, eventId) {
+function isJoined(userId, eventId) {
   return localStorage.getItem(joinKey(userId, eventId)) === '1';
 }
-
-function setJoinedLocal(userId, eventId, joined) {
-  localStorage.setItem(joinKey(userId, eventId), joined ? '1' : '0');
+function setJoined(userId, eventId, value) {
+  localStorage.setItem(joinKey(userId, eventId), value ? '1' : '0');
 }
 
-// ---------- UI: Event Card ----------
+// --- Favorites ---
+async function addFavorite(eventId, userId) {
+  await fetch(`/users/${userId}/${eventId}/favorites`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
+async function deleteFavorite(eventId, userId) {
+  await fetch(`/users/${userId}/${eventId}/favorites`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
+// --- UI Card ---
 function createEventCard(event) {
   const rawCategory = String(event.category ?? '').trim().toLowerCase();
-  const category = CATEGORY_MAP[rawCategory] ?? { label: rawCategory || 'Unbekannt', icon: 'assets/music.svg' };
+  const category = CATEGORY_MAP[rawCategory] ?? {
+    label: rawCategory || 'Unbekannt',
+    icon: 'assets/music.svg'
+  };
 
   const card = document.createElement('article');
   card.className = 'event-card';
 
-  // ----- HEADER -----
+  // HEADER
   const header = document.createElement('div');
   header.className = 'event-media';
 
@@ -132,25 +137,24 @@ function createEventCard(event) {
 
     const user = getCurrentUser();
     if (!user) {
-      alert('Bitte melde dich an, um Favoriten zu speichern.');
+      alert('Bitte zuerst einloggen, um Favoriten zu nutzen.');
       return;
     }
 
     const isActive = favBtn.classList.contains('active');
-
     try {
       if (isActive) {
         favBtn.classList.remove('active');
         localStorage.setItem(favKey, '0');
-        await deletefavorite(event.id, user.id);
+        await deleteFavorite(event.id, user.id);
       } else {
         favBtn.classList.add('active');
         localStorage.setItem(favKey, '1');
         await addFavorite(event.id, user.id);
       }
     } catch (err) {
-      console.error('Failed to toggle favorite:', err);
-      alert('Something went wrong updating your favorites.');
+      console.error(err);
+      alert('Fehler beim Favorit speichern.');
     }
   });
 
@@ -167,7 +171,7 @@ function createEventCard(event) {
   header.appendChild(icon);
   header.appendChild(badge);
 
-  // ----- BODY -----
+  // BODY
   const body = document.createElement('div');
   body.className = 'event-body';
 
@@ -178,7 +182,11 @@ function createEventCard(event) {
   const meta = document.createElement('ul');
   meta.className = 'event-meta';
 
-  const date = new Date(event.event_date).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' });
+  const date = new Date(event.event_date).toLocaleString('de-AT', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+
   const currentParticipants = event.current_participants ?? 0;
 
   meta.innerHTML = `
@@ -205,115 +213,119 @@ function createEventCard(event) {
   `;
 
   const description = document.createElement('p');
-  description.textContent = event.description;
+  description.textContent = event.description || '';
 
-  // ----- ACTIONS -----
+  // ACTIONS
   const actions = document.createElement('div');
   actions.className = 'event-actions';
 
-  const joinButton = document.createElement('button');
-  joinButton.className = 'btn-primary';
-  joinButton.type = 'button';
-  joinButton.textContent = 'Joinen';
+  const joinBtn = document.createElement('button');
+  joinBtn.className = 'btn-primary';
+  joinBtn.type = 'button';
 
-  const cancelButton = document.createElement('button');
-  cancelButton.type = 'button';
-  cancelButton.textContent = 'Canceln';
-  cancelButton.className = 'btn-secondary-action';
+  const chatBtn = document.createElement('button');
+  chatBtn.type = 'button';
+  chatBtn.textContent = 'Chat';
 
-  const chatButton = document.createElement('button');
-  chatButton.type = 'button';
-  chatButton.textContent = 'Chat';
+  // initial label
+  const user = getCurrentUser();
+  if (user && isJoined(user.id, event.id)) joinBtn.textContent = LABEL_CANCEL;
+  else joinBtn.textContent = LABEL_JOIN;
 
-  function refreshJoinCancelButtons() {
+  joinBtn.addEventListener('click', async () => {
     const user = getCurrentUser();
     if (!user) {
-      joinButton.style.display = 'block';
-      cancelButton.style.display = 'none';
+      alert('Bitte melde dich an, um zu joinen oder zu canceln.');
       return;
     }
 
-    const joined = isJoinedLocal(user.id, event.id);
-    joinButton.style.display = joined ? 'none' : 'block';
-    cancelButton.style.display = joined ? 'block' : 'none';
-  }
+    const currentlyJoined = isJoined(user.id, event.id);
 
-  joinButton.addEventListener('click', async () => {
-    const user = getCurrentUser();
-    if (!user) {
-      alert('Bitte melde dich an, um einem Event beizutreten.');
-      return;
-    }
+    // disable button while processing
+    joinBtn.disabled = true;
 
-    const response = await fetch(`/events/${event.id}/join`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: user.id })
-    });
+    try {
+      if (!currentlyJoined) {
+        // JOIN
+        const r = await fetch(`/events/${event.id}/join`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id })
+        });
 
-    if (response.ok) {
-      setJoinedLocal(user.id, event.id, true);
+        const data = await r.json().catch(() => ({}));
+
+        if (!r.ok) {
+          // falls Backend sagt "already joined" -> local state fixen
+          if ((data.error || '').toLowerCase().includes('already joined')) {
+            setJoined(user.id, event.id, true);
+          } else {
+            throw new Error(data.error || 'Join fehlgeschlagen');
+          }
+        } else {
+          setJoined(user.id, event.id, true);
+        }
+
+      } else {
+        // CANCEL
+        const r = await fetch(`/events/${event.id}/cancel`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id })
+        });
+
+        const data = await r.json().catch(() => ({}));
+
+        if (!r.ok) {
+          if ((data.error || '').toLowerCase().includes('not registered')) {
+            setJoined(user.id, event.id, false);
+          } else {
+            throw new Error(data.error || 'Cancel fehlgeschlagen');
+          }
+        } else {
+          setJoined(user.id, event.id, false);
+        }
+      }
+
+      // update UI label
+      joinBtn.textContent = isJoined(user.id, event.id) ? LABEL_CANCEL : LABEL_JOIN;
+
       await loadEvents();
-    } else {
-      const data = await response.json().catch(() => ({}));
-      alert(data.error || 'Join fehlgeschlagen.');
+    } catch (err) {
+      console.error(err);
+      alert('Fehler: ' + err.message);
+    } finally {
+      joinBtn.disabled = false;
     }
   });
 
-  cancelButton.addEventListener('click', async () => {
-    const user = getCurrentUser();
-    if (!user) {
-      alert('Bitte melde dich an, um zu canceln.');
-      return;
-    }
-
-    const response = await fetch(`/events/${event.id}/cancel`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: user.id })
-    });
-
-    if (response.ok) {
-      setJoinedLocal(user.id, event.id, false);
-      await loadEvents();
-    } else {
-      const data = await response.json().catch(() => ({}));
-      alert(data.error || 'Canceln fehlgeschlagen.');
-    }
-  });
-
-  chatButton.addEventListener('click', () => {
+  chatBtn.addEventListener('click', () => {
     window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
   });
 
-  // Admin delete
-  if (getCurrentUser()?.role === 'ADMIN') {
-    const deleteButton = document.createElement('button');
-    deleteButton.type = 'button';
-    deleteButton.textContent = 'Delete';
+  actions.appendChild(joinBtn);
 
-    deleteButton.addEventListener('click', async () => {
+  // ADMIN delete
+  if (getCurrentUser()?.role === 'ADMIN') {
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.textContent = 'Delete';
+
+    deleteBtn.addEventListener('click', async () => {
       const user = getCurrentUser();
       if (!user || user.role !== 'ADMIN') {
         alert('Du hast keine Berechtigung, dieses Event zu löschen.');
         return;
       }
 
-      const response = await fetch(`/events/${event.id}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id })
-      });
-
-      if (response.ok) loadEvents();
+      const r = await fetch(`/events/${event.id}`, { method: 'DELETE' });
+      if (r.ok) loadEvents();
     });
 
-    actions.appendChild(deleteButton);
+    actions.appendChild(deleteBtn);
   }
 
-  actions.appendChild(joinButton);
-  actions.appendChild(cancelButton);
-  actions.appendChild(chatButton);
+  actions.appendChild(chatBtn);
 
   body.appendChild(title);
   body.appendChild(meta);
@@ -323,13 +335,10 @@ function createEventCard(event) {
   card.appendChild(header);
   card.appendChild(body);
 
-  // beim Rendern richtig setzen
-  refreshJoinCancelButtons();
-
   return card;
 }
 
-// ---------- Backend Calls ----------
+// Load events
 async function loadEvents() {
   const listElement = document.getElementById('event-list');
   if (!listElement) return;
@@ -343,35 +352,23 @@ async function loadEvents() {
     const events = await response.json();
     listElement.textContent = '';
 
-    if (events.length === 0) {
+    if (!events.length) {
       listElement.textContent = 'No events found.';
       return;
     }
 
-    events.forEach(event => listElement.appendChild(createEventCard(event)));
+    events.forEach(event => {
+      listElement.appendChild(createEventCard(event));
+    });
   } catch (err) {
     console.error(err);
     listElement.textContent = 'Error loading events. Check console.';
   }
 }
 
-async function addFavorite(eventId, userId) {
-  await fetch(`/users/${userId}/${eventId}/favorites`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' }
-  });
-}
-
-async function deletefavorite(eventId, userId) {
-  await fetch(`/users/${userId}/${eventId}/favorites`, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' }
-  });
-}
-
-// ---------- Start ----------
-document.addEventListener('DOMContentLoaded', async () => {
-  updateNavbarAuthUI();
-  setupLogoutHandler();
-  await loadEvents();
+// Start
+document.addEventListener('DOMContentLoaded', () => {
+  updateNavbar();
+  setupLogout();
+  loadEvents();
 });

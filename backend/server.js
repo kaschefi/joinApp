@@ -13,39 +13,43 @@ const PORT = 3000;
 // --- MIDDLEWARE ---
 app.use(express.json());
 
-// Serve homepage as default
+// ---------- STATIC FRONTEND ----------
+
+// 1) Homepage als default
 app.use(express.static(path.join(__dirname, '../frontend/homepage')));
 
-// Serve whole frontend for other routes (/chatRoom, /auth, etc.)
+// 2) Generell alles unter /frontend erreichbar (chatRoom, assets, etc.)
 app.use(express.static(path.join(__dirname, '../frontend')));
 
-// Root
+// Root -> Homepage
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/homepage/index.html'));
 });
 
-// OPTIONAL: wenn du noch alte Links hast
-app.get(['/homePage', '/homePage/index.html'], (req, res) => {
-  res.redirect('/');
-});
-
-// /create-event
+// Create Event statisch
 app.use('/create-event', express.static(path.join(__dirname, '../frontend/createEvent')));
 app.get('/create-event', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/createEvent/create-event.html'));
 });
 
-// /login (auth)
+// Auth statisch
 app.use('/auth', express.static(path.join(__dirname, '../frontend/auth')));
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/auth/auth.html'));
 });
 
-// API routes
+// ---------- API ROUTES ----------
+
+// Users (WICHTIG: nur 1x mounten, nicht doppelt!)
 app.use('/users', userController);
+
+// Events
 app.use('/events', eventController);
 
-// start
+// BONUS: Alias, damit /api/events auch geht (falls irgendwo noch im HTML steht)
+app.use('/api/events', eventController);
+
+// --- START SERVER ---
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });
