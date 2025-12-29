@@ -46,9 +46,30 @@ button{font:inherit;cursor:pointer}
 .nav-links{display:flex;gap:18px;align-items:center}
 .nav-links a{color:rgba(255,255,255,.92);font-weight:600;padding:8px 10px;border-radius:12px}
 .nav-links a:hover{background:rgba(255,255,255,.08)}
-.nav-actions{display:flex;gap:12px;align-items:center}
+.nav-actions{display:flex;gap:10px;align-items:center}
 
-/* Links (Login/Register/Logout) */
+/* Hallo, Username (ohne Border/Box) */
+.user-greeting{
+  color:#fff;
+  font-weight:800;
+  padding:0;
+  border:none;
+  background:transparent;
+}
+
+/* Logout Button im Navbar Stil */
+.btn-outline{
+  color:#fff;
+  font-weight:700;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.35);
+  background:transparent;
+}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+
+
+/* Links in navbar (Login/Registrieren/Logout) */
 .nav-actions a{
   color:#fff;font-weight:700;
   padding:10px 14px;border-radius:14px;
@@ -57,20 +78,10 @@ button{font:inherit;cursor:pointer}
 }
 .nav-actions a:hover{background:rgba(255,255,255,.08)}
 
-/* Hallo Text OHNE Umrandung */
-.user-profile{
-  color:#fff;
-  font-weight:800;
-  padding:0;              /* wichtig */
-  border:none;            /* wichtig */
-  background:transparent; /* wichtig */
-  margin-right:6px;
-  white-space:nowrap;
-}
 
-/* Logout soll wie Button aussehen, aber ohne lila "btn-primary" */
-#logout-link{
-  display:none; /* wird per JS gesetzt */
+/* Optional: Wenn du Logout wie “Outline” willst */
+.btn-outline{
+  border:1px solid rgba(255,255,255,.35);
 }
 
 /* ============ BUTTONS ============ */
@@ -174,11 +185,7 @@ button{font:inherit;cursor:pointer}
 main section{padding:54px 0;}
 
 /* Anchor offset for sticky navbar */
-#events,
-#categories,
-#create{
-  scroll-margin-top: 96px;
-}
+#events,#categories,#create{scroll-margin-top:96px;}
 
 /* Section title */
 .section-title{
@@ -206,16 +213,7 @@ main section{padding:54px 0;}
   text-decoration:none;
   white-space:nowrap;
 }
-
-.section-link:hover{
-  text-decoration:underline;
-}
-
-.section-actions{
-  display:flex;
-  justify-content:center;
-  margin-bottom:18px;
-}
+.section-link:hover{text-decoration:underline}
 
 /* ============ CATEGORIES ============ */
 .category-grid{
@@ -225,7 +223,6 @@ main section{padding:54px 0;}
   flex-wrap:wrap;
   margin-top:12px;
 }
-
 .cat{
   background:none;
   border:none;
@@ -236,7 +233,6 @@ main section{padding:54px 0;}
   gap:12px;
   cursor:pointer;
 }
-
 .cat-icon{
   width:88px;
   height:88px;
@@ -248,49 +244,28 @@ main section{padding:54px 0;}
   align-items:center;
   justify-content:center;
 
-  transition:
-    background .25s ease,
-    border-color .25s ease,
-    transform .25s ease,
-    box-shadow .25s ease;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
 }
-
 .cat-icon img{
   width:34px;
   height:34px;
-  filter:none;
   transition:filter .25s ease;
 }
-
 .cat-label{
   font-weight:800;
   color:#000;
   font-size:15px;
   transition:color .25s ease;
 }
-
 .cat:hover .cat-icon{
   background: var(--purple);
   border-color: var(--purple);
   transform: translateY(-3px);
-
-  box-shadow:
-    0 0 0 6px rgba(124,58,237,.15),
-    0 18px 40px rgba(124,58,237,.35);
+  box-shadow:0 0 0 6px rgba(124,58,237,.15),0 18px 40px rgba(124,58,237,.35);
 }
-
-.cat:hover .cat-icon img{
-  filter: brightness(0) invert(1);
-}
-
-.cat:hover .cat-label{
-  color: var(--purple);
-}
-
-.cat:focus-visible .cat-icon{
-  outline:3px solid rgba(124,58,237,.45);
-  outline-offset:4px;
-}
+.cat:hover .cat-icon img{filter: brightness(0) invert(1);}
+.cat:hover .cat-label{color: var(--purple);}
+.cat:focus-visible .cat-icon{outline:3px solid rgba(124,58,237,.45);outline-offset:4px;}
 
 /* ============ EVENTS GRID ============ */
 .events .container{padding:0 22px;}
@@ -309,7 +284,6 @@ main section{padding:54px 0;}
   display:flex;
   flex-direction:column;
 }
-
 .event-media{
   position:relative;
   height:120px;
@@ -319,16 +293,10 @@ main section{padding:54px 0;}
   background: linear-gradient(135deg, rgba(130, 57, 255, 0.272), rgba(142, 94, 255, 0.1));
   border-bottom:1px solid var(--border);
 }
-
-.event-cat-icon{
-  width:42px;
-  height:42px;
-}
-
+.event-cat-icon{width:42px;height:42px;}
 .event-badge{
   position:absolute;
-  top:12px;
-  right:12px;
+  top:12px; right:12px;
   background:var(--lime);
   color:#1f2937;
   font-weight:800;
@@ -336,56 +304,28 @@ main section{padding:54px 0;}
   padding:6px 12px;
   border-radius:999px;
 }
-
 .event-fav{
   position:absolute;
-  top:12px;
-  left:12px;
+  top:12px; left:12px;
   z-index:5;
-
-  width:42px;
-  height:42px;
-  border-radius:999px;
-
+  width:42px;height:42px;border-radius:999px;
   background:#fff;
   border:1px solid rgba(124,58,237,.25);
   box-shadow:0 10px 22px rgba(0,0,0,.12);
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  cursor:pointer;
-  transition:
-    transform .15s ease,
-    background .15s ease,
-    box-shadow .15s ease;
+  display:flex;align-items:center;justify-content:center;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
-
-.event-fav:hover{
-  transform:scale(1.06);
-}
-
+.event-fav:hover{transform:scale(1.06);}
 .event-fav svg{
-  width:20px;
-  height:20px;
-  stroke:#7c3aed;
-  stroke-width:2;
+  width:20px;height:20px;
+  stroke:#7c3aed;stroke-width:2;
   fill:none;
   stroke-linecap:round;
   stroke-linejoin:round;
   transition:fill .15s ease, stroke .15s ease;
 }
-
-.event-fav.active{
-  background:#7c3aed;
-  border-color:#7c3aed;
-}
-
-.event-fav.active svg{
-  fill:#fff;
-  stroke:#fff;
-}
+.event-fav.active{background:#7c3aed;border-color:#7c3aed;}
+.event-fav.active svg{fill:#fff;stroke:#fff;}
 
 .event-body{
   padding:18px;
@@ -393,29 +333,20 @@ main section{padding:54px 0;}
   flex-direction:column;
   gap:12px;
 }
-
 .event-title{
   margin:0;
   font-size:20px;
   font-weight:900;
   letter-spacing:-.2px;
 }
-
 .event-meta{
   list-style:none;
-  padding:0;
-  margin:0;
+  padding:0;margin:0;
   display:grid;
   grid-template-columns: 1fr 1fr;
   gap:10px 20px;
 }
-
-.meta-item{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-}
-
+.meta-item{display:flex;flex-direction:column;gap:2px;}
 .meta-label{
   font-size:12px;
   font-weight:800;
@@ -423,26 +354,22 @@ main section{padding:54px 0;}
   text-transform:uppercase;
   color:#9ca3af;
 }
-
 .meta-value{
   font-size:15px;
   font-weight:600;
   color:#111827;
 }
-
 .event-actions{
   margin-top:16px;
   display:flex;
   flex-direction:column;
   gap:10px;
 }
-
 .event-actions .btn-primary{
   border:0;
   padding: 11px 16px;
   border-radius: 14px;
   font-weight: 900;
-  cursor:pointer;
   background:#6d28d9;
   color:#fff;
   box-shadow: 0 12px 22px rgba(109,40,217,.22);
@@ -453,7 +380,6 @@ main section{padding:54px 0;}
   filter: brightness(1.03);
   box-shadow: 0 16px 28px rgba(109,40,217,.26);
 }
-
 .event-actions button:not(.btn-primary){
   width: 100%;
   height: 44px;
@@ -463,16 +389,9 @@ main section{padding:54px 0;}
   font-size: 15px;
   font-weight: 700;
   color: #374151;
-  cursor: pointer;
-
   box-shadow: 0 4px 10px rgba(0,0,0,.06);
-  transition:
-    transform .15s ease,
-    box-shadow .15s ease,
-    border-color .15s ease,
-    background .15s ease;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
 }
-
 .event-actions button:not(.btn-primary):hover{
   transform: translateY(-1px);
   background: #fff;
@@ -505,7 +424,6 @@ main section{padding:54px 0;}
   padding:14px 28px;
   font-size:16px;
 }
-
 .scroll-up-fab{
   position:absolute;
   left:50%;
@@ -535,8 +453,11 @@ main section{padding:54px 0;}
   .event-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
+  .nav-links{display:none}
+  .hero-container{grid-template-columns:1fr}
   .hero-content h1{font-size:34px}
   .event-grid{grid-template-columns:1fr}
-  .nav-actions a{display:none}
-  .user-profile{display:none}
+
+  /* nur "Registrieren" ausblenden (optional) */
+  #signup-link{display:none;}
 }

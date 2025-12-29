@@ -26,25 +26,30 @@ async function findAll() {
       u.username
     ORDER BY e.event_date ASC;
   `;
-
   const { rows } = await db.query(sql);
   return rows;
 }
+
 async function create(eventData) {
-        try {
-            const { title, description, category, event_date, location, max_participants, price, duration, organizer_id } = eventData;
-            const query = `
-            INSERT INTO events 
-                (title, description, category, event_date, location, max_participants, price, duration, organizer_id)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-            RETURNING *
-        `;
-            const values = [title, description, category, event_date, location, max_participants, price, duration, organizer_id];
-            const { rows } = await db.query(query, values);
-            return rows[0];
-        } catch (error) {
-            throw new Error(error);
-        }
+  const {
+    title, description, category, event_date, location,
+    max_participants, price, duration, organizer_id
+  } = eventData;
+
+  const query = `
+    INSERT INTO events
+      (title, description, category, event_date, location, max_participants, price, duration, organizer_id)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+    RETURNING *;
+  `;
+
+  const values = [
+    title, description, category, event_date, location,
+    max_participants, price, duration, organizer_id
+  ];
+
+  const { rows } = await db.query(query, values);
+  return rows[0];
 }
 
 async function findById(eventId) {
@@ -72,18 +77,10 @@ async function findById(eventId) {
       e.location, e.max_participants, e.price, e.duration, e.created_at,
       u.username;
   `;
-
   const { rows } = await db.query(sql, [eventId]);
   return rows[0] || null;
 }
-async function findByCategory(category){
-  const sql = `
-    SELECT * FROM events
-    WHERE category = $1;
-  `;
-  const { rows } = await db.query(sql, [category]);
-  return rows;
-}
+
 async function countParticipants(eventId) {
   const sql = `
     SELECT COALESCE(COUNT(*), 0)::int AS count
@@ -104,7 +101,7 @@ async function addParticipation(userId, eventId) {
   return rows[0];
 }
 
-  // Teilnahme wieder löschen (Cancel)
+// Teilnahme wieder löschen (Cancel)
 async function removeParticipation(userId, eventId) {
   const sql = `
     DELETE FROM participations
@@ -112,7 +109,7 @@ async function removeParticipation(userId, eventId) {
     RETURNING id, user_id, event_id, joined_at;
   `;
   const { rows } = await db.query(sql, [userId, eventId]);
-  return rows[0] || null; // null = nichts gelöscht
+  return rows[0] || null;
 }
 
 async function deleteEvent(eventId) {
@@ -123,7 +120,19 @@ async function deleteEvent(eventId) {
   await db.query(sql, [eventId]);
 }
 
-async function getChatHistory(eventId){
+// ✅ NEU: Welche Events hat ein User gejoined?
+async function findJoinedEventIds(userId) {
+  const sql = `
+    SELECT event_id
+    FROM participations
+    WHERE user_id = $1
+    ORDER BY event_id ASC;
+  `;
+  const { rows } = await db.query(sql, [userId]);
+  return rows.map(r => r.event_id);
+}
+
+async function getChatHistory(eventId) {
   const sql = `
     SELECT c.id, c.event_id, c.sender_id, u.username AS user_name, c.message_text, c.sent_at
     FROM chat_messages c
@@ -134,7 +143,8 @@ async function getChatHistory(eventId){
   const { rows } = await db.query(sql, [eventId]);
   return rows;
 }
-async function addNewMessage(message){
+
+async function addNewMessage(message) {
   const sql = `
     INSERT INTO chat_messages (event_id, sender_id, message_text)
     VALUES ($1, $2, $3)
@@ -143,15 +153,16 @@ async function addNewMessage(message){
   const { rows } = await db.query(sql, [message.event_id, message.user_id, message.content]);
   return rows[0];
 }
+
 module.exports = {
   findAll,
   create,
   findById,
-  findByCategory,
   countParticipants,
   addParticipation,
   removeParticipation,
   deleteEvent,
+  findJoinedEventIds,
   getChatHistory,
   addNewMessage
 };

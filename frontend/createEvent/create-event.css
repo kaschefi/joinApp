@@ -1,245 +1,189 @@
-/* Styling the main container for the form */
 .create-event-section {
-    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
-    min-height: calc(100vh - 160px);
-    display: flex;
-    align-items: center;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
 }
 
 .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 .form-card {
-    background: var(--surface);
-    padding: 40px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    max-width: 800px;
-    margin: 40px auto;
-    /* Ensure the card never exceeds the screen width */
-    width: 100%; 
-    box-sizing: border-box;
-}
-
-/* Row handling */
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Two columns by default */
-    gap: 20px;
-}
-
-.form-row.triple {
-    grid-template-columns: 1fr 1fr 1fr; /* Three columns for small inputs */
+  background: var(--surface);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 40px auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-header {
-    text-align: center;
-    margin-bottom: 32px;
+  text-align: center;
+  margin-bottom: 32px;
 }
 
 .form-header h1 {
-    font-size: 32px;
-    color: var(--purple);
-    margin-bottom: 8px;
+  font-size: 32px;
+  color: var(--purple);
+  margin-bottom: 8px;
 }
 
 .form-header p {
-    color: var(--muted);
+  color: var(--muted);
 }
 
-/* Form Layout */
 .event-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
 .form-row.triple {
-    grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
 }
 
 .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .form-group label {
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--nav);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--nav);
 }
 
-.form-group input, 
-.form-group select, 
+.form-group input,
+.form-group select,
 .form-group textarea {
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    font-size: 15px;
-    font-family: inherit; /* Forces same font family */
-    line-height: 1.5;     /* Forces same vertical spacing */
-    color: var(--nav);
-    transition: border-color 0.2s;
-    width: 100%;
-    box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  line-height: 1.5;
+  color: var(--nav);
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.form-group input:focus, 
-.form-group select:focus, 
+.form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
-    outline: none;
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
-/* Unified Placeholder Styling */
 .form-group input::placeholder,
-.form-group select::placeholder,
 .form-group textarea::placeholder {
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--muted);
-    opacity: 1; /* Fixes Firefox placeholder opacity issue */
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--muted);
+  opacity: 1;
 }
 
 .btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border);
-    padding: 12px 24px;
-    border-radius: 14px;
-    font-weight: 700;
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 700;
 }
 
 .btn-secondary:hover {
-    background: #f9fafb;
+  background: #f9fafb;
 }
 
-.user-profile {
-    color: #fff;
-    font-weight: 600;
-    margin-right: 10px;
-}
-
-/* Auth Error Banner */
-#auth-error-banner {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1000;
-
-    /* Card Styling */
-    width: 90%;
-    max-width: 500px;
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-    border: 1px solid #f3f4f6;
-    text-align: center;
-}
-
-.banner-content img {
-    width: 48px;
-    margin-bottom: 16px;
-}
-
-.banner-content p {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1f2937;
-    margin-bottom: 24px;
-}
-
-/* Button group in banner */
-.banner-actions {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-}
-
-/* Back Button in banner */
-.back-btn {
-    border-radius: 14px;
-    padding: 12px 18px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    background: #fafafa;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 14px;
-    
-    color: #374151;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all .15s ease;
-}
-
-.back-btn:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 12px rgba(0,0,0,.08);
-}
-
-.back-btn:active {
-  transform: translateY(0);
-}
-
-/* Error message */
-#error-text {
-    color: #dc2626;
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 24px;
-}
-
-/* Auth Footer */
-.auth-footer {
-    color: var(--muted);
-}
-
-.auth-footer p {
-    font-size: 14px;
-}
-
-.auth-footer a {
-    color: var(--purple);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-/* Form Footer */
 .form-footer {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
 }
 
-/* Responsive Form */
 @media (max-width: 600px) {
-    .form-row, .form-row.triple {
-        grid-template-columns: 1fr;
-    }
-    .form-card {
-        padding: 24px;
-        margin: 10px;
-    }
+  .form-row, .form-row.triple {
+    grid-template-columns: 1fr;
+  }
+  .form-card {
+    padding: 24px;
+    margin: 10px;
+  }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* ===== NAVBAR (kopiert von Homepage damit es ident aussieht) ===== */
+.navbar{background:var(--nav);position:sticky;top:0;z-index:50}
+.navbar-container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.logo{display:flex;align-items:center;gap:10px;min-width:180px}
+.logo img{width:34px;height:34px}
+.logo-text{color:#fff;font-weight:800;font-size:20px}
+.logo-text .accent{color:var(--lime)}
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.92);font-weight:600;padding:8px 10px;border-radius:12px}
+.nav-links a:hover{background:rgba(255,255,255,.08)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+
+/* Hallo, Username ohne Umrandung */
+.user-greeting{
+  color:#fff;
+  font-weight:800;
+  padding:0;
+  border:none;
+  background:transparent;
+}
+
+/* Login/Registrieren/Logout Links */
+.nav-actions a{
+  color:#fff;font-weight:700;
+  padding:10px 14px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.35);
+  background:transparent;
+}
+.nav-actions a:hover{background:rgba(255,255,255,.08)}
+
+/* Logout Button (gleich wie outline style) */
+.btn-outline{
+  color:#fff;
+  font-weight:700;
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.35);
+  background:transparent;
+}
+.btn-outline:hover{background:rgba(255,255,255,.08)}
+

@@ -12,37 +12,39 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.post('/', async (req, res) => {
-    try {
-        const eventData = req.body;
-        const newEvent = await eventService.createEvent(eventData);
-        res.status(201).json(newEvent);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
+// ✅ NEU: GET /events/joined/:userId -> [eventId, eventId, ...]
+router.get('/joined/:userId', async (req, res) => {
+  const userId = parseInt(req.params.userId, 10);
+  if (Number.isNaN(userId)) return res.status(400).json({ error: 'Invalid userId' });
+
+  try {
+    const joinedIds = await eventService.getJoinedEventIds(userId);
+    return res.json(joinedIds);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
 });
+
+router.post('/', async (req, res) => {
+  try {
+    const eventData = req.body;
+    const newEvent = await eventService.createEvent(eventData);
+    res.status(201).json(newEvent);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // GET /events/:id  -> a specific Event
 router.get('/:id', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   try {
     const event = await eventService.getEventById(eventId);
-    if (!event) {
-      return res.status(404).json({ error: 'Event not found' });
-    }
+    if (!event) return res.status(404).json({ error: 'Event not found' });
     return res.json(event);
   } catch (error) {
-    return res.status(500).json({ error: error.message });  
+    return res.status(500).json({ error: error.message });
   }
-});
-
-router.get('/category/:category', async (req,res) =>{
-    const category = req.params.category;
-    try{
-      const events = await eventService.getEventsBycategory(category);
-      res.json(events);
-    }catch(error){
-      res.status(500).json({ error: error.message });
-    }
 });
 
 // POST /events/:id/join  -> Event beitreten
@@ -50,9 +52,7 @@ router.post('/:id/join', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   const { userId } = req.body;
 
-  if (!userId && userId !== 0) {
-    return res.status(400).json({ error: 'Missing userId' });
-  }
+  if (!userId && userId !== 0) return res.status(400).json({ error: 'Missing userId' });
 
   try {
     await eventService.joinEvent(eventId, userId);
@@ -63,14 +63,12 @@ router.post('/:id/join', async (req, res) => {
   }
 });
 
-// POST /events/:id/cancel  -> Teilnahme stornieren
+// POST /events/:id/cancel  -> Teilnahme canceln
 router.post('/:id/cancel', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   const { userId } = req.body;
 
-  if (!userId && userId !== 0) {
-    return res.status(400).json({ error: 'Missing userId' });
-  }
+  if (!userId && userId !== 0) return res.status(400).json({ error: 'Missing userId' });
 
   try {
     await eventService.cancelParticipation(eventId, userId);
@@ -93,7 +91,7 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// GET /events/:id/chatRoom -> chat history of the event 
+// GET /events/:id/chatRoom -> chat history of the event
 router.get('/:id/chatRoom', async (req, res) => {
   try {
     const chatHistory = await eventService.getChatHistory(req.params.id);
@@ -104,13 +102,13 @@ router.get('/:id/chatRoom', async (req, res) => {
 });
 
 router.post('/:id/chatRoom', async (req, res) => {
-    try {
-        const message = req.body;
-        const newMessage = await eventService.addNewMessage(message);
-        res.status(201).json(newMessage);
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
+  try {
+    const message = req.body;
+    const newMessage = await eventService.addNewMessage(message);
+    res.status(201).json(newMessage);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
 });
 
 module.exports = router;

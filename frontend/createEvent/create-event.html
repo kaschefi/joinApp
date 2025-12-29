@@ -4,14 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Event erstellen – JoinApp</title>
+
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/create-event/create-event.css" />
 </head>
 
 <body>
+  <!-- ✅ Navbar gleich wie Homepage (IDs sind wichtig!) -->
   <header class="navbar">
     <div class="navbar-container">
-      <a class="logo-link" href="/">
+      <a class="logo-link" href="/" aria-label="Go to homepage">
         <span class="logo">
           <img src="/assets/logo.svg" alt="JoinApp Logo" />
           <span class="logo-text">Join<span class="accent">App</span></span>
@@ -21,14 +23,19 @@
       <nav class="nav-links">
         <a href="/#events">Events</a>
         <a href="/#categories">Kategorien</a>
-        <a href="/create-event">Event erstellen</a>
+        <a href="/create-event" id="create-event-link">Event erstellen</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="user-profile" id="nav-hello" style="display:none;"></span>
+        <!-- ✅ Hallo Username (ohne Umrandung) -->
+        <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+
+        <!-- ✅ Diese 2 sollen verschwinden wenn eingeloggt -->
         <a href="/login" id="login-link">Login</a>
         <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
-        <a href="#" id="logout-link">Logout</a>
+
+        <!-- ✅ Logout Button -->
+        <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
       </div>
     </div>
   </header>
@@ -41,6 +48,7 @@
           <p>Fülle die Details aus, um dein Event zu veröffentlichen.</p>
         </div>
 
+        <!-- ❗WICHTIG: Kein action="/api/events" mehr, weil du /events verwendest -->
         <form class="event-form">
           <div class="form-row">
             <div class="form-group">
@@ -93,7 +101,7 @@
           </div>
 
           <div class="form-footer">
-            <button type="button" class="btn-secondary" id="cancel-btn">Abbrechen</button>
+            <button type="button" class="btn-secondary" onclick="window.history.back()">Abbrechen</button>
             <button type="submit" class="btn-accent">Event erstellen</button>
           </div>
         </form>
@@ -105,6 +113,8 @@
     <p>© 2025 JoinApp</p>
   </footer>
 
-  <script src="/create-event/create-event.js"></script>
+  <script src="/navbar.js"></script>
+<script src="/create-event/create-event.js"></script>
+
 </body>
 </html>

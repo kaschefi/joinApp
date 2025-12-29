@@ -4,9 +4,11 @@ class EventService {
   async getAllEvents() {
     return await eventRepository.findAll();
   }
+
   async getEventById(eventId) {
     return await eventRepository.findById(eventId);
   }
+
   async createEvent(eventData) {
     return await eventRepository.create(eventData);
   }
@@ -29,13 +31,11 @@ class EventService {
     try {
       await eventRepository.addParticipation(userId, eventId);
     } catch (err) {
-      // Optional: nur UNIQUE-Fehler als "already joined" behandeln
       if (err && err.code === '23505') {
         const error = new Error('User already joined this event');
         error.statusCode = 400;
         throw error;
       }
-
       const error = new Error('Could not join event');
       error.statusCode = 500;
       throw error;
@@ -59,6 +59,7 @@ class EventService {
 
     return deletedRow;
   }
+
   async deleteEvent(eventId) {
     const event = await eventRepository.findById(eventId);
     if (!event) {
@@ -68,19 +69,23 @@ class EventService {
     }
     await eventRepository.deleteEvent(eventId);
   }
-  async getChatHistory(eventId){
+
+  // ✅ NEU: joined events ids
+  async getJoinedEventIds(userId) {
+    return await eventRepository.findJoinedEventIds(userId);
+  }
+
+  async getChatHistory(eventId) {
     return await eventRepository.getChatHistory(eventId);
   }
-  async addNewMessage(message){
-    if(!message.event_id || !message.user_id || !message.content){
+
+  async addNewMessage(message) {
+    if (!message.event_id || !message.user_id || !message.content) {
       const error = new Error('Missing required message fields');
       error.statusCode = 400;
       throw error;
     }
     return await eventRepository.addNewMessage(message);
-  }
-  async getEventsBycategory(category){
-    return await eventRepository.findByCategory(category);
   }
 }
 
