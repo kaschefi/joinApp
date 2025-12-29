@@ -161,8 +161,19 @@ function createEventCard(event) {
   chatButton.type = 'button';
   chatButton.textContent = 'Chat';
   chatButton.addEventListener('click', () => {
-    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
-  });
+  const user = getCurrentUser();
+
+  //Wenn NICHT eingeloggt -> zum Login schicken
+  if (!user) {
+    alert('Bitte logge dich ein, um den Chat zu verwenden.');
+    window.location.href = '/login';
+    return;
+  }
+
+  //Eingeloggt -> Chat öffnen
+  window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+});
+
 
   actions.appendChild(joinButton);
 
