@@ -34,6 +34,17 @@ app.get('/create-event', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/createEvent/create-event.html'));
 });
 
+// Serve the auth folder assets
+app.use('/auth', express.static(path.join(__dirname, '../frontend/auth')));
+
+// Specific route to serve the Login/Register html
+app.get('/login', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/auth/auth.html'));
+});
+
+// Update your user controller
+app.use('/users', userController);
+
 // Routen
 // /users -> userController (Login)
 app.use('/users', userController);
