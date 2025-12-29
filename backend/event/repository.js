@@ -76,7 +76,14 @@ async function findById(eventId) {
   const { rows } = await db.query(sql, [eventId]);
   return rows[0] || null;
 }
-
+async function findByCategory(category){
+  const sql = `
+    SELECT * FROM events
+    WHERE category = $1;
+  `;
+  const { rows } = await db.query(sql, [category]);
+  return rows;
+}
 async function countParticipants(eventId) {
   const sql = `
     SELECT COALESCE(COUNT(*), 0)::int AS count
@@ -140,6 +147,7 @@ module.exports = {
   findAll,
   create,
   findById,
+  findByCategory,
   countParticipants,
   addParticipation,
   removeParticipation,

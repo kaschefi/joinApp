@@ -79,6 +79,9 @@ class EventService {
     }
     return await eventRepository.addNewMessage(message);
   }
+  async getEventsBycategory(category){
+    return await eventRepository.findByCategory(category);
+  }
 }
 
 module.exports = new EventService();

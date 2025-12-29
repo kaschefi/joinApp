@@ -34,6 +34,17 @@ router.get('/:id', async (req, res) => {
     return res.status(500).json({ error: error.message });  
   }
 });
+
+router.get('/category/:category', async (req,res) =>{
+    const category = req.params.category;
+    try{
+      const events = await eventService.getEventsBycategory(category);
+      res.json(events);
+    }catch(error){
+      res.status(500).json({ error: error.message });
+    }
+});
+
 // POST /events/:id/join  -> Event beitreten
 router.post('/:id/join', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
@@ -101,4 +112,5 @@ router.post('/:id/chatRoom', async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 });
+
 module.exports = router;
