@@ -20,14 +20,17 @@
       </a>
 
       <nav class="nav-links">
-        <a href="index.html#events">Events</a>
-        <a href="index.html#categories">Kategorien</a>
+        <a href="/#events">Events</a>
+        <a href="/#categories">Kategorien</a>
         <a href="/create-event">Event erstellen</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="user-profile">Hallo, Organiser!</span>
-        <a class="btn-primary" href="#">Abmelden</a>
+        <span id="nav-user" class="user-profile" style="display:none;"></span>
+        <a href="#" id="nav-logout" style="display:none;">Logout</a>
+
+        <a href="/login" id="nav-login">Login</a>
+        <a href="/login?mode=signup" id="nav-signup" class="btn-primary">Registrieren</a>
       </div>
     </div>
   </header>
@@ -40,14 +43,13 @@
           <p>Fülle die Details aus, um dein Event zu veröffentlichen.</p>
         </div>
 
-        <form action="/api/events" method="POST" class="event-form">
-          
+        <form class="event-form">
           <div class="form-row">
             <div class="form-group">
               <label for="title">Titel des Events</label>
               <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required maxlength="100">
             </div>
-            
+
             <div class="form-group">
               <label for="category">Kategorie</label>
               <select id="category" name="category" required>

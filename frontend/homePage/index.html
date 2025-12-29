@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +13,7 @@
   <header class="navbar">
     <div class="navbar-container">
 
-      <a class="logo-link" href="index.html" aria-label="Go to homepage">
+      <a class="logo-link" href="/" aria-label="Go to homepage">
         <span class="logo">
           <img src="assets/logo.svg" alt="JoinApp Logo" />
           <span class="logo-text">Join<span class="accent">App</span></span>
@@ -28,16 +27,17 @@
       </nav>
 
       <div class="nav-actions">
-        <span id="login-status"></span>
+        <!-- Wird nur gezeigt wenn eingeloggt -->
+        <span id="user-greeting" class="user-profile" style="display:none;"></span>
 
-        <div style="display: none;">
-          <input type="text" id="login-username">
-          <input type="password" id="login-password">
-        </div>
+        <!-- Wird nur gezeigt wenn NICHT eingeloggt -->
+        <a href="/login" id="login-link">Login</a>
+        <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
 
-        <a href="/login" id="login-button">Login</a>
-        <a href="/login?mode=signup" id="signup-button" class="btn-primary">Registrieren</a>
+        <!-- Wird nur gezeigt wenn eingeloggt -->
+        <a href="#" id="logout-link" style="display:none;">Logout</a>
       </div>
+
     </div>
   </header>
 
@@ -61,7 +61,9 @@
           </p>
 
           <div class="hero-actions">
-            <button class="btn-primary" type="button">Events entdecken</button>
+            <button class="btn-primary" type="button" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
+              Events entdecken
+            </button>
             <a href="/create-event" class="btn-accent">Event erstellen</a>
           </div>
 
@@ -86,37 +88,27 @@
 
         <div class="category-grid">
           <button class="cat" type="button" data-category="music">
-            <span class="cat-icon">
-              <img src="assets/music.svg" alt="" />
-            </span>
+            <span class="cat-icon"><img src="assets/music.svg" alt="" /></span>
             <span class="cat-label">Musik</span>
           </button>
 
           <button class="cat" type="button" data-category="sport">
-            <span class="cat-icon">
-              <img src="assets/sport.svg" alt="" />
-            </span>
+            <span class="cat-icon"><img src="assets/sport.svg" alt="" /></span>
             <span class="cat-label">Sport</span>
           </button>
 
           <button class="cat" type="button" data-category="gaming">
-            <span class="cat-icon">
-              <img src="assets/gaming.svg" alt="" />
-            </span>
+            <span class="cat-icon"><img src="assets/gaming.svg" alt="" /></span>
             <span class="cat-label">Gaming</span>
           </button>
 
           <button class="cat" type="button" data-category="learning">
-            <span class="cat-icon">
-              <img src="assets/learn.svg" alt="" />
-            </span>
+            <span class="cat-icon"><img src="assets/learn.svg" alt="" /></span>
             <span class="cat-label">Lernen</span>
           </button>
 
           <button class="cat" type="button" data-category="culture">
-            <span class="cat-icon">
-              <img src="assets/culture.svg" alt="" />
-            </span>
+            <span class="cat-icon"><img src="assets/culture.svg" alt="" /></span>
             <span class="cat-label">Kunst &amp; Kultur</span>
           </button>
         </div>
@@ -126,7 +118,6 @@
     <!-- ========== EVENTS (CONTAINER) ========== -->
     <section class="events" id="events">
       <div class="container">
-
         <div class="section-header">
           <h2 class="section-title">EVENTS</h2>
           <a class="section-link" href="#events">Alle Events anzeigen →</a>
@@ -144,7 +135,6 @@
         <a href="/create-event" class="btn-accent">Jetzt Event erstellen</a>
       </div>
 
-      <!-- Up Button -->
       <a href="#top" class="scroll-up-fab" aria-label="Nach oben">↑</a>
     </section>
 
@@ -157,5 +147,4 @@
 
   <script src="script.js"></script>
 </body>
-
 </html>
