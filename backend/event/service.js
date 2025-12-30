@@ -91,7 +91,14 @@ class EventService {
   }
   async getFavoritesRanking(){
     const favorites = await eventRepository.findAllFavorites();
-    return favorites;
+    const events = [];
+    for (const fav of favorites){
+      const event = await eventRepository.findById(fav.event_id);
+      if (event){
+        events.push(event);
+      }
+    }
+    return deleteOldEvents(events);
   }
 }
 function deleteOldEvents(events){

@@ -111,7 +111,7 @@ router.post('/:id/chatRoom', async (req, res) => {
   }
 });
 
-router.get('/favoritesRanking', async (req, res) =>{
+router.get('/favorites/Ranking', async (req, res) =>{
   try {
     const ranking = await eventService.getFavoritesRanking();
     res.json(ranking);
