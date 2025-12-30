@@ -120,7 +120,7 @@ async function deleteEvent(eventId) {
   await db.query(sql, [eventId]);
 }
 
-// ✅ NEU: Welche Events hat ein User gejoined?
+// Welche Events hat ein User gejoined?
 async function findJoinedEventIds(userId) {
   const sql = `
     SELECT event_id
@@ -154,6 +154,17 @@ async function addNewMessage(message) {
   return rows[0];
 }
 
+async function findAllFavorites(){
+  const sql = `
+    SELECT event_id, COUNT(*) AS favorite_count
+    FROM favorites
+    GROUP BY event_id
+    ORDER BY favorite_count DESC;
+  `;
+  const { rows } = await db.query(sql);
+  return rows;
+}
+
 module.exports = {
   findAll,
   create,
@@ -164,5 +175,6 @@ module.exports = {
   deleteEvent,
   findJoinedEventIds,
   getChatHistory,
-  addNewMessage
+  addNewMessage,
+  findAllFavorites
 };

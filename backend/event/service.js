@@ -2,11 +2,13 @@ const eventRepository = require('./repository');
 
 class EventService {
   async getAllEvents() {
-    return await eventRepository.findAll();
+    const events = await eventRepository.findAll();
+    return deleteOldEvents(events);
   }
 
   async getEventById(eventId) {
-    return await eventRepository.findById(eventId);
+    const event = await eventRepository.findById(eventId);
+    return event;
   }
 
   async createEvent(eventData) {
@@ -70,7 +72,7 @@ class EventService {
     await eventRepository.deleteEvent(eventId);
   }
 
-  // ✅ NEU: joined events ids
+  // joined events ids
   async getJoinedEventIds(userId) {
     return await eventRepository.findJoinedEventIds(userId);
   }
@@ -87,6 +89,21 @@ class EventService {
     }
     return await eventRepository.addNewMessage(message);
   }
+  async getFavoritesRanking(){
+    const favorites = await eventRepository.findAllFavorites();
+    return favorites;
+  }
+}
+function deleteOldEvents(events){
+
+  const now = new Date();
+ 
+  // set 'now' to the start of the day.
+   now.setHours(0, 0, 0, 0);
+
+  return events.filter(event => {
+    return new Date(event.event_date) >= now;
+  });
 }
 
 module.exports = new EventService();

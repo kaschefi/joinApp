@@ -81,10 +81,10 @@ INSERT INTO users (username, password_hash, role) VALUES
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
 INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants, price, duration) VALUES 
-(1, 'Sunday Soccer League', 'Friendly match.', 'Sport', '2025-12-01 10:00:00', 'Central Park', 22, 5, 90),
-(2, 'Javascript Workshop', 'Node.js basics.', 'Lernen', '2025-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
-(3, 'Jazz Night', 'Live music.', 'Kunst & Kultur', '2025-12-10 20:00:00', 'Blue Note', 50, 20, 180),
-(1, 'Morning Yoga', 'Zen start.', 'Sport', '2025-12-02 07:00:00', 'Community Center', 10, 10, 60);
+(1, 'Sunday Soccer League', 'Friendly match.', 'Sport', '2026-12-01 10:00:00', 'Central Park', 22, 5, 90),
+(2, 'Javascript Workshop', 'Node.js basics.', 'Lernen', '2026-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
+(3, 'Jazz Night', 'Live music.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Blue Note', 50, 20, 180),
+(1, 'Morning Yoga', 'Zen start.', 'Sport', '2026-12-02 7:00:00', 'Community Center', 10, 10, 60);
 -- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
 INSERT INTO participations (user_id, event_id) VALUES 
@@ -104,7 +104,8 @@ INSERT INTO chat_messages (event_id, sender_id, message_text) VALUES
 -- 5. Create FAVORITES (Saved events)
 INSERT INTO favorites (user_id, event_id) VALUES 
 (2, 3), -- Bob favorited the Jazz Night
-(4, 1); -- Diana favorited the Soccer match
+(4, 1), -- Diana favorited the Soccer match
+(2, 1);
 SELECT 
     u.username AS participant_name, 
     e.title AS event_title, 
@@ -113,3 +114,5 @@ SELECT
 FROM participations p
 JOIN users u ON p.user_id = u.id
 JOIN events e ON p.event_id = e.id;
+
+SELECT event_id FROM favorites WHERE user_id = 2

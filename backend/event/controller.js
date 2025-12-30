@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// ✅ NEU: GET /events/joined/:userId -> [eventId, eventId, ...]
+// GET /events/joined/:userId -> [eventId, eventId, ...]
 router.get('/joined/:userId', async (req, res) => {
   const userId = parseInt(req.params.userId, 10);
   if (Number.isNaN(userId)) return res.status(400).json({ error: 'Invalid userId' });
@@ -111,4 +111,12 @@ router.post('/:id/chatRoom', async (req, res) => {
   }
 });
 
+router.get('/favoritesRanking', async (req, res) =>{
+  try {
+    const ranking = await eventService.getFavoritesRanking();
+    res.json(ranking);
+  }catch (error){
+
+  }
+})
 module.exports = router;
