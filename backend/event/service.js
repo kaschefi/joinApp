@@ -94,6 +94,7 @@ class EventService {
     const events = [];
     for (const fav of favorites){
       const event = await eventRepository.findById(fav.event_id);
+      event.favorite_count = parseInt(fav.favorite_count,10);
       if (event){
         events.push(event);
       }
