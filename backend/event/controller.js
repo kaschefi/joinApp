@@ -119,4 +119,13 @@ router.get('/favorites/Ranking', async (req, res) =>{
 
   }
 })
+router.get('/search/:term', async (req, res) =>{
+  try{
+    const term = req.params.term.toLocaleLowerCase();
+    const event = await eventService.searchEvents(term);
+    res.json(event);
+  }catch(error){
+    res.status(500).json({ error: error.message });
+  }
+})
 module.exports = router;

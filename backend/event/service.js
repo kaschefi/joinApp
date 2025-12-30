@@ -100,6 +100,19 @@ class EventService {
     }
     return deleteOldEvents(events);
   }
+  async searchEvents(keyword){
+   const allEvents = await eventRepository.findAll();
+   const result = [];
+    for (const event of allEvents){
+
+      if (event.title.toLowerCase().includes(keyword) ||
+        event.description.toLowerCase().includes(keyword) ||
+         event.organizer_name.toLowerCase().includes(keyword)){
+        result.push(event);
+      }
+    }
+    return deleteOldEvents(result);
+  }
 }
 function deleteOldEvents(events){
 
