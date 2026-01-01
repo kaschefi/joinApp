@@ -38,6 +38,28 @@
         <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
       </div>
     </div>
+  <!-- Auth Error Banner (nur wenn nicht eingeloggt) -->
+<div id="auth-error-banner">
+  <div class="banner-card">
+    <div class="banner-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 9v4"></path>
+        <path d="M12 17h.01"></path>
+        <path d="M10.3 3.5h3.4L21 20H3L10.3 3.5Z"></path>
+      </svg>
+    </div>
+
+    <h2>Bitte einloggen</h2>
+    <p>Du musst eingeloggt sein, um ein Event zu erstellen.</p>
+
+    <div class="banner-actions">
+      <a class="btn-primary" href="/login">Zum Login</a>
+      <button class="back-btn" type="button" id="banner-back-btn">Zurück</button>
+    </div>
+  </div>
+</div>
+
+  
   </header>
 
   <main>

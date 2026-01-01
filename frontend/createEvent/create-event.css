@@ -1,3 +1,7 @@
+/* =============================
+   Create Event Page Styling
+   ============================= */
+
 .create-event-section {
   background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   min-height: calc(100vh - 160px);
@@ -23,6 +27,17 @@
   box-sizing: border-box;
 }
 
+/* Row handling */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row.triple {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
 .form-header {
   text-align: center;
   margin-bottom: 32px;
@@ -38,20 +53,11 @@
   color: var(--muted);
 }
 
+/* Form Layout */
 .event-form {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.form-row.triple {
-  grid-template-columns: 1fr 1fr 1fr;
 }
 
 .form-group {
@@ -90,6 +96,7 @@
 }
 
 .form-group input::placeholder,
+.form-group select::placeholder,
 .form-group textarea::placeholder {
   font-family: inherit;
   font-size: 15px;
@@ -97,6 +104,7 @@
   opacity: 1;
 }
 
+/* Buttons in footer */
 .btn-secondary {
   background: transparent;
   border: 1px solid var(--border);
@@ -109,6 +117,7 @@
   background: #f9fafb;
 }
 
+/* Form Footer */
 .form-footer {
   margin-top: 20px;
   display: flex;
@@ -118,6 +127,117 @@
   padding-top: 24px;
 }
 
+/* =============================
+   AUTH ERROR BANNER (Julia Style)
+   ============================= */
+
+#auth-error-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none; /* wird per JS eingeblendet */
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+
+  background: rgba(17, 24, 39, 0.45); /* dunkler Overlay */
+  backdrop-filter: blur(3px);
+}
+
+#auth-error-banner.show {
+  display: flex;
+}
+
+.banner-card {
+  width: 92%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 34px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.18);
+  border: 1px solid #f3f4f6;
+  text-align: center;
+}
+
+.banner-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.10);
+  border: 1px solid rgba(124, 58, 237, 0.18);
+}
+
+.banner-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--purple);
+  stroke-width: 2;
+  fill: none;
+}
+
+.banner-card h2 {
+  margin: 6px 0 10px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.banner-card p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.banner-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* “Zurück” Button – ähnlich wie Chat Button Style */
+.banner-actions .back-btn {
+  border-radius: 14px;
+  padding: 12px 18px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fafafa;
+  border: 1.5px solid #e5e7eb;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.banner-actions .back-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 12px rgba(0,0,0,.08);
+}
+
+.banner-actions .back-btn:active {
+  transform: translateY(0);
+}
+
+/* “Zum Login” – benutzt euren btn-primary Look */
+.banner-actions .btn-primary {
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+}
+
+/* Responsive Form */
 @media (max-width: 600px) {
   .form-row, .form-row.triple {
     grid-template-columns: 1fr;
@@ -127,63 +247,3 @@
     margin: 10px;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-/* ===== NAVBAR (kopiert von Homepage damit es ident aussieht) ===== */
-.navbar{background:var(--nav);position:sticky;top:0;z-index:50}
-.navbar-container{
-  max-width:var(--container);
-  margin:0 auto;
-  padding:14px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-.logo{display:flex;align-items:center;gap:10px;min-width:180px}
-.logo img{width:34px;height:34px}
-.logo-text{color:#fff;font-weight:800;font-size:20px}
-.logo-text .accent{color:var(--lime)}
-.nav-links{display:flex;gap:18px;align-items:center}
-.nav-links a{color:rgba(255,255,255,.92);font-weight:600;padding:8px 10px;border-radius:12px}
-.nav-links a:hover{background:rgba(255,255,255,.08)}
-.nav-actions{display:flex;gap:10px;align-items:center}
-
-/* Hallo, Username ohne Umrandung */
-.user-greeting{
-  color:#fff;
-  font-weight:800;
-  padding:0;
-  border:none;
-  background:transparent;
-}
-
-/* Login/Registrieren/Logout Links */
-.nav-actions a{
-  color:#fff;font-weight:700;
-  padding:10px 14px;border-radius:14px;
-  border:1px solid rgba(255,255,255,.35);
-  background:transparent;
-}
-.nav-actions a:hover{background:rgba(255,255,255,.08)}
-
-/* Logout Button (gleich wie outline style) */
-.btn-outline{
-  color:#fff;
-  font-weight:700;
-  padding:10px 14px;
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,.35);
-  background:transparent;
-}
-.btn-outline:hover{background:rgba(255,255,255,.08)}
-
