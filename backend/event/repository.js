@@ -156,9 +156,10 @@ async function addNewMessage(message) {
 
 async function deleteMessage(eventId, messageId) {
   const sql = `
-    DELETE FROM chat_messages
+    UPDATE chat_messages
+    SET is_deleted = TRUE
     WHERE event_id = $1 AND id = $2
-    RETURNING id AND SET is_deleted = TRUE;
+    RETURNING id;
   `;
   const { rows } = await db.query(sql, [eventId, messageId]);
   return rows.length;

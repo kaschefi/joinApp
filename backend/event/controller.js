@@ -110,29 +110,33 @@ router.post('/:id/chatRoom', async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
+// DELETE /events/:id/chatRoom
 router.delete('/:id/chatRoom', async (req, res) => {
-  try{
-    const eventId = req.params.id;
-    const messageId = req.body.messageId;
-    const result = await eventService.deleteMessage(eventId, messageId);
-    res.json(result);
-  }catch(error){
+  try {
+    const { messageId } = req.body;
+    const result = await eventService.deleteMessage(req.params.id, messageId);
+    
+    if (result) {
+      return res.status(200).json({ success: true });
+    }
+  } catch (error) {
     res.status(500).json({ error: error.message });
   }
-})
+});
 
+// PUT /events/:id/chatRoom
 router.put('/:id/chatRoom', async (req, res) => {
-  try{
-    const eventId = req.params.id;
-    const messageId = req.body.messageId;
-    const newContent = req.body.newContent;
-    const result = await eventService.editMessage(eventId, messageId, newContent);
-    res.json(result);
-  }catch(error){
+  try {
+    const { messageId, newContent } = req.body;
+    const result = await eventService.editMessage(req.params.id, messageId, newContent);
+    
+    if (result) {
+      return res.status(200).json({ success: true });
+    }
+  } catch (error) {
     res.status(500).json({ error: error.message });
   }
-})
+});
 
 router.get('/favorites/Ranking', async (req, res) =>{
   try {

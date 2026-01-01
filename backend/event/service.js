@@ -97,6 +97,7 @@ class EventService {
       error.statusCode = 404;
       throw error;
     }
+    return true;
   }
 
   async editMessage(eventId, messageId, newContent){
@@ -106,6 +107,7 @@ class EventService {
       error.statusCode = 404;
       throw error;
     }
+    return true;
   }
 
   async getFavoritesRanking(){

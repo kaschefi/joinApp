@@ -31,13 +31,13 @@ async function loadChatRoom(eventId) {
   await loadMessages(eventId);
 }
 
-async function loadMessages(eventId) {
+async function loadMessages(eventId , force = false) {
   const currentUser = getCurrentUser();
   const messagesArea = document.getElementById('messages-area');
 
   if (!messagesArea) return;
 
-  // ✅ Extra-Schutz: falls User doch nicht da ist
+  //Extra-Schutz: falls User doch nicht da ist
   if (!currentUser) {
     alert('Bitte logge dich ein, um den Chat zu verwenden.');
     window.location.href = '/login';
@@ -50,8 +50,8 @@ async function loadMessages(eventId) {
 
     const messages = await response.json();
 
-    // Only rebuild if there are actually new messages
-    if (messages.length === lastCount) return;
+    // Only rebuild if there are actually new messages or messages were deleted or edited
+    if (!force && messages.length === lastCount) return;
 
     const isNearBottom =
       messagesArea.scrollHeight - messagesArea.scrollTop <= messagesArea.clientHeight + 100;
@@ -65,22 +65,48 @@ async function loadMessages(eventId) {
       const messageSender = document.createElement('div');
       const messageText = document.createElement('div');
       const messageTime = document.createElement('div');
+      const editMessageBtn = document.createElement('img');
+      const deleteMessageBtn = document.createElement('img');
+      const messageHeader = document.createElement('div');
+      messageHeader.classList.add('message-header');
 
       messageContainer.classList.add('message-container');
       messageElement.classList.add('message-bubble');
 
+      editMessageBtn.classList.add('edit-message-btn');
+      deleteMessageBtn.classList.add('delete-message-btn');
+      editMessageBtn.src = 'assets/edit.svg';
+      deleteMessageBtn.src = 'assets/delete.svg';
+
+
+    
       if (msg.sender_id === currentUser.id) {
         messageElement.classList.add('own-message');
         msg.user_name = 'Me';
+        const btnContainer = document.createElement('div');
+        btnContainer.classList.add('message-actions');
+
+        deleteMessageBtn.onclick = () => deleteMessage(eventId, msg.id);
+        editMessageBtn.onclick = () => {
+            const newText = prompt("Edit your message:", msg.message_text);
+            if (newText) editMessage(eventId, msg.id, newText);
+        };
+        btnContainer.appendChild(editMessageBtn);
+        btnContainer.appendChild(deleteMessageBtn);
+        
+        messageSender.textContent = msg.user_name;
+        messageHeader.appendChild(messageSender);
+        messageHeader.appendChild(btnContainer);
       } else {
         messageElement.classList.add('other-message');
+        messageSender.textContent = msg.user_name;
+        messageHeader.appendChild(messageSender);
       }
 
-      messageSender.textContent = msg.user_name;
       messageText.textContent = msg.message_text;
       messageTime.textContent = new Date(msg.sent_at).toLocaleString();
 
-      messageElement.appendChild(messageSender);
+      messageElement.appendChild(messageHeader);
       messageElement.appendChild(messageText);
       messageElement.appendChild(messageTime);
 
@@ -93,14 +119,51 @@ async function loadMessages(eventId) {
       messagesArea.scrollTop = messagesArea.scrollHeight;
       isfirstload = false;
     }
+
   } catch (err) {
     console.error(err);
     messagesArea.textContent = 'Error loading chat history. Check console.';
   }
 }
 
+async function deleteMessage(eventId, messageId){
+  try {
+    const response = await fetch(`/events/${eventId}/chatRoom`,{
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messageId: messageId })
+    });
+        
+    if(response.ok){
+      lastCount = 0;
+      await loadMessages(eventId, true); 
+    }
+  }catch(err){
+    console.error(err);
+  }
+}
+
+async function editMessage(eventId, messageId, newContent) {
+  try {
+    const response = await fetch(`/events/${eventId}/chatRoom`,{
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messageId: messageId, newContent: newContent })
+    });
+    if(response.ok){
+      lastCount = 0;
+      await loadMessages(eventId , true); 
+    }
+    else {
+      const errorData = await response.json();
+      alert("Server Error: " + errorData.error);
+    }
+  }catch(err){
+    console.error(err);
+  }
+}
 document.addEventListener('DOMContentLoaded', () => {
-  // ✅ 1) Auth Check: Chat nur wenn eingeloggt
+  //  1) Auth Check: Chat nur wenn eingeloggt
   const user = getCurrentUser();
   if (!user) {
     alert('Bitte logge dich ein, um den Chat zu verwenden.');
@@ -130,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentUser = getCurrentUser();
     const text = messageInput.value.trim();
 
-    // ✅ nochmal Schutz
+    //  nochmal Schutz
     if (!currentUser) {
       alert('Bitte logge dich ein, um Nachrichten zu senden.');
       window.location.href = '/login';

@@ -156,7 +156,45 @@ main {
 .other-message div:nth-child(1) { /* Sender Name color */
     color: #6B3AC1; /* Use purple for sender name */
 }
+/* Layout for the Name + Buttons row */
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 4px;
+}
 
+.message-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Styling the buttons */
+.edit-message-btn, .delete-message-btn {
+    color: red;
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.edit-message-btn:hover, .delete-message-btn:hover {
+    opacity: 0.8;
+}
+.edit-message-btn:active, .delete-message-btn:active {
+    opacity: 1;
+}
+
+/* Optional: Hide buttons by default and show on hover */
+.own-message .message-actions {
+    visibility: hidden;
+}
+.own-message:hover .message-actions {
+    visibility: visible;
+}
 /* --- Input Area --- */
 #input-area {
     padding: 20px;
