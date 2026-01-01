@@ -189,11 +189,15 @@ main {
 }
 
 /* Optional: Hide buttons by default and show on hover */
-.own-message .message-actions {
+.message-actions {
     visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease;
 }
-.own-message:hover .message-actions {
+
+.message-bubble:hover .message-actions {
     visibility: visible;
+    opacity: 1;
 }
 /* --- Input Area --- */
 #input-area {

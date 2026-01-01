@@ -31,7 +31,7 @@ async function loadChatRoom(eventId) {
   await loadMessages(eventId);
 }
 
-async function loadMessages(eventId , force = false) {
+async function loadMessages(eventId, force = false) {
   const currentUser = getCurrentUser();
   const messagesArea = document.getElementById('messages-area');
 
@@ -60,6 +60,7 @@ async function loadMessages(eventId , force = false) {
     messagesArea.innerHTML = '';
 
     messages.forEach(msg => {
+      // creating elements 
       const messageContainer = document.createElement('div');
       const messageElement = document.createElement('div');
       const messageSender = document.createElement('div');
@@ -68,44 +69,52 @@ async function loadMessages(eventId , force = false) {
       const editMessageBtn = document.createElement('img');
       const deleteMessageBtn = document.createElement('img');
       const messageHeader = document.createElement('div');
+      // adding class name to them
       messageHeader.classList.add('message-header');
-
       messageContainer.classList.add('message-container');
       messageElement.classList.add('message-bubble');
-
       editMessageBtn.classList.add('edit-message-btn');
       deleteMessageBtn.classList.add('delete-message-btn');
+      //adding the image src to the icons
       editMessageBtn.src = 'assets/edit.svg';
       deleteMessageBtn.src = 'assets/delete.svg';
 
+      const isOwn = msg.sender_id === currentUser.id;
+      const isAdmin = currentUser.role === 'ADMIN';
 
-    
-      if (msg.sender_id === currentUser.id) {
-        messageElement.classList.add('own-message');
-        msg.user_name = 'Me';
-        const btnContainer = document.createElement('div');
-        btnContainer.classList.add('message-actions');
+      // Add classes
+      messageElement.classList.add(isOwn ? 'own-message' : 'other-message');
+      if (isOwn) msg.user_name = 'Me';
 
+      // Determine Actions
+      const btnContainer = document.createElement('div');
+      btnContainer.classList.add('message-actions');
+
+      // Admins can delete anything; Users can delete their own
+      if (isAdmin || isOwn) {
         deleteMessageBtn.onclick = () => deleteMessage(eventId, msg.id);
-        editMessageBtn.onclick = () => {
-            const newText = prompt("Edit your message:", msg.message_text);
-            if (newText) editMessage(eventId, msg.id, newText);
-        };
-        btnContainer.appendChild(editMessageBtn);
         btnContainer.appendChild(deleteMessageBtn);
-        
-        messageSender.textContent = msg.user_name;
-        messageHeader.appendChild(messageSender);
-        messageHeader.appendChild(btnContainer);
-      } else {
-        messageElement.classList.add('other-message');
-        messageSender.textContent = msg.user_name;
-        messageHeader.appendChild(messageSender);
       }
 
+      // Only owners can edit
+      if (isOwn) {
+        editMessageBtn.onclick = () => {
+          const newText = prompt("Edit your message:", msg.message_text);
+          if (newText) editMessage(eventId, msg.id, newText);
+        };
+        btnContainer.appendChild(editMessageBtn);
+      }
+
+      // Build Header
+      messageSender.textContent = msg.user_name;
+      messageHeader.appendChild(messageSender);
+      if (btnContainer.hasChildNodes()) {
+        messageHeader.appendChild(btnContainer);
+      }
+
+      //build body
       messageText.textContent = msg.message_text;
       messageTime.textContent = new Date(msg.sent_at).toLocaleString();
-
       messageElement.appendChild(messageHeader);
       messageElement.appendChild(messageText);
       messageElement.appendChild(messageTime);
@@ -126,39 +135,39 @@ async function loadMessages(eventId , force = false) {
   }
 }
 
-async function deleteMessage(eventId, messageId){
+async function deleteMessage(eventId, messageId) {
   try {
-    const response = await fetch(`/events/${eventId}/chatRoom`,{
+    const response = await fetch(`/events/${eventId}/chatRoom`, {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messageId: messageId })
     });
-        
-    if(response.ok){
+
+    if (response.ok) {
       lastCount = 0;
-      await loadMessages(eventId, true); 
+      await loadMessages(eventId, true);
     }
-  }catch(err){
+  } catch (err) {
     console.error(err);
   }
 }
 
 async function editMessage(eventId, messageId, newContent) {
   try {
-    const response = await fetch(`/events/${eventId}/chatRoom`,{
+    const response = await fetch(`/events/${eventId}/chatRoom`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ messageId: messageId, newContent: newContent })
     });
-    if(response.ok){
+    if (response.ok) {
       lastCount = 0;
-      await loadMessages(eventId , true); 
+      await loadMessages(eventId, true);
     }
     else {
       const errorData = await response.json();
       alert("Server Error: " + errorData.error);
     }
-  }catch(err){
+  } catch (err) {
     console.error(err);
   }
 }

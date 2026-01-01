@@ -54,7 +54,8 @@ CREATE TABLE chat_messages (
     sender_id INT NOT NULL,
     message_text TEXT NOT NULL,
     sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    
+    updated_at TIMESTAMP,      -- Becomes non-null if the message is edited
+    is_deleted BOOLEAN DEFAULT FALSE,
     -- Foreign Keys
     CONSTRAINT fk_chat_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
     CONSTRAINT fk_chat_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE
