@@ -137,7 +137,7 @@ async function getChatHistory(eventId) {
     SELECT c.id, c.event_id, c.sender_id, u.username AS user_name, c.message_text, c.sent_at
     FROM chat_messages c
     JOIN users u ON u.id = c.sender_id
-    WHERE c.event_id = $1
+    WHERE c.event_id = $1 AND c.is_deleted = FALSE
     ORDER BY c.sent_at ASC;
   `;
   const { rows } = await db.query(sql, [eventId]);
@@ -152,6 +152,27 @@ async function addNewMessage(message) {
   `;
   const { rows } = await db.query(sql, [message.event_id, message.user_id, message.content]);
   return rows[0];
+}
+
+async function deleteMessage(eventId, messageId) {
+  const sql = `
+    DELETE FROM chat_messages
+    WHERE event_id = $1 AND id = $2
+    RETURNING id AND SET is_deleted = TRUE;
+  `;
+  const { rows } = await db.query(sql, [eventId, messageId]);
+  return rows.length;
+}
+
+async function editMessage(eventId, messageId, newContent) {
+  const sql = `
+    UPDATE chat_messages
+    SET message_text = $3
+    WHERE event_id = $1 AND id = $2 AND is_deleted = FALSE
+    RETURNING id;
+  `;
+  const { rows } = await db.query(sql, [eventId, messageId, newContent]);
+  return rows.length;
 }
 
 async function findAllFavorites(){
@@ -176,5 +197,7 @@ module.exports = {
   findJoinedEventIds,
   getChatHistory,
   addNewMessage,
+  deleteMessage,
+  editMessage,
   findAllFavorites
 };

@@ -111,6 +111,29 @@ router.post('/:id/chatRoom', async (req, res) => {
   }
 });
 
+router.delete('/:id/chatRoom', async (req, res) => {
+  try{
+    const eventId = req.params.id;
+    const messageId = req.body.messageId;
+    const result = await eventService.deleteMessage(eventId, messageId);
+    res.json(result);
+  }catch(error){
+    res.status(500).json({ error: error.message });
+  }
+})
+
+router.put('/:id/chatRoom', async (req, res) => {
+  try{
+    const eventId = req.params.id;
+    const messageId = req.body.messageId;
+    const newContent = req.body.newContent;
+    const result = await eventService.editMessage(eventId, messageId, newContent);
+    res.json(result);
+  }catch(error){
+    res.status(500).json({ error: error.message });
+  }
+})
+
 router.get('/favorites/Ranking', async (req, res) =>{
   try {
     const ranking = await eventService.getFavoritesRanking();

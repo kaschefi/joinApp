@@ -89,6 +89,25 @@ class EventService {
     }
     return await eventRepository.addNewMessage(message);
   }
+
+  async deleteMessage(eventId, messageId){
+    const result = await eventRepository.deleteMessage(eventId, messageId);
+    if (result === 0){
+      const error = new Error('Message not found');
+      error.statusCode = 404;
+      throw error;
+    }
+  }
+
+  async editMessage(eventId, messageId, newContent){
+    const result = await eventRepository.editMessage(eventId, messageId, newContent);
+    if (result === 0){
+      const error = new Error('Message not found');
+      error.statusCode = 404;
+      throw error;
+    }
+  }
+
   async getFavoritesRanking(){
     const favorites = await eventRepository.findAllFavorites();
     const events = [];
