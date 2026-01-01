@@ -63,14 +63,17 @@ async function loadMessages(eventId, force = false) {
       // creating elements 
       const messageContainer = document.createElement('div');
       const messageElement = document.createElement('div');
+      const messageHeader = document.createElement('div');
       const messageSender = document.createElement('div');
-      const messageText = document.createElement('div');
-      const messageTime = document.createElement('div');
       const editMessageBtn = document.createElement('img');
       const deleteMessageBtn = document.createElement('img');
-      const messageHeader = document.createElement('div');
+      const messageText = document.createElement('div');
+      const messageFooter = document.createElement('div');
+      const messageTime = document.createElement('div');
+      const messageIsEdited = document.createElement('div');
       // adding class name to them
       messageHeader.classList.add('message-header');
+      messageFooter.classList.add('message-footer');
       messageContainer.classList.add('message-container');
       messageElement.classList.add('message-bubble');
       editMessageBtn.classList.add('edit-message-btn');
@@ -85,7 +88,6 @@ async function loadMessages(eventId, force = false) {
       // Add classes
       messageElement.classList.add(isOwn ? 'own-message' : 'other-message');
       if (isOwn) msg.user_name = 'Me';
-
       // Determine Actions
       const btnContainer = document.createElement('div');
       btnContainer.classList.add('message-actions');
@@ -112,15 +114,22 @@ async function loadMessages(eventId, force = false) {
         messageHeader.appendChild(btnContainer);
       }
 
-      //build body
+      //build
       messageText.textContent = msg.message_text;
       messageTime.textContent = new Date(msg.sent_at).toLocaleString();
-      messageElement.appendChild(messageHeader);
-      messageElement.appendChild(messageText);
-      messageElement.appendChild(messageTime);
 
-      messageContainer.appendChild(messageElement);
-      messagesArea.appendChild(messageContainer);
+      if (msg.is_edited) {
+        messageIsEdited.textContent = ' (Edited)';
+        messageIsEdited.style.fontStyle = 'italic';
+        messageFooter.appendChild(messageIsEdited);
+        console.log('its working');
+      }
+    messageFooter.appendChild(messageTime);
+    messageElement.appendChild(messageHeader); // nth-child(1)
+    messageElement.appendChild(messageText);   // nth-child(2)
+    messageElement.appendChild(messageFooter); // nth-child(3)
+    messageContainer.appendChild(messageElement);
+    messagesArea.appendChild(messageContainer);
     });
 
     // Auto-scroll to bottom

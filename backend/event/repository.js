@@ -134,7 +134,8 @@ async function findJoinedEventIds(userId) {
 
 async function getChatHistory(eventId) {
   const sql = `
-    SELECT c.id, c.event_id, c.sender_id, u.username AS user_name, c.message_text, c.sent_at
+    SELECT c.id, c.event_id, c.sender_id, u.username AS user_name, c.message_text, c.sent_at , c.updated_at,
+    (c.updated_at IS NOT NULL) AS is_edited
     FROM chat_messages c
     JOIN users u ON u.id = c.sender_id
     WHERE c.event_id = $1 AND c.is_deleted = FALSE
@@ -168,7 +169,7 @@ async function deleteMessage(eventId, messageId) {
 async function editMessage(eventId, messageId, newContent) {
   const sql = `
     UPDATE chat_messages
-    SET message_text = $3
+    SET message_text = $3, updated_at = CURRENT_TIMESTAMP
     WHERE event_id = $1 AND id = $2 AND is_deleted = FALSE
     RETURNING id;
   `;
