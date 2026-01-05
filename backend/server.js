@@ -26,6 +26,12 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/homepage/index.html'));
 });
 
+// Events statisch
+app.use('/all-events', express.static(path.join(__dirname, '../frontend/events')));
+app.get('/all-events', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/events/events.html'));
+});
+
 // Create Event statisch
 app.use('/create-event', express.static(path.join(__dirname, '../frontend/createEvent')));
 app.get('/create-event', (req, res) => {

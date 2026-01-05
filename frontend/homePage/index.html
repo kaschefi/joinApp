@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -77,11 +78,30 @@
         <h2 class="section-title">KATEGORIEN</h2>
 
         <div class="category-grid">
-          <button class="cat" type="button"><span class="cat-icon"><img src="/assets/music.svg" alt="" /></span><span class="cat-label">Musik</span></button>
-          <button class="cat" type="button"><span class="cat-icon"><img src="/assets/sport.svg" alt="" /></span><span class="cat-label">Sport</span></button>
-          <button class="cat" type="button"><span class="cat-icon"><img src="/assets/gaming.svg" alt="" /></span><span class="cat-label">Gaming</span></button>
-          <button class="cat" type="button"><span class="cat-icon"><img src="/assets/learn.svg" alt="" /></span><span class="cat-label">Lernen</span></button>
-          <button class="cat" type="button"><span class="cat-icon"><img src="/assets/culture.svg" alt="" /></span><span class="cat-label">Kunst &amp; Kultur</span></button>
+          <button class="cat" type="button" onclick="window.location.href='/all-events?category=musik'">
+            <span class="cat-icon"><img src="/assets/music.svg" alt="" /></span>
+            <span class="cat-label">Musik</span>
+          </button>
+
+          <button class="cat" type="button" onclick="window.location.href='/all-events?category=sport'">
+            <span class="cat-icon"><img src="/assets/sport.svg" alt="" /></span>
+            <span class="cat-label">Sport</span>
+          </button>
+
+          <button class="cat" type="button" onclick="window.location.href='/all-events?category=gaming'">
+            <span class="cat-icon"><img src="/assets/gaming.svg" alt="" /></span>
+            <span class="cat-label">Gaming</span>
+          </button>
+
+          <button class="cat" type="button" onclick="window.location.href='/all-events?category=lernen'">
+            <span class="cat-icon"><img src="/assets/learn.svg" alt="" /></span>
+            <span class="cat-label">Lernen</span>
+          </button>
+
+          <button class="cat" type="button" onclick="window.location.href='/all-events?category=culture'">
+            <span class="cat-icon"><img src="/assets/culture.svg" alt="" /></span>
+            <span class="cat-label">Kunst &amp; Kultur</span>
+          </button>
         </div>
       </div>
     </section>
@@ -90,7 +110,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">EVENTS</h2>
-          <a class="section-link" href="#events">Alle Events anzeigen →</a>
+          <a class="section-link" href="/all-events">Alle Events anzeigen →</a>
         </div>
         <div id="event-list" class="event-grid"></div>
       </div>
@@ -114,7 +134,8 @@
   </footer>
 
   <script src="/navbar.js"></script>
-<script src="/script.js"></script>
+  <script src="/script.js"></script>
 
 </body>
+
 </html>

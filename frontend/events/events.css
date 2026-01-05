@@ -1,0 +1,136 @@
+/* Hero Section */
+.hero-compact .hero-search {
+    display: block !important;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.hero-compact .search-wrapper {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.hero-compact .search-wrapper input {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: none;
+    box-shadow: var(--shadow);
+}
+
+.hero-compact .search-wrapper input:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.event-count-badge {
+    background: rgba(163, 230, 53, 0.2);
+    color: var(--lime);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    border: 1px solid var(--lime);
+}
+
+@media(max-width: 980px) {
+    .hero-events .hero-illustration {
+        display: none;
+    }
+    .hero-events .hero-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Categories */
+.categories-filter .cat-icon {
+    width: 60px !important; 
+    height: 60px !important;
+}
+
+.categories-filter .cat-icon img {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.categories-filter .cat-label {
+    font-size: 13px !important;
+}
+
+.category-grid {
+    gap: 20px !important;
+    background: none !important;
+}
+
+.cat.filter-chip.active .cat-icon {
+    background: var(--purple);
+    border-color: var(--purple);
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 6px rgba(124,58,237,.15), 0 18px 40px rgba(124,58,237,.35);
+}
+
+.cat.filter-chip.active .cat-icon img {
+    filter: brightness(0) invert(1);
+}
+
+.cat.filter-chip.active .cat-label {
+    color: var(--purple);
+}
+
+.categories-filter {
+    padding: 20px 0 !important;
+}
+
+/* Header */
+.results-header {
+    margin: 40px 0 24px;
+}
+
+.results-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.event-count {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* Adjustment of the grid */
+.events-page-main {
+    padding-bottom: 80px !important;
+}
+
+.events {
+    margin-bottom: 60px;
+}
+
+.event-grid {
+    margin-top: 30px;
+}
+
+.events-page-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Sorgt dafür, dass der Body immer das ganze Fenster füllt */
+    margin: 0;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  margin-top: auto;
+  background:var(--nav);
+  color:rgba(255,255,255,.92);
+  padding:26px 20px;
+  text-align:center;
+}
