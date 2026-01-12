@@ -28,7 +28,6 @@ router.post('/login', async (req, res) => {
     return res.status(status).json({ error: error.message });
   }
 });
-
 router.get('/:userId/favorites', async (req, res) => {
   const { userId } = req.params;
   try{
@@ -37,6 +36,28 @@ router.get('/:userId/favorites', async (req, res) => {
   }catch(error){
     const status = error.statusCode || 500;
     return res.status(status).json({ error: error.message});
+  }
+})
+router.put('/:userId/change/password', async (req, res)=> {
+  try{
+      const { userId } = req.params;
+      const passwords = req.body;
+      const result = userService.setNewPassword(userId, passwords);
+      return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});   
+  }
+})
+router.put('/:userId/change/username', async (req, res)=> {
+  try{
+      const { userId } = req.params;
+      const user = req.body;
+      const result = userService.setNewUsername(userId, user);
+      return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});   
   }
 })
 

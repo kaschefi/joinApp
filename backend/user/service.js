@@ -72,6 +72,11 @@ class UserService {
     return created; // {id, username, role}
   }
 
+  async getUser(userId){
+    const result = userRepository.findByUserId(userId);
+    return result;
+  }
+
   async getFavorites(userId) {
     const favorites = await userRepository.findFavoritesByUserId(userId);
     if (!favorites){
@@ -87,6 +92,25 @@ class UserService {
   }
   async deleteFavorite(userId, eventId){
     const result = await userRepository.removeFavorite(userId, eventId);
+    return result;
+  }
+  async setNewPassword(userId, passwords){
+    const user = this.getUser(userId)
+    const { newPassword, oldPassword} = passwords;
+    let result;
+    if(user.password_hash === oldPassword){
+      result = userRepository.setNewPassword(userId, newPassword);    
+    }
+    return result;
+  }
+  
+  async setNewUsername(userId, newUserData){
+    const {newUsername, password} = newUserData; 
+    const user = this.getUser(userId)
+    let result;
+    if(user.password_hash === password){
+      result = userRepository.setNewUsername(userId, newUsername);    
+    }
     return result;
   }
 }

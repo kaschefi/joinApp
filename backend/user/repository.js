@@ -17,6 +17,20 @@ class UserRepository {
     }
   }
 
+  async findByUserId(userId){
+       try {
+      const query = `
+        SELECT id, username, role, password_hash
+        FROM users
+        WHERE id = $1
+      `;
+      const { rows } = await db.query(query, [userId]);
+      return rows[0] || null;
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
+    } 
+  }
+
   // Für Login (MIT Passwort-Hash, aber wird NIE ans Frontend zurückgegeben)
   async findAuthByUsername(username) {
     try {
@@ -45,6 +59,27 @@ class UserRepository {
     } catch (error) {
       throw new Error('Database error: ' + error.message);
     }
+  }
+
+  async setNewPassword(userId, password){
+      const sql = `
+        UPDATE users
+        SET password_hash = $2,
+        WHERE id = $1
+        RETURNING id;
+      `;
+      const { rows } = await db.query(sql, [userId, password]);
+      return rows.length;
+  }
+    async setNewPassword(userId, username){
+      const sql = `
+        UPDATE users
+        SET username = $2,
+        WHERE id = $1
+        RETURNING id;
+      `;
+      const { rows } = await db.query(sql, [userId, password]);
+      return rows.length;
   }
 
   async findFavoritesByUserId(userId){
