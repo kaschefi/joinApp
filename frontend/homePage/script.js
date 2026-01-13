@@ -24,13 +24,25 @@ function createEventCard(event) {
     label: rawCategory || 'Unbekannt',
     icon: '/assets/music.svg'
   };
-
+   getCurrentUser();
   const card = document.createElement('article');
   card.className = 'event-card';
-
+  const user = getCurrentUser();
   // HEADER
   const header = document.createElement('div');
   header.className = 'event-media';
+
+const editBtn = document.createElement('button');
+editBtn.className = 'event-fav edit-btn'; // Use the same base class 'event-fav' for styling
+editBtn.type = 'button';
+editBtn.setAttribute('aria-label', 'Edit Event');
+
+const editIcon = document.createElement('img');
+editIcon.src = 'assets/edit.svg';
+editIcon.style.width = '20px'; 
+editIcon.style.height = '20px';
+
+editBtn.appendChild(editIcon);
 
   const favBtn = document.createElement('button');
   favBtn.className = 'event-fav';
@@ -82,7 +94,14 @@ function createEventCard(event) {
   badge.className = 'event-badge';
   badge.textContent = category.label;
 
-  header.appendChild(favBtn);
+const controlsContainer = document.createElement('div');
+controlsContainer.className = 'event-controls';
+
+controlsContainer.appendChild(favBtn);
+if (user?.id === event.organizer_id) {
+  controlsContainer.appendChild(editBtn);
+}
+  header.appendChild(controlsContainer)
   header.appendChild(icon);
   header.appendChild(badge);
 
@@ -119,7 +138,7 @@ function createEventCard(event) {
   const actions = document.createElement('div');
   actions.className = 'event-actions';
 
-  const user = getCurrentUser();
+  
   const joinKey = user ? `joinapp.join.${user.id}.${event.id}` : null;
   const isJoined = joinKey ? localStorage.getItem(joinKey) === '1' : false;
 

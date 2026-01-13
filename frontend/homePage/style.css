@@ -288,8 +288,10 @@ main section{padding:54px 0;}
   position:relative;
   height:120px;
   display:flex;
-  align-items:center;
+  align-items:flex-start;
+  padding: 12px;
   justify-content:center;
+  gap: 8px;
   background: linear-gradient(135deg, rgba(130, 57, 255, 0.272), rgba(142, 94, 255, 0.1));
   border-bottom:1px solid var(--border);
 }
@@ -304,18 +306,27 @@ main section{padding:54px 0;}
   padding:6px 12px;
   border-radius:999px;
 }
-.event-fav{
-  position:absolute;
-  top:12px; left:12px;
+.event-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;   
+  gap: 10px;       
+  z-index: 10;     
+}
+.event-fav, .edit-btn{
+  position:relative;
   z-index:5;
   width:42px;height:42px;border-radius:999px;
   background:#fff;
   border:1px solid rgba(124,58,237,.25);
   box-shadow:0 10px 22px rgba(0,0,0,.12);
-  display:flex;align-items:center;justify-content:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
-.event-fav:hover{transform:scale(1.06);}
+.event-fav:hover, .edit-btn:hover{transform:scale(1.06);}
 .event-fav svg{
   width:20px;height:20px;
   stroke:#7c3aed;stroke-width:2;
