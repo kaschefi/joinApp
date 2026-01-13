@@ -43,6 +43,10 @@ app.use('/auth', express.static(path.join(__dirname, '../frontend/auth')));
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/auth/auth.html'));
 });
+app.use('/event', express.static(path.join(__dirname, '../frontend/eventPage')));
+app.get('/event', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/eventPage/index.html'));
+});
 
 // ---------- API ROUTES ----------
 

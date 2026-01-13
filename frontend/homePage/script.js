@@ -129,6 +129,9 @@ function createEventCard(event) {
   joinButton.textContent = isJoined ? CANCEL_TEXT : 'Joinen';
 
   joinButton.addEventListener('click', async () => {
+    //window.location.href = `/eventPage/index.html?id=${event.id}`;
+  
+    
     const user = getCurrentUser();
     if (!user) {
       alert('Bitte melde dich an, um einem Event beizutreten.');
@@ -155,6 +158,7 @@ function createEventCard(event) {
 
     localStorage.setItem(key, currentlyJoined ? '0' : '1');
     await loadEvents();
+    
   });
 
   const chatButton = document.createElement('button');
