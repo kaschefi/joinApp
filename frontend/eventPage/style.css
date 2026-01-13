@@ -76,9 +76,6 @@
 }
 
 /* CSS trick to change Leaflet marker color to PURPLE */
-.leaflet-marker-icon {
-    filter: hue-rotate(45deg) brightness(90%) saturate(150%);
-}
 
 .address-text {
     font-size: 1.1rem;
@@ -88,13 +85,37 @@
 
 /* --- Right Column: Sidebar --- */
 .sticky-card {
+    position: -webkit-sticky;
     position: sticky;
-    top: 120px;
-    background: var(--white);
-    padding: 40px;
-    border-radius: 24px;
-    box-shadow: var(--shadow-strong);
-    border: 1px solid rgba(0,0,0,0.03);
+    top: 40px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    
+    /* Elegant layered shadow */
+    box-shadow: 
+        0 10px 15px -3px rgba(0, 0, 0, 0.05), 
+        0 4px 6px -2px rgba(0, 0, 0, 0.03),
+        0 20px 25px -5px rgba(0, 0, 0, 0.08);
+        
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    z-index: 10;
+    transition: box-shadow 0.3s ease; /* Smooth transition if you want to hover */
+}
+.sticky-card:hover {
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.custom-marker {
+    background: transparent;
+    border: none;
+    /* This adds a realistic shadow following the shape of the SVG pin */
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+    transition: filter 0.2s ease;
+}
+.custom-marker:hover {
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
 }
 
 .price-box {

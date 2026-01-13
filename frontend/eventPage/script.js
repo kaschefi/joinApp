@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         //  Daten vom Backend abrufen
         const response = await fetch(`/events/${eventId}`);
         if (!response.ok) throw new Error("Event nicht gefunden");
-        
+
         const event = await response.json();
 
         //  UI mit Daten füllen
@@ -28,6 +28,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         //  Karte initialisieren (Leaflet)
         if (event.latitude && event.longitude) {
+            const purpleIcon = L.divIcon({
+                html: `
+                 <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                 <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#7c3aed" stroke="white" stroke-width="1"/>
+                 <circle cx="12" cy="9" r="2.5" fill="white"/>
+                 </svg>`,
+                className: 'custom-marker',
+                iconSize: [50, 50],
+                iconAnchor: [25, 50],
+                popupAnchor: [0, -50]
+            });
             const map = L.map('event-map').setView([event.latitude, event.longitude], 15);
 
             // OpenStreetMap Kacheln laden 
@@ -36,7 +47,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }).addTo(map);
 
             // Pin setzen
-            L.marker([event.latitude, event.longitude]).addTo(map)
+            L.marker([event.latitude, event.longitude], { icon: purpleIcon }).addTo(map)
                 .bindPopup(`<b>${event.title}</b><br>${event.location}`)
                 .openPopup();
         } else {
