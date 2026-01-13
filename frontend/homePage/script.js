@@ -24,7 +24,7 @@ function createEventCard(event) {
     label: rawCategory || 'Unbekannt',
     icon: '/assets/music.svg'
   };
-   getCurrentUser();
+  getCurrentUser();
   const card = document.createElement('article');
   card.className = 'event-card';
   const user = getCurrentUser();
@@ -32,17 +32,20 @@ function createEventCard(event) {
   const header = document.createElement('div');
   header.className = 'event-media';
 
-const editBtn = document.createElement('button');
-editBtn.className = 'event-fav edit-btn'; // Use the same base class 'event-fav' for styling
-editBtn.type = 'button';
-editBtn.setAttribute('aria-label', 'Edit Event');
+  const editBtn = document.createElement('button');
+  editBtn.className = 'event-fav edit-btn'; // Use the same base class 'event-fav' for styling
+  editBtn.type = 'button';
+  editBtn.setAttribute('aria-label', 'Edit Event');
 
-const editIcon = document.createElement('img');
-editIcon.src = 'assets/edit.svg';
-editIcon.style.width = '20px'; 
-editIcon.style.height = '20px';
+  const editIcon = document.createElement('img');
+  editIcon.src = 'assets/edit.svg';
+  editIcon.style.width = '20px';
+  editIcon.style.height = '20px';
+  editBtn.appendChild(editIcon);
 
-editBtn.appendChild(editIcon);
+  editBtn.addEventListener('click', ()=>{
+    window.location.href = `/editEvent/index.html?eventId=${event.id}`;
+  })
 
   const favBtn = document.createElement('button');
   favBtn.className = 'event-fav';
@@ -94,13 +97,13 @@ editBtn.appendChild(editIcon);
   badge.className = 'event-badge';
   badge.textContent = category.label;
 
-const controlsContainer = document.createElement('div');
-controlsContainer.className = 'event-controls';
+  const controlsContainer = document.createElement('div');
+  controlsContainer.className = 'event-controls';
 
-controlsContainer.appendChild(favBtn);
-if (user?.id === event.organizer_id) {
-  controlsContainer.appendChild(editBtn);
-}
+  controlsContainer.appendChild(favBtn);
+  if (user?.id === event.organizer_id) {
+    controlsContainer.appendChild(editBtn);
+  }
   header.appendChild(controlsContainer)
   header.appendChild(icon);
   header.appendChild(badge);
@@ -138,7 +141,7 @@ if (user?.id === event.organizer_id) {
   const actions = document.createElement('div');
   actions.className = 'event-actions';
 
-  
+
   const joinKey = user ? `joinapp.join.${user.id}.${event.id}` : null;
   const isJoined = joinKey ? localStorage.getItem(joinKey) === '1' : false;
 
@@ -148,9 +151,9 @@ if (user?.id === event.organizer_id) {
   joinButton.textContent = isJoined ? CANCEL_TEXT : 'Joinen';
 
   joinButton.addEventListener('click', async () => {
-   // window.location.href = `/eventPage/index.html?id=${event.id}`;
-  
-    
+    // window.location.href = `/eventPage/index.html?id=${event.id}`;
+
+
     const user = getCurrentUser();
     if (!user) {
       alert('Bitte melde dich an, um einem Event beizutreten.');
@@ -177,25 +180,25 @@ if (user?.id === event.organizer_id) {
 
     localStorage.setItem(key, currentlyJoined ? '0' : '1');
     await loadEvents();
-    
+
   });
 
   const chatButton = document.createElement('button');
   chatButton.type = 'button';
   chatButton.textContent = 'Chat';
   chatButton.addEventListener('click', () => {
-  const user = getCurrentUser();
+    const user = getCurrentUser();
 
-  //Wenn NICHT eingeloggt -> zum Login schicken
-  if (!user) {
-    alert('Bitte logge dich ein, um den Chat zu verwenden.');
-    window.location.href = '/login';
-    return;
-  }
+    //Wenn NICHT eingeloggt -> zum Login schicken
+    if (!user) {
+      alert('Bitte logge dich ein, um den Chat zu verwenden.');
+      window.location.href = '/login';
+      return;
+    }
 
-  //Eingeloggt -> Chat öffnen
-  window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
-});
+    //Eingeloggt -> Chat öffnen
+    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+  });
 
 
   actions.appendChild(joinButton);
