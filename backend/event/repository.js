@@ -15,6 +15,8 @@ async function findAll() {
       e.price,
       e.duration,
       e.created_at,
+      e.latitude,
+      e.longitude,      
       u.username AS organizer_name,
       COALESCE(COUNT(p.id), 0)::int AS current_participants
     FROM events e
@@ -22,7 +24,7 @@ async function findAll() {
     LEFT JOIN participations p ON p.event_id = e.id
     GROUP BY
       e.id, e.organizer_id, e.title, e.description, e.category, e.event_date,
-      e.location, e.max_participants, e.price, e.duration, e.created_at,
+      e.location, e.max_participants, e.price, e.duration, e.created_at, e.latitude, e.longitude,
       u.username
     ORDER BY e.event_date ASC;
   `;
@@ -33,19 +35,20 @@ async function findAll() {
 async function create(eventData) {
   const {
     title, description, category, event_date, location,
-    max_participants, price, duration, organizer_id
+    max_participants, price, duration, organizer_id,
+    latitude, longitude // Added these
   } = eventData;
 
   const query = `
     INSERT INTO events
-      (title, description, category, event_date, location, max_participants, price, duration, organizer_id)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+      (title, description, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
     RETURNING *;
   `;
 
   const values = [
     title, description, category, event_date, location,
-    max_participants, price, duration, organizer_id
+    max_participants, price, duration, organizer_id, latitude, longitude
   ];
 
   const { rows } = await db.query(query, values);
@@ -66,6 +69,8 @@ async function findById(eventId) {
       e.price,
       e.duration,
       e.created_at,
+      e.latitude,
+      e.longitude,
       u.username AS organizer_name,
       COALESCE(COUNT(p.id), 0)::int AS current_participants
     FROM events e
@@ -74,7 +79,7 @@ async function findById(eventId) {
     WHERE e.id = $1
     GROUP BY
       e.id, e.organizer_id, e.title, e.description, e.category, e.event_date,
-      e.location, e.max_participants, e.price, e.duration, e.created_at,
+      e.location, e.max_participants, e.price, e.duration, e.created_at, e.latitude, e.longitude,
       u.username;
   `;
   const { rows } = await db.query(sql, [eventId]);

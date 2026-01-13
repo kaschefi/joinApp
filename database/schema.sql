@@ -25,6 +25,8 @@ CREATE TABLE events (
 	price INT NOT NULL DEFAULT 0,
     duration INT NOT NULL DEFAULT 60,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+	latitude DOUBLE PRECISION,
+	longitude DOUBLE PRECISION,
     
     -- Foreign Key: Links the event to the user who created it (Organizer)
     CONSTRAINT fk_organizer FOREIGN KEY (organizer_id) REFERENCES users (id) ON DELETE CASCADE
@@ -81,12 +83,11 @@ INSERT INTO users (username, password_hash, role) VALUES
 
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
-INSERT INTO events (organizer_id, title, description, category, event_date, location, max_participants, price, duration) VALUES 
-(1, 'Sunday Soccer League', 'Friendly match.', 'Sport', '2026-12-01 10:00:00', 'Central Park', 22, 5, 90),
-(2, 'Javascript Workshop', 'Node.js basics.', 'Lernen', '2026-12-05 18:00:00', 'Tech Hub', 15, 0, 120),
-(3, 'Jazz Night', 'Live music.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Blue Note', 50, 20, 180),
-(1, 'Morning Yoga', 'Zen start.', 'Sport', '2026-12-02 7:00:00', 'Community Center', 10, 10, 60);
--- 3. Create PARTICIPATIONS (Who joined what?)
+INSERT INTO events (organizer_id, title, description, category, event_date, location, latitude, longitude, max_participants, price, duration) VALUES 
+(1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123, 1020 Wien', 48.2045, 16.4025, 22, 5, 90),
+(2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56, 1070 Wien', 48.1995, 16.3530, 15, 0, 120),
+(3, 'Jazz Night', 'Live music at a classic venue.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Riemergasse 11, 1010 Wien', 48.2075, 16.3755, 50, 20, 180),
+(1, 'Morning Yoga', 'Zen start in the park.', 'Sport', '2026-12-02 07:00:00', 'Parkring 1, 1010 Wien', 48.2055, 16.3785, 10, 10, 60);-- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
 INSERT INTO participations (user_id, event_id) VALUES 
 (3, 1), -- Charlie joins Soccer
@@ -116,4 +117,5 @@ FROM participations p
 JOIN users u ON p.user_id = u.id
 JOIN events e ON p.event_id = e.id;
 
-SELECT event_id FROM favorites WHERE user_id = 2
+SELECT event_id FROM favorites WHERE user_id = 2;
+SELECT * FROM events

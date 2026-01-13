@@ -94,6 +94,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
+    //Coordinates from the address
+    const searchAddress = `${data.location}, Vienna, Austria`;
+    let latitude = null;
+    let longitude = null;
+
+    try {
+      const geoRes = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(searchAddress)}&limit=1`);
+      const geoData = await geoRes.json();
+      if (geoData.features.length > 0) {
+        [longitude, latitude] = geoData.features[0].geometry.coordinates;
+      }
+    } catch (err) {
+      console.warn("Geocoding failed, continuing without coordinates.");
+    }
     const payload = {
       title: data.title,
       description: data.description,
@@ -103,6 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
       max_participants: parseInt(data.max_participants, 10),
       price: parseInt(data.price, 10) || 0,
       duration: parseInt(data.duration, 10) || 60,
+      latitude: latitude,
+      longitude: longitude,
       organizer_id: user.id
     };
 
