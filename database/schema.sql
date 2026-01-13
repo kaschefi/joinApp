@@ -84,10 +84,10 @@ INSERT INTO users (username, password_hash, role) VALUES
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
 INSERT INTO events (organizer_id, title, description, category, event_date, location, latitude, longitude, max_participants, price, duration) VALUES 
-(1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123, 1020 Wien', 48.2045, 16.4025, 22, 5, 90),
-(2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56, 1070 Wien', 48.1995, 16.3530, 15, 0, 120),
-(3, 'Jazz Night', 'Live music at a classic venue.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Riemergasse 11, 1010 Wien', 48.2075, 16.3755, 50, 20, 180),
-(1, 'Morning Yoga', 'Zen start in the park.', 'Sport', '2026-12-02 07:00:00', 'Parkring 1, 1010 Wien', 48.2055, 16.3785, 10, 10, 60);-- 3. Create PARTICIPATIONS (Who joined what?)
+(1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123', 48.2045, 16.4025, 22, 5, 90),
+(2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56', 48.1995, 16.3530, 15, 0, 120),
+(3, 'Jazz Night', 'Live music at a classic venue.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Riemergasse 11', 48.2075, 16.3755, 50, 20, 180),
+(1, 'Morning Yoga', 'Zen start in the park.', 'Sport', '2026-12-02 07:00:00', 'Parkring 1', 48.2055, 16.3785, 10, 10, 60);-- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
 INSERT INTO participations (user_id, event_id) VALUES 
 (3, 1), -- Charlie joins Soccer
