@@ -34,7 +34,16 @@ router.post('/', async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
+router.put('/:id', async (req, res) => {
+  try {
+    const eventId = parseInt(req.params.id, 10);
+    const eventData = req.body;
+    const newEvent = await eventService.editEvent(eventId,eventData);
+    res.status(201).json(newEvent);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
 // GET /events/:id  -> a specific Event
 router.get('/:id', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);

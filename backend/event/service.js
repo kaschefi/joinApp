@@ -14,6 +14,9 @@ class EventService {
   async createEvent(eventData) {
     return await eventRepository.create(eventData);
   }
+  async editEvent(eventId,eventData){
+   return await eventRepository.editEvent(eventId,eventData); 
+  }
 
   async joinEvent(eventId, userId) {
     const event = await eventRepository.findById(eventId);

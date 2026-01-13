@@ -36,7 +36,7 @@ async function create(eventData) {
   const {
     title, description, category, event_date, location,
     max_participants, price, duration, organizer_id,
-    latitude, longitude // Added these
+    latitude, longitude 
   } = eventData;
 
   const query = `
@@ -49,6 +49,32 @@ async function create(eventData) {
   const values = [
     title, description, category, event_date, location,
     max_participants, price, duration, organizer_id, latitude, longitude
+  ];
+
+  const { rows } = await db.query(query, values);
+  return rows[0];
+}
+
+async function editEvent(eventId, eventData) {
+  const {
+    title, description, category, event_date, location,
+    max_participants, price, duration, organizer_id,
+    latitude, longitude 
+  } = eventData;
+
+  const query = `
+    UPDATE events
+    SET (title, description, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
+      = ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+    WHERE id = $12
+    RETURNING *;
+  `;
+
+  const values = [
+    title, description, category, event_date, location,
+    max_participants, price, duration, organizer_id, 
+    latitude, longitude, 
+    eventId
   ];
 
   const { rows } = await db.query(query, values);
@@ -196,6 +222,7 @@ async function findAllFavorites(){
 module.exports = {
   findAll,
   create,
+  editEvent,
   findById,
   countParticipants,
   addParticipation,
