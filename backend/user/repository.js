@@ -1,5 +1,6 @@
 // backend/user/repository.js
 const db = require('../db');
+const { deleteAccount } = require('./service');
 
 class UserRepository {
   // Für UI / allgemein (ohne Passwort)
@@ -60,7 +61,19 @@ class UserRepository {
       throw new Error('Database error: ' + error.message);
     }
   }
-
+  async deleteAccount(userId){
+    try{
+      const query = `
+        DELETE FROM users
+        WHERE id = $1
+        RETURNING *;
+      `;
+      const {rows} = await db.query(query, [userId]);
+      return rows[0];
+    }catch(error){  
+      throw new Error('Database error: ' + error.message);
+    }
+  }
   async setNewPassword(userId, password){
       const sql = `
         UPDATE users

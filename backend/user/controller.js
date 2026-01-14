@@ -60,6 +60,16 @@ router.put('/:userId/change/username', async (req, res)=> {
     return res.status(status).json({ error: error.message});   
   }
 })
+router.delete('/delete/account/:userId', async (req, res)=> {
+  try{
+      const { userId } = req.params;
+      const result = userService.deleteAccount(userId);
+      return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});   
+  }
+})
 
 router.post('/:userId/:eventId/favorites', async (req, res) => {
   const { userId, eventId } = req.params;
@@ -81,5 +91,6 @@ router.delete('/:userId/:eventId/favorites', async (req, res) => {
     return res.status(status).json({ error: error.message});
   }
 })
+
 
 module.exports = router;
