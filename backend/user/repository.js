@@ -1,6 +1,5 @@
 // backend/user/repository.js
 const db = require('../db');
-const { deleteAccount } = require('./service');
 
 class UserRepository {
   // Für UI / allgemein (ohne Passwort)
