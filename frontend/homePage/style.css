@@ -294,6 +294,7 @@ main section{padding:54px 0;}
   gap: 8px;
   background: linear-gradient(135deg, rgba(130, 57, 255, 0.272), rgba(142, 94, 255, 0.1));
   border-bottom:1px solid var(--border);
+  align-items: center;
 }
 .event-cat-icon{width:42px;height:42px;}
 .event-badge{
