@@ -13,11 +13,11 @@ async function sendTestEmail() {
 
     //  Define the 'Mail Options' (The envelope)
     const mailOptions = {
-        from: `Uni Project <${process.env.EMAIL_USER}>`,
+        from: `JoinApp <${process.env.EMAIL_USER}>`,
         to: 'kaschefirad@gmail.com',
         subject: 'Node.js Email Test',
         text: 'This email was sent successfully using Node.js and an App Password!',
-        html: '<h1>Success!</h1><p>Your uni project email system is working.</p>'
+        html: '<h1>Success!</h1><p>email system is working.</p>'
     };
 
     //  Send the mail
