@@ -22,6 +22,11 @@
     overflow: hidden;
 }
 
+.auth-card button[type="submit"] {
+    cursor: pointer;
+    margin-top: 25px;
+}
+
 .auth-header {
     margin: -40px -40px 20px -40px; 
     padding: 30px 40px;
@@ -39,7 +44,7 @@
 }
 
 .auth-welcome-section {
-    margin-bottom: 40px;   /* Large space between this section and the form */
+    margin-bottom: 40px;
     display: flex;
     flex-direction: column;
 }
@@ -71,6 +76,24 @@
     padding: 14px;
     cursor: pointer;
 }
+
+/* Container-Erweiterung für Signup */
+.auth-container.wide {
+    max-width: 600px;
+}
+
+/* Flex-Row für Felder nebeneinander */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
 
 .password-wrapper {
     position: relative;
@@ -160,4 +183,12 @@
     color: var(--purple);
     font-weight: 700;
     text-decoration: none;
+}
+
+/* Mobile Optimierung */
+@media (max-width: 500px) {
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
 }

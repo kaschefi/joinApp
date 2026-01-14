@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JoinApp - Login / Registrierung</title>
+    <title>JoinApp - Login</title>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/auth/auth.css">
 </head>
@@ -25,19 +25,51 @@
             </div>
 
             <form id="auth-form">
+                <div id="signup-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname">Vorname</label>
+                            <input type="text" id="firstname" placeholder="Max">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Nachname</label>
+                            <input type="text" id="lastname" placeholder="Mustermann">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-Mail</label>
+                        <input type="email" id="email" placeholder="max.mustermann@beispiel.at">
+                    </div>
+                </div>
+
                 <div class="form-group">
                     <label for="username">Benutzername</label>
                     <input type="text" id="username" required>
                 </div>
-                <div class="form-group">
-                    <label for="password">Passwort</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="password" required>
-                        <button type="button" id="toggle-password" class="eye-btn">
-                            <img src="/assets/icons/eye-show.svg" id="eye-icon" alt="Passwort zeigen">
-                        </button>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Passwort</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" required>
+                            <button type="button" id="toggle-password" class="eye-btn">
+                                <img src="/assets/icons/eye-show.svg" id="eye-icon" alt="Zeigen">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="confirm-password-group" style="display: none;">
+                        <label for="confirm-password">Passwort wiederholen</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirm-password">
+                            <button type="button" id="toggle-confirm-password" class="eye-btn">
+                                <img src="/assets/icons/eye-show.svg" id="eye-icon-confirm" alt="Zeigen">
+                            </button>
+                        </div>
                     </div>
                 </div>
+
                 <button type="submit" class="btn-accent" id="submit-btn">Einloggen</button>
                 <button type="button" class="btn-secondary" id="back-btn">Zurück</button>
                 <div id="error-message" class="error-box" style="display: none;"></div>
@@ -46,6 +78,8 @@
             <div class="auth-footer">
                 <p id="toggle-text">Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a></p>
             </div>
+            </form>
+
         </div>
     </div>
     <script src="/auth/auth.js"></script>
