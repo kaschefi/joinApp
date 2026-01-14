@@ -1,5 +1,5 @@
 const eventRepository = require('./repository');
-
+const mailer = require('../mailer');
 class EventService {
   async getAllEvents() {
     const events = await eventRepository.findAll();
@@ -82,8 +82,17 @@ class EventService {
       error.statusCode = 404;
       throw error;
     }
-    await eventRepository.deleteEvent(eventId);
+    const Participants = this.getParticipants(eventId)
+    const result = await eventRepository.deleteEvent(eventId);
+    if(result){
+      array.forEach(Participants => {
+        mailer.sendCancelationEmail(Participants.email,event.title);
+      });
+    }
   }
+  async getParticipants(eventId){
+  return eventRepository.getParticipants(eventId);
+}
 
   // joined events ids
   async getJoinedEventIds(userId) {

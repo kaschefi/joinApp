@@ -165,11 +165,20 @@ async function removeParticipation(userId, eventId) {
 async function deleteEvent(eventId) {
   const sql = `
     DELETE FROM events
-    WHERE id = $1;
+    WHERE id = $1; 
   `;
   await db.query(sql, [eventId]);
 }
-
+async function getParticipants(eventId){
+  const participantSql = `
+      SELECT u.email, u.first_name 
+      FROM users u
+      JOIN participations p ON u.id = p.user_id
+      WHERE p.event_id = $1;
+    `;
+    const participantResult = await db.query(participantSql, [eventId]);
+    return participantResult.rows;
+}
 // Welche Events hat ein User gejoined?
 async function findJoinedEventIds(userId) {
   const sql = `
@@ -254,5 +263,6 @@ module.exports = {
   addNewMessage,
   deleteMessage,
   editMessage,
-  findAllFavorites
+  findAllFavorites,
+  getParticipants
 };
