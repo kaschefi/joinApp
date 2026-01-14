@@ -105,6 +105,7 @@ function createEventCard(event) {
 
   // Add classes
   controlsContainer.appendChild(favBtn);
+
   if (isAdmin || isOwn) {
     controlsContainer.appendChild(editBtn);
   }
@@ -163,8 +164,8 @@ function createEventCard(event) {
   joinButton.textContent = isJoined ? CANCEL_TEXT : 'Joinen';
 
   joinButton.addEventListener('click', async () => {
-    // window.location.href = `/eventPage/index.html?id=${event.id}`;
-
+    window.location.href = `/eventPage/index.html?id=${event.id}`;
+/*
 
     const user = getCurrentUser();
     if (!user) {
@@ -192,7 +193,7 @@ function createEventCard(event) {
 
     localStorage.setItem(key, currentlyJoined ? '0' : '1');
     await loadEvents();
-
+*/
   });
 
   const chatButton = document.createElement('button');

@@ -72,6 +72,11 @@ class UserService {
     return created; // {id, username, role}
   }
 
+  async deleteAccount(userId){
+    const result = await userRepository.deleteAccount(userId);
+    return result;
+  }
+
   async getUser(userId){
     const result = userRepository.findByUserId(userId);
     return result;
@@ -103,7 +108,6 @@ class UserService {
     }
     return result;
   }
-  
   async setNewUsername(userId, newUserData){
     const {newUsername, password} = newUserData; 
     const user = this.getUser(userId)
