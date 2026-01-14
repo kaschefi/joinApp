@@ -371,6 +371,11 @@ main section{padding:54px 0;}
   font-weight:600;
   color:#111827;
 }
+.description{
+  white-space: nowrap;   
+  overflow: hidden;   
+  text-overflow: ellipsis;
+}
 .event-actions{
   margin-top:16px;
   display:flex;
