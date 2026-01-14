@@ -94,8 +94,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
+    // Location & Time
+    const fullLocation = `${data.address}, ${data.zip_city}`;
+    const fullDateTime = `${data.event_date}T${data.event_time}`;
+
     //Coordinates from the address
-    const searchAddress = `${data.location}, Vienna, Austria`;
+    const searchAddress = fullLocation;
     let latitude = null;
     let longitude = null;
 
@@ -112,8 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
       title: data.title,
       description: data.description,
       category: data.category,
-      event_date: data.event_date, // YYYY-MM-DDTHH:mm
-      location: data.location,
+      event_date: fullDateTime, // YYYY-MM-DDTHH:mm
+      location: fullLocation,
       max_participants: parseInt(data.max_participants, 10),
       price: parseInt(data.price, 10) || 0,
       duration: parseInt(data.duration, 10) || 60,

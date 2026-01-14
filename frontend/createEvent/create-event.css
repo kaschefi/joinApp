@@ -199,7 +199,7 @@
   flex-wrap: wrap;
 }
 
-/* “Zurück” Button – ähnlich wie Chat Button Style */
+/* “Zurück” Button */
 .banner-actions .back-btn {
   border-radius: 14px;
   padding: 12px 18px;
@@ -228,7 +228,7 @@
   transform: translateY(0);
 }
 
-/* “Zum Login” – benutzt euren btn-primary Look */
+/* “Zum Login” Button */
 .banner-actions .btn-primary {
   height: 48px;
   display: inline-flex;
