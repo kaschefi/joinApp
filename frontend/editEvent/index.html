@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event bearbeiten – JoinApp</title>
+  <title>JoinApp – Event erstellen</title>
 
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/create-event/create-event.css" />
 </head>
 
 <body>
+  <!-- Navbar  -->
   <header class="navbar">
     <div class="navbar-container">
       <a class="logo-link" href="/" aria-label="Go to homepage">
@@ -26,53 +28,55 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Username -->
         <span id="user-greeting" class="user-greeting" style="display:none;"></span>
 
-
+        <!-- Login & Registrieren removed when logged in -->
         <a href="/login" id="login-link">Login</a>
         <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
 
-
+        <!-- Logout Button -->
         <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
       </div>
     </div>
-  <!-- Auth Error Banner (nur wenn nicht eingeloggt) -->
-<div id="auth-error-banner">
-  <div class="banner-card">
-    <div class="banner-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 9v4"></path>
-        <path d="M12 17h.01"></path>
-        <path d="M10.3 3.5h3.4L21 20H3L10.3 3.5Z"></path>
-      </svg>
+    <!-- Auth Error Banner (if not logged in) -->
+    <div id="auth-error-banner">
+      <div class="banner-card">
+        <div class="banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.3 3.5h3.4L21 20H3L10.3 3.5Z"></path>
+          </svg>
+        </div>
+
+        <h2>Bitte einloggen</h2>
+        <p>Du musst eingeloggt sein, um ein Event zu erstellen.</p>
+
+        <div class="banner-actions">
+          <a class="btn-primary" href="/login">Zum Login</a>
+          <button class="back-btn" type="button" id="banner-back-btn">Zurück</button>
+        </div>
+      </div>
     </div>
 
-    <h2>Bitte einloggen</h2>
-    <p>Du musst eingeloggt sein, um ein Event zu erstellen.</p>
 
-    <div class="banner-actions">
-      <a class="btn-primary" href="/login">Zum Login</a>
-      <button class="back-btn" type="button" id="banner-back-btn">Zurück</button>
-    </div>
-  </div>
-</div>
-
-  
   </header>
 
   <main>
     <section class="create-event-section">
       <div class="container form-card">
         <div class="form-header">
-          <h1>Event bearbeiten</h1>
+          <h1>Neues Event erstellen</h1>
+          <p>Fülle die Details aus, um dein Event zu veröffentlichen.</p>
         </div>
 
-     
         <form class="event-form">
           <div class="form-row">
             <div class="form-group">
               <label for="title">Titel des Events</label>
-              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required maxlength="100">
+              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required
+                maxlength="100">
             </div>
 
             <div class="form-group">
@@ -90,17 +94,29 @@
 
           <div class="form-group">
             <label for="description">Beschreibung</label>
-            <textarea id="description" name="description" rows="4" placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
+            <textarea id="description" name="description" rows="4"
+              placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="event_date">Datum & Uhrzeit</label>
-              <input type="datetime-local" id="event_date" name="event_date" required>
+              <label for="zip_city">PLZ & Stadt</label>
+              <input type="text" id="zip_city" name="zip_city" placeholder="12345 Stadt" required>
             </div>
             <div class="form-group">
-              <label for="location">Ort</label>
-              <input type="text" id="location" name="location" placeholder="Straße, Stadt oder Location" required>
+              <label for="address">Straße & Hausnummer</label>
+              <input type="text" id="address" name="address" placeholder="Musterstraße 1" required>
+            </div>
+
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event_date">Datum</label>
+              <input type="date" id="event_date" name="event_date" required>
+            </div>
+            <div class="form-group">
+              <label for="event_time">Uhrzeit</label>
+              <input type="time" id="event_time" name="event_time" required>
             </div>
           </div>
 
@@ -121,7 +137,7 @@
 
           <div class="form-footer">
             <button type="button" class="btn-secondary" onclick="window.history.back()">Abbrechen</button>
-            <button type="submit" class="btn-accent">Event bearbeiten</button>
+            <button type="submit" class="btn-accent">Änderung speichern</button>
           </div>
         </form>
       </div>
@@ -133,7 +149,8 @@
   </footer>
 
   <script src="/navbar.js"></script>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
+
 </html>

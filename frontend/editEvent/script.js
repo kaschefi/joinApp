@@ -1,22 +1,43 @@
 async function fillDetails(eventId) {
   try {
-    const response = await fetch(`/events/${eventId}`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' },
-    });
-    const event = await response.json(); 
+    const response = await fetch(`/events/${eventId}`);
+    if (!response.ok) throw new Error("Event not found");
+    const event = await response.json();
 
-    Object.keys(event).forEach(key => {
+    // Fill simple text/number fields automatically
+    const simpleFields = ['title', 'description', 'category', 'max_participants', 'price', 'duration'];
+    simpleFields.forEach(key => {
       const field = document.getElementById(key);
-      if (field) {
-        if (key === 'event_date' && event[key]) {
-          // Converts "2025-10-12T14:30:00.000Z" to "2025-10-12T14:30"
-          field.value = event[key].substring(0, 16);
-        } else {
-          field.value = event[key];
-        }
-      }
+      if (field) field.value = event[key];
     });
+
+    // Handle Date and Time Split
+    if (event.event_date) {
+      // event.event_date is "2026-12-01T10:00:00.000Z"
+      const [datePart, timePart] = event.event_date.split('T');
+      
+      const dateField = document.getElementById('event_date');
+      const timeField = document.getElementById('event_time');
+      
+      if (dateField) dateField.value = datePart; 
+      if (timeField) timeField.value = timePart.substring(0, 5);
+    }
+
+    // Handle Location Split
+    if (event.location) {
+
+      const parts = event.location.split(',');
+      const addressField = document.getElementById('address');
+      const zipCityField = document.getElementById('zip_city');
+
+      if (addressField && parts[0]) {
+        addressField.value = parts[0].trim();
+      }
+      if (zipCityField && parts[1]) {
+        zipCityField.value = parts[1].trim();
+      }
+    }
+
   } catch (error) {
     console.error("Error fetching event:", error);
   }
@@ -120,26 +141,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
+    // Location & Time
+    const fullLocation = `${data.address}, ${data.zip_city}`;
+    const fullDateTime = `${data.event_date}T${data.event_time}`;
+
     //Coordinates from the address
-    const searchAddress = `${data.location}, Vienna, Austria`;
+    const searchAddress = fullLocation;
     let latitude = null;
     let longitude = null;
 
-    try {
-      const geoRes = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(searchAddress)}&limit=1`);
-      const geoData = await geoRes.json();
-      if (geoData.features.length > 0) {
-        [longitude, latitude] = geoData.features[0].geometry.coordinates;
-      }
-    } catch (err) {
-      console.warn("Geocoding failed, continuing without coordinates.");
-    }
     const payload = {
       title: data.title,
       description: data.description,
       category: data.category,
-      event_date: data.event_date, // YYYY-MM-DDTHH:mm
-      location: data.location,
+      event_date: fullDateTime, // YYYY-MM-DDTHH:mm
+      location: fullLocation,
       max_participants: parseInt(data.max_participants, 10),
       price: parseInt(data.price, 10) || 0,
       duration: parseInt(data.duration, 10) || 60,
@@ -160,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!r.ok) {
         throw new Error(resp.error || 'Fehler beim Speichern.');
       }
-
+      // Inside your submit listener
+      submitBtn.innerHTML = '<span class="spinner"></span> Geolocation wird ermittelt...';
       alert('Event erfolgreich bearbeitet!');
       window.location.href = '/#events';
     } catch (err) {

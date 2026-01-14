@@ -12,10 +12,20 @@ class EventService {
   }
 
   async createEvent(eventData) {
-    return await eventRepository.create(eventData);
+    const newEvent = await eventRepository.create(eventData);
+
+    findCoordination(newEvent.id, newEvent.location).catch(err =>
+      console.error("Background Geocoding Error:", err)
+    );
+    return newEvent;
   }
-  async editEvent(eventId,eventData){
-   return await eventRepository.editEvent(eventId,eventData); 
+
+  async editEvent(eventId, eventData) {
+    const updatedEvent = await eventRepository.editEvent(eventId, eventData);
+    findCoordination(eventId, eventData.location).catch(err =>
+      console.error("Background Geocoding Error:", err)
+    );
+    return updatedEvent;
   }
 
   async joinEvent(eventId, userId) {
@@ -93,9 +103,9 @@ class EventService {
     return await eventRepository.addNewMessage(message);
   }
 
-  async deleteMessage(eventId, messageId){
+  async deleteMessage(eventId, messageId) {
     const result = await eventRepository.deleteMessage(eventId, messageId);
-    if (result === 0){
+    if (result === 0) {
       const error = new Error('Message not found');
       error.statusCode = 404;
       throw error;
@@ -103,9 +113,9 @@ class EventService {
     return true;
   }
 
-  async editMessage(eventId, messageId, newContent){
+  async editMessage(eventId, messageId, newContent) {
     const result = await eventRepository.editMessage(eventId, messageId, newContent);
-    if (result === 0){
+    if (result === 0) {
       const error = new Error('Message not found');
       error.statusCode = 404;
       throw error;
@@ -113,42 +123,51 @@ class EventService {
     return true;
   }
 
-  async getFavoritesRanking(){
+  async getFavoritesRanking() {
     const favorites = await eventRepository.findAllFavorites();
     const events = [];
-    for (const fav of favorites){
+    for (const fav of favorites) {
       const event = await eventRepository.findById(fav.event_id);
-      event.favorite_count = parseInt(fav.favorite_count,10);
-      if (event){
+      event.favorite_count = parseInt(fav.favorite_count, 10);
+      if (event) {
         events.push(event);
       }
     }
     return deleteOldEvents(events);
   }
-  async searchEvents(keyword){
-   const allEvents = await eventRepository.findAll();
-   const result = [];
-    for (const event of allEvents){
+  async searchEvents(keyword) {
+    const allEvents = await eventRepository.findAll();
+    const result = [];
+    for (const event of allEvents) {
 
       if (event.title.toLowerCase().includes(keyword) ||
         event.description.toLowerCase().includes(keyword) ||
-         event.organizer_name.toLowerCase().includes(keyword)){
+        event.organizer_name.toLowerCase().includes(keyword)) {
         result.push(event);
       }
     }
     return deleteOldEvents(result);
   }
 }
-function deleteOldEvents(events){
+function deleteOldEvents(events) {
 
   const now = new Date();
- 
+
   // set 'now' to the start of the day.
-   now.setHours(0, 0, 0, 0);
+  now.setHours(0, 0, 0, 0);
 
   return events.filter(event => {
     return new Date(event.event_date) >= now;
   });
 }
+async function findCoordination(eventId, location) {
+  const geoRes = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(location)}&limit=1`);
+  const geoData = await geoRes.json();
 
+  if (geoData.features && geoData.features.length > 0) {
+    const [lon, lat] = geoData.features[0].geometry.coordinates;
+    // Call repository again just to update the coordinates
+    await eventRepository.updateCoordinates(eventId, lat, lon);
+  }
+}
 module.exports = new EventService();

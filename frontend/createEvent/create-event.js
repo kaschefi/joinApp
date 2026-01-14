@@ -99,19 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const fullDateTime = `${data.event_date}T${data.event_time}`;
 
     //Coordinates from the address
-    const searchAddress = fullLocation;
     let latitude = null;
     let longitude = null;
 
-    try {
-      const geoRes = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(searchAddress)}&limit=1`);
-      const geoData = await geoRes.json();
-      if (geoData.features.length > 0) {
-        [longitude, latitude] = geoData.features[0].geometry.coordinates;
-      }
-    } catch (err) {
-      console.warn("Geocoding failed, continuing without coordinates.");
-    }
     const payload = {
       title: data.title,
       description: data.description,

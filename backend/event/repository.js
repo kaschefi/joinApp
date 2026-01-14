@@ -80,7 +80,26 @@ async function editEvent(eventId, eventData) {
   const { rows } = await db.query(query, values);
   return rows[0];
 }
+async function updateCoordinates(eventId, lat, lon){
+  const query = `
+    UPDATE events
+    SET latitude = $1, 
+        longitude = $2
+    WHERE id = $3
+    RETURNING *;
+  `;
 
+  const values = [lat, lon, eventId];
+
+  try {
+    const { rows } = await db.query(query, values);
+    return rows[0];
+  } catch (error) {
+    console.error("Repository Error updating coordinates:", error);
+    throw error;
+  }
+
+}
 async function findById(eventId) {
   const sql = `
     SELECT
@@ -208,6 +227,7 @@ async function editMessage(eventId, messageId, newContent) {
   return rows.length;
 }
 
+
 async function findAllFavorites(){
   const sql = `
     SELECT event_id, COUNT(*) AS favorite_count
@@ -223,6 +243,7 @@ module.exports = {
   findAll,
   create,
   editEvent,
+  updateCoordinates,
   findById,
   countParticipants,
   addParticipation,
