@@ -43,7 +43,7 @@ function createEventCard(event) {
   editIcon.style.height = '20px';
   editBtn.appendChild(editIcon);
 
-  editBtn.addEventListener('click', ()=>{
+  editBtn.addEventListener('click', () => {
     window.location.href = `/editEvent/index.html?eventId=${event.id}`;
   })
 
@@ -100,14 +100,26 @@ function createEventCard(event) {
   const controlsContainer = document.createElement('div');
   controlsContainer.className = 'event-controls';
 
+  const isOwn = user?.id === event.organizer_id;
+  const isAdmin = user?.role === 'ADMIN';
+
+  // Add classes
   controlsContainer.appendChild(favBtn);
-  if (user?.id === event.organizer_id) {
+  if (isAdmin || isOwn) {
     controlsContainer.appendChild(editBtn);
   }
-  header.appendChild(controlsContainer)
-  header.appendChild(icon);
-  header.appendChild(badge);
-
+    header.appendChild(controlsContainer)
+    header.appendChild(icon);
+    header.appendChild(badge);
+  /*
+    controlsContainer.appendChild(favBtn);
+    if (user?.id === event.organizer_id) {
+      controlsContainer.appendChild(editBtn);
+    }
+    header.appendChild(controlsContainer)
+    header.appendChild(icon);
+    header.appendChild(badge);
+  */
   // BODY
   const body = document.createElement('div');
   body.className = 'event-body';
