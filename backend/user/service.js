@@ -32,88 +32,101 @@ class UserService {
   }
 
   // Registrierung mit Username + Password
-  async signup(username, password) {
-    if (!username || !password) {
-      const error = new Error('Username and password are required');
-      error.statusCode = 400;
-      throw error;
-    }
+async signup(userData) {
+  const { username, password, firstname, lastname, email } = userData;
 
-    const cleanUsername = username.trim();
-
-    if (cleanUsername.length < 3) {
-      const error = new Error('Username must be at least 3 characters');
-      error.statusCode = 400;
-      throw error;
-    }
-
-    if (password.length < 6) {
-      const error = new Error('Password must be at least 6 characters');
-      error.statusCode = 400;
-      throw error;
-    }
-
-    // check ob username schon existiert
-    const existing = await userRepository.findByUsername(cleanUsername);
-    if (existing) {
-      const error = new Error('Username already taken');
-      error.statusCode = 409;
-      throw error;
-    }
-
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    const created = await userRepository.create(
-      cleanUsername,
-      passwordHash,
-      'REGISTERED_USER'
-    );
-
-    return created; // {id, username, role}
+  // Comprehensive Presence Validation
+  if (!username || !password || !firstname || !lastname || !email) {
+    const error = new Error('All fields (username, password, name, email) are required');
+    error.statusCode = 400;
+    throw error;
   }
 
-  async deleteAccount(userId){
+  // Data Cleaning
+  const cleanUsername = username.trim();
+  const cleanEmail = email.trim().toLowerCase(); 
+
+  // Length & Format Validations
+  if (cleanUsername.length < 3) {
+    throw Object.assign(new Error('Username must be at least 3 characters'), { statusCode: 400 });
+  }
+  if (password.length < 6) {
+    throw Object.assign(new Error('Password must be at least 6 characters'), { statusCode: 400 });
+  }
+  if (!cleanEmail.includes('@')) { // Simple email check
+    throw Object.assign(new Error('Please provide a valid email address'), { statusCode: 400 });
+  }
+
+  // Duplicate Check (Username AND Email)
+  const existingUser = await userRepository.findByUsername(cleanUsername);
+  if (existingUser) {
+    throw Object.assign(new Error('Username already taken'), { statusCode: 409 });
+  }
+
+  const existingEmail = await userRepository.findByEmail(cleanEmail);
+  if (existingEmail) {
+    throw Object.assign(new Error('Email already registered'), { statusCode: 409 });
+  }
+
+  // Security: Hash Password
+  const passwordHash = await bcrypt.hash(password, 10);
+
+  // 7. Creation
+// In userService.js
+const created = await userRepository.create(
+  cleanUsername,
+  passwordHash,
+  firstname,
+  lastname,
+  cleanEmail,
+  'REGISTERED_USER' // role
+);
+
+  return created; 
+}
+
+  async deleteAccount(userId) {
     const result = await userRepository.deleteAccount(userId);
     return result;
   }
 
-  async getUser(userId){
+  async getUser(userId) {
     const result = userRepository.findByUserId(userId);
     return result;
   }
 
   async getFavorites(userId) {
     const favorites = await userRepository.findFavoritesByUserId(userId);
-    if (!favorites){
+    if (!favorites) {
       return [];
-    }else{
+    } else {
       return favorites;
     }
   }
 
-  async setFavorite(userId, eventId){
+  async setFavorite(userId, eventId) {
     const result = await userRepository.addFavorite(userId, eventId);
     return result;
   }
-  async deleteFavorite(userId, eventId){
+  async deleteFavorite(userId, eventId) {
     const result = await userRepository.removeFavorite(userId, eventId);
     return result;
   }
-  async setNewPassword(userId, passwords){
+  async setNewPassword(userId, passwords) {
     const user = this.getUser(userId)
-    const { newPassword, oldPassword} = passwords;
+    const { newPassword, oldPassword } = passwords;
     let result;
-    if(user.password_hash === oldPassword){
-      result = userRepository.setNewPassword(userId, newPassword);    
+    if (user.password_hash === oldPassword) {
+      result = userRepository.setNewPassword(userId, newPassword);
     }
     return result;
   }
-  async setNewUsername(userId, newUserData){
-    const {newUsername, password} = newUserData; 
+  async setNewUsername(userId, newUserData) {
+    const { newUsername, password } = newUserData;
     const user = this.getUser(userId)
     let result;
-    if(user.password_hash === password){
-      result = userRepository.setNewUsername(userId, newUsername);    
+    if (user.password_hash === password) {
+      result = userRepository.setNewUsername(userId, newUsername);
     }
     return result;
   }

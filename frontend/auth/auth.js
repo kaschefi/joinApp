@@ -131,7 +131,7 @@ authForm.addEventListener('submit', async (e) => {
         payload.lastname = document.getElementById('lastname').value;
         payload.email = document.getElementById('email').value;
     }
-
+ 
     const endpoint = isLoginMode ? '/users/login' : '/users/signup';
 
     try {

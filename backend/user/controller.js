@@ -5,10 +5,10 @@ const userService = require('./service');
 
 // POST /users/signup -> Registrierung
 router.post('/signup', async (req, res) => {
-  const { username, password } = req.body;
+  const userData = req.body;
 
   try {
-    const user = await userService.signup(username, password);
+    const user = await userService.signup(userData);
     return res.status(201).json(user);
   } catch (error) {
     const status = error.statusCode || 500;

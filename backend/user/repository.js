@@ -16,6 +16,19 @@ class UserRepository {
       throw new Error('Database error: ' + error.message);
     }
   }
+  async findByEmail(email) {
+    try {
+      const query = `
+        SELECT id, username,email, role
+        FROM users
+        WHERE email = $1
+      `;
+      const { rows } = await db.query(query, [email]);
+      return rows[0] || null;
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
+    }
+  }
 
   async findByUserId(userId){
        try {
@@ -47,19 +60,20 @@ class UserRepository {
   }
 
   // Neuen User anlegen (Signup)
-  async create(username, passwordHash, role = 'REGISTERED_USER') {
+  async create(username, passwordHash,firstname,lastname,email, role = 'REGISTERED_USER') {
     try {
       const query = `
-        INSERT INTO users (username, password_hash, role)
-        VALUES ($1, $2, $3)
+        INSERT INTO users (username, password_hash, first_name ,last_name, email, role)
+        VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING id, username, role
       `;
-      const { rows } = await db.query(query, [username, passwordHash, role]);
+      const { rows } = await db.query(query, [username, passwordHash, firstname, lastname, email, role]);
       return rows[0];
     } catch (error) {
       throw new Error('Database error: ' + error.message);
     }
   }
+
   async deleteAccount(userId){
     try{
       const query = `

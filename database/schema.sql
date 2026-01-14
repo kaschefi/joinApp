@@ -7,6 +7,9 @@ DROP TABLE IF EXISTS users;
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
+	first_name VARCHAR(100) NOT NULL,
+	last_name VARCHAR(100) NOT NULL,
+	email VARCHAR(255) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'REGISTERED_USER' CHECK (role IN ('REGISTERED_USER', 'ADMIN')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -75,12 +78,39 @@ CREATE TABLE favorites (
 
 -- 1. Create Dummy USERS
 -- (We use fake strings for password_hash for now. In the real app, these will be long encrypted strings)
-INSERT INTO users (username, password_hash, role) VALUES 
-('admin_alice', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'ADMIN'),
-('bob_builder', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER'),
-('charlie_runner', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER'),
-('diana_dev', '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 'REGISTERED_USER');
-
+-- Updated Dummy USERS with missing first_name, last_name, and email
+INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES 
+(
+  'admin_alice', 
+  'Alice', 
+  'Administrator', 
+  'alice@example.com', 
+  '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
+  'ADMIN'
+),
+(
+  'bob_builder', 
+  'Bob', 
+  'Builder', 
+  'bob@example.com', 
+  '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
+  'REGISTERED_USER'
+),
+(
+  'charlie_runner', 
+  'Charlie', 
+  'Runner', 
+  'charlie@example.com', 
+  '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
+  'REGISTERED_USER'
+),
+(
+  'diana_dev', 
+  'Diana', 
+  'Developer', 
+  'diana@example.com', 
+  '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
+  'REGISTERED_USER');
 -- 2. Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
 INSERT INTO events (organizer_id, title, description, category, event_date, location, latitude, longitude, max_participants, price, duration) VALUES 
