@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JoinApp - Event Details</title>
-    
+
     <link rel="stylesheet" href="/homePage/style.css">
     <link rel="stylesheet" href="/events/events.css">
     <link rel="stylesheet" href="style.css">
-    
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
+
 <body>
     <header class="navbar">
         <div class="navbar-container">
@@ -37,7 +39,7 @@
             <section class="event-content">
                 <div class="category-badge" id="event-category"></div>
                 <h1 id="event-title">Lade Event...</h1>
-                
+
                 <div class="event-description-box">
                     <h3>Beschreibung</h3>
                     <p id="event-description"></p>
@@ -46,7 +48,8 @@
                 <div class="location-section">
                     <h3>Standort</h3>
                     <p id="event-address" class="address-text"></p>
-                    <div id="event-map"></div> </div>
+                    <div id="event-map"></div>
+                </div>
             </section>
 
             <aside class="event-sidebar">
@@ -55,7 +58,7 @@
                         <span class="label">Preis</span>
                         <span class="value" id="event-price"></span>
                     </div>
-                    
+
                     <div class="stats-list">
                         <div class="stat-item">
                             <strong>Datum:</strong> <span id="event-date"></span>
@@ -70,9 +73,12 @@
                             <strong>Dauer:</strong> <span id="event-duration"></span> Min.
                         </div>
                     </div>
-
-                    <button id="export-btn" class="btn-primary full-width" onclick="exportToIcs()">export to calender</button>
-                    <a id="chat-link" href="#" class="btn-outline full-width" style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</a>
+                    <div class="btn-holder">
+                        <button id="export-btn" class="btn-primary full-width">export to calender</button>
+                        <button id="google-cal-btn" class="btn-primary full-width">export to google calender</button>
+                    </div>
+                    <a id="chat-link" href="#" class="btn-outline full-width"
+                        style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</a>
                 </div>
             </aside>
         </div>
@@ -86,4 +92,5 @@
     <script src="/navbar.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
