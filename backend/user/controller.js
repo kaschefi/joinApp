@@ -38,7 +38,7 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// ✅ GET /users (ADMIN)
+//  GET /users (ADMIN)
 router.get('/', authenticateToken, async (req, res) => {
   if (req.user.role !== 'ADMIN') {
     return res.status(403).json({ error: 'Only admins can do this.' });
@@ -51,7 +51,7 @@ router.get('/', authenticateToken, async (req, res) => {
   }
 });
 
-// ✅ GET /users/:userId  (self/admin) -> Profil-Daten (Email etc.)
+//  GET /users/:userId  (self/admin) -> Profil-Daten (Email etc.)
 router.get('/:userId', authenticateToken, async (req, res) => {
   const check = requireSelfOrAdmin(req);
   if (!check.ok) return res.status(check.status).json({ error: check.msg });
@@ -64,7 +64,7 @@ router.get('/:userId', authenticateToken, async (req, res) => {
   }
 });
 
-// ✅ GET /users/:userId/joined (self/admin)
+//  GET /users/:userId/joined (self/admin)
 router.get('/:userId/joined', authenticateToken, async (req, res) => {
   const check = requireSelfOrAdmin(req);
   if (!check.ok) return res.status(check.status).json({ error: check.msg });
@@ -129,7 +129,7 @@ router.delete('/delete/account/:userId', authenticateToken, async (req, res) => 
   }
 });
 
-// ✅ ADMIN: POST /users/:userId/block  {reason}
+//  ADMIN: POST /users/:userId/block  {reason}
 router.post('/:userId/block', authenticateToken, async (req, res) => {
   if (req.user.role !== 'ADMIN') {
     return res.status(403).json({ error: 'Only admins can do this.' });

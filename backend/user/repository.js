@@ -104,7 +104,7 @@ class UserRepository {
     return rows[0] || null;
   }
 
-  // ✅ Joined Events inkl. current_participants + organizer_name (ohne GROUP BY Probleme)
+  //  Joined Events inkl. current_participants + organizer_name (ohne GROUP BY Probleme)
   async findJoinedEventsByUserId(userId) {
     const query = `
       SELECT
@@ -121,7 +121,7 @@ class UserRepository {
     return rows;
   }
 
-  // ✅ Favorites inkl. current_participants + organizer_name + saved_at (ohne GROUP BY Fehler)
+  //  Favorites inkl. current_participants + organizer_name + saved_at (ohne GROUP BY Fehler)
   async findFavoritesByUserId(userId) {
     const query = `
       SELECT
