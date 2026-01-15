@@ -131,7 +131,7 @@ authForm.addEventListener('submit', async (e) => {
         payload.lastname = document.getElementById('lastname').value;
         payload.email = document.getElementById('email').value;
     }
- 
+
     const endpoint = isLoginMode ? '/users/login' : '/users/signup';
 
     try {
@@ -144,7 +144,11 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
+            // a token will be send from backend and store in localstorage to check authentication
+            if (data.token) {
+                localStorage.setItem('joinapp_token', data.token);
+            }
             window.location.href = '/';
         } else {
             showError(data.error || "Ein Fehler ist aufgetreten.");

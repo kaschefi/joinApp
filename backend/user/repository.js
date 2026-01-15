@@ -2,6 +2,18 @@
 const db = require('../db');
 
 class UserRepository {
+  async getAllUsers() {
+    try {
+      const query = `
+        SELECT id, username, first_name, last_name, email
+         FROM users
+      `;
+      const { rows } = await db.query(query);
+      return rows;
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
+    }
+  }
   // Für UI / allgemein (ohne Passwort)
   async findByUsername(username) {
     try {
