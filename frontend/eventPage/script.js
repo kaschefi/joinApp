@@ -1,3 +1,38 @@
+const STORAGE_KEY_USER = 'joinapp.currentUser';
+const STORAGE_KEY_TOKEN = 'joinapp_token';
+
+function getCurrentUser() {
+  const raw = localStorage.getItem(STORAGE_KEY_USER);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+function getToken() {
+  return localStorage.getItem(STORAGE_KEY_TOKEN) || null;
+}
+function authHeaders() {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+async function api(url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      ...(options.headers || {}),
+      ...authHeaders(),
+      ...(options.body ? { "Content-Type": "application/json" } : {})
+    }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+function setFavButtonState(btn, isFav) {
+  btn.dataset.fav = isFav ? 'true' : 'false';
+  btn.textContent = isFav ? '★ Entfernen' : '☆ Zu Favorites';
+}
+
+
+
 function formatCalDate(dateInput) {
     const date = new Date(dateInput);
 
@@ -64,6 +99,38 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!response.ok) throw new Error("Event nicht gefunden");
 
         const event = await response.json();
+   // ===== FAVORITES SETUP =====
+const user = getCurrentUser();
+const favBtn = document.getElementById('fav-btn');
+
+if (favBtn) {
+  if (!user) {
+    favBtn.style.display = 'none';
+  } else {
+    // check ob event bereits Favorit ist
+    const favs = await api(`/users/${user.id}/favorites`);
+    const isFav = favs.some(f => String(f.id) === String(event.id));
+    setFavButtonState(favBtn, isFav);
+
+    favBtn.addEventListener('click', async () => {
+      try {
+        if (favBtn.dataset.fav === 'true') {
+          await api(`/users/${user.id}/${event.id}/favorites`, { method: 'DELETE' });
+          setFavButtonState(favBtn, false);
+        } else {
+          await api(`/users/${user.id}/${event.id}/favorites`, { method: 'POST' });
+          setFavButtonState(favBtn, true);
+        }
+
+        // optional: Profil-Page "triggern"
+        localStorage.setItem('joinapp.favsUpdatedAt', Date.now().toString());
+      } catch (err) {
+        alert(`Favorite Fehler: ${err.message}`);
+      }
+    });
+  }
+}
+
 
         //  UI mit Daten füllen
         document.getElementById('event-title').textContent = event.title;

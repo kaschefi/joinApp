@@ -57,7 +57,8 @@ function createEventCard(event) {
     </svg>
   `;
 
-  const favKey = `joinapp.fav.${event.id}`;
+
+ const favKey = `joinapp.fav.${event.id}`;
   favBtn.classList.toggle('active', localStorage.getItem(favKey) === '1');
 
   favBtn.addEventListener('click', async (e) => {
@@ -87,6 +88,8 @@ function createEventCard(event) {
       alert('Fehler beim Favorit speichern.');
     }
   });
+
+
 
   const icon = document.createElement('img');
   icon.className = 'event-cat-icon';
@@ -279,21 +282,77 @@ async function loadEvents() {
 }
 
 async function addFavorite(eventId, userId) {
-  await fetch(`/users/${userId}/${eventId}/favorites`, {
+  const token = window.JoinAppAuth?.getToken?.() || localStorage.getItem('joinapp_token');
+  const res = await fetch(`/users/${userId}/${eventId}/favorites`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
     body: JSON.stringify({ userId, eventId })
   });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
 }
 
 async function deleteFavorite(eventId, userId) {
-  await fetch(`/users/${userId}/${eventId}/favorites`, {
+  const token = window.JoinAppAuth?.getToken?.() || localStorage.getItem('joinapp_token');
+  const res = await fetch(`/users/${userId}/${eventId}/favorites`, {
     method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
     body: JSON.stringify({ userId, eventId })
   });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await syncFavoritesToLocalStorage();
+  } catch (e) {
+    console.warn("Favorites sync failed:", e.message);
+  }
   loadEvents();
 });
+
+async function fetchFavoritesForUser(userId) {
+  const token = window.JoinAppAuth?.getToken?.() || localStorage.getItem('joinapp_token');
+
+  const res = await fetch(`/users/${userId}/favorites`, {
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    }
+  });
+
+  const data = await res.json().catch(() => ([]));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data; // array of events
+}
+
+async function syncFavoritesToLocalStorage() {
+  const user = getCurrentUser();
+  if (!user) return;
+
+  const favEvents = await fetchFavoritesForUser(user.id);
+  const favSet = new Set(favEvents.map(e => String(e.id)));
+
+  // 1) alle bestehenden fav keys dieses users löschen/auf 0 setzen
+  const prefix = `joinapp.fav.${user.id}.`;
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) localStorage.removeItem(k);
+  }
+
+  // 2) die DB favorites als "1" setzen
+  for (const eventId of favSet) {
+    localStorage.setItem(`${prefix}${eventId}`, '1');
+  }
+}
+

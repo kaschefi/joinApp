@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JoinApp – Profil</title>
+
+  <link rel="stylesheet" href="/homePage/style.css" />
+  <link rel="stylesheet" href="/profile/style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="navbar-container">
+      <a class="logo-link" href="/" aria-label="Go to homepage">
+        <span class="logo">
+          <img src="/assets/logo.svg" alt="JoinApp Logo" />
+          <span class="logo-text">Join<span class="accent">App</span></span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/#events">Events</a>
+        <a href="/all-events">Alle Events</a>
+        <a href="/create-event" id="create-event-link">Event erstellen</a>
+        <a href="/profile" id="profile-link" style="display:none;">Profil</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+        <a href="/login" id="login-link">Login</a>
+        <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
+        <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-main">
+    <div class="container profile-grid">
+      <section class="card">
+        <h1>Mein Profil</h1>
+
+        <div class="info-grid">
+          <div class="info-item"><span>ID</span><b id="p-id">–</b></div>
+          <div class="info-item"><span>Username</span><b id="p-username">–</b></div>
+          <div class="info-item"><span>E-Mail</span><b id="p-email">–</b></div>
+          <div class="info-item"><span>Role</span><b id="p-role">–</b></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Username ändern</h2>
+        <form id="form-username" class="form">
+          <input id="new-username" type="text" placeholder="Neuer Username" required />
+          <input id="username-password" type="password" placeholder="Passwort bestätigen" required />
+          <button class="btn-primary full" type="submit">Speichern</button>
+          <p class="hint" id="msg-username"></p>
+        </form>
+
+        <div class="divider"></div>
+
+        <h2>Passwort ändern</h2>
+        <form id="form-password" class="form">
+          <input id="old-password" type="password" placeholder="Altes Passwort" required />
+          <input id="new-password" type="password" placeholder="Neues Passwort (min. 6)" minlength="6" required />
+          <button class="btn-primary full" type="submit">Speichern</button>
+          <p class="hint" id="msg-password"></p>
+        </form>
+
+        <div class="divider"></div>
+
+        <button class="btn-danger full" id="btn-delete" type="button">Account löschen</button>
+      </section>
+
+      <aside class="side">
+        <section class="card">
+          <div class="row">
+            <h2>Joined Events</h2>
+            <button class="btn-outline small" id="reload-joined" type="button">Neu laden</button>
+          </div>
+          <div id="joined-list" class="list"><p class="muted">Lade…</p></div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <h2>Favorites</h2>
+            <button class="btn-outline small" id="reload-favs" type="button">Neu laden</button>
+          </div>
+          <div id="fav-list" class="list"><p class="muted">Lade…</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer"><p>© 2026 JoinApp – Wien</p></footer>
+
+  <script src="/navbar.js"></script>
+  <script src="/profile/script.js"></script>
+</body>
+</html>

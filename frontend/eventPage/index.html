@@ -15,24 +15,35 @@
 
 <body>
     <header class="navbar">
-        <div class="navbar-container">
-            <a class="logo-link" href="/" aria-label="Go to homepage">
-                <span class="logo">
-                    <img src="/assets/logo.svg" alt="JoinApp Logo" />
-                    <span class="logo-text">Join<span class="accent">App</span></span>
-                </span>
-            </a>
-            <nav class="nav-links">
-                <a href="/all-events">Events</a>
-                <a href="/create-event">Event erstellen</a>
-            </nav>
-            <div class="nav-actions">
-                <span id="user-greeting" class="user-greeting" style="display:none;"></span>
-                <a href="/login" id="login-link">Login</a>
-                <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
-            </div>
-        </div>
-    </header>
+  <div class="navbar-container">
+    <a class="logo-link" href="/" aria-label="Go to homepage">
+      <span class="logo">
+        <img src="/assets/logo.svg" alt="JoinApp Logo" />
+        <span class="logo-text">Join<span class="accent">App</span></span>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/all-events">Events</a>
+
+      <!-- wichtig: ID damit navbar.js es show/hide kann -->
+      <a href="/create-event" id="create-event-link">Event erstellen</a>
+
+      <!-- wichtig: Profil-Link + ID -->
+      <a href="/profile" id="profile-link" style="display:none;">Profil</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+
+      <a href="/login" id="login-link">Login</a>
+      <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
+
+      <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
+    </div>
+  </div>
+</header>
+
 
     <main class="event-details-main">
         <div class="container detail-grid">
@@ -76,6 +87,7 @@
                     <div class="btn-holder">
                         <button id="export-btn" class="btn-primary full-width">export to calender</button>
                         <button id="google-cal-btn" class="btn-primary full-width">export to google calender</button>
+
                     </div>
                     <a id="chat-link" href="#" class="btn-outline full-width"
                         style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</a>
