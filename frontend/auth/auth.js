@@ -148,13 +148,15 @@ authForm.addEventListener('submit', async (e) => {
 
             if (!isLoginMode) {
                 showSuccess("Konto erfolgreich erstellt! Du wirst gleich weitergeleitet...");
-                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                localStorage.setItem('joinapp_token', data.token);
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 2500);
             } else {
                 showSuccess("Login erfolgreich! Du wirst gleich weitergeleitet...");
-                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                localStorage.setItem('joinapp_token', data.token);
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 2500);
