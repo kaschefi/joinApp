@@ -144,27 +144,30 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
+            document.title = "⌛ JoinApp - Lädt..."
+
             if (!isLoginMode) {
-                showSuccess("Konto wurde erfolgreich erstellt! Du wirst gleich weitergeleitet...");
+                showSuccess("Konto erfolgreich erstellt! Du wirst gleich weitergeleitet...");
                 localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 2500);
             } else {
+                showSuccess("Login erfolgreich! Du wirst gleich weitergeleitet...");
                 localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 2500);
             }
 
-            } else {
-                showError(data.error || "Ein Fehler ist aufgetreten.");
-            }
-        } catch (error) {
-            console.error("Auth error:", error);
-            showError("Server nicht erreichbar. Bitte versuche es später erneut.");
+        } else {
+            showError(data.error || "Ein Fehler ist aufgetreten.");
         }
-    });
+    } catch (error) {
+        console.error("Auth error:", error);
+        showError("Server nicht erreichbar. Bitte versuche es später erneut.");
+    }
+});
 
 // Password Toggle
 togglePasswordBtn.addEventListener('click', () => {
