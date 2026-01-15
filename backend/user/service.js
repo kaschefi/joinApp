@@ -1,7 +1,9 @@
 // backend/user/service.js
 const bcrypt = require('bcryptjs');
 const userRepository = require('./repository');
-
+const jwt = require('jsonwebtoken');
+const mailer = require('../mailer');
+require('dotenv').config();
 class UserService {
   // Login mit Username + Password
   async login(username, password) {
@@ -26,11 +28,17 @@ class UserService {
       error.statusCode = 401;
       throw error;
     }
-
+    const token = this.generateToken(user);
     // niemals password_hash zurückgeben
-    return { id: user.id, username: user.username, role: user.role };
+    return {
+      token,
+      user: { id: user.id, username: user.username, role: user.role }
+    };
   }
-
+  async getAllUsers() {
+    const result = userRepository.getAllUsers();
+    return result
+  }
   // Registrierung mit Username + Password
   async signup(userData) {
     const { username, password, firstname, lastname, email } = userData;
@@ -67,7 +75,7 @@ class UserService {
     if (existingEmail) {
       throw Object.assign(new Error('Email already registered'), { statusCode: 409 });
     }
-    
+
     const isEmailBlacklisted = await userRepository.isEmailBlacklisted(cleanEmail);
     if (isEmailBlacklisted) {
       throw Object.assign(new Error('This email is Blocked by Admin'), { statusCode: 409 });
@@ -86,8 +94,8 @@ class UserService {
       cleanEmail,
       'REGISTERED_USER' // role
     );
-
-    return created;
+    const token = this.generateToken(created);
+    return {created, created }
   }
 
   async deleteAccount(userId) {
@@ -138,6 +146,7 @@ class UserService {
   async addUserToBlackList(userId, reason) {
     const user = this.getUser(userId);
     userRepository.addEmailToBlackList(user.email, reason);
+    mailer.sendBlockAccountEmail(user.email, user.first_name, reason);
     result = this.deleteAccount(userId);
     return result;
   }
@@ -152,6 +161,14 @@ class UserService {
     }
 
     return result;
+  }
+  generateToken(user) {
+    const token = jwt.sign(
+      { id: user.id, username: user.username, role: user.role },
+      process.env.JWT_SECRET,
+      { expiresIn: '24h' }
+    );
+    return token;
   }
 }
 

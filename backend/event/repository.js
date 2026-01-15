@@ -245,6 +245,17 @@ async function setNewReport(eventId, reportText, reporterId){
   const { rows } = await db.query(sql, [eventId, reporterId, reportText]);
   return rows[0];
 }
+async function getAllReportsWithEvents() {
+  const query = `
+    SELECT r.*, e.*
+    FROM reports r
+    JOIN events e ON r.event_id = e.id;
+  `;
+  const { rows } = await db.query(query);
+  return rows;
+}
+
+
 
 async function findAllFavorites(){
   const sql = `
@@ -274,5 +285,6 @@ module.exports = {
   editMessage,
   findAllFavorites,
   getParticipants,
-  setNewReport
+  setNewReport,
+  getAllReportsWithEvents
 };
