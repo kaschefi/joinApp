@@ -92,3 +92,16 @@
 .popup-link:hover {
     text-decoration: underline;
 }
+/* Change SVG color when the 'active-marker' class is applied */
+.custom-marker.active-marker svg path {
+    fill:  #a3e635 !important; /* Change purple to red */
+    transition: all 0.3s ease;
+}
+
+/* Highlight the search result card when its marker is hovered */
+.event-card.highlight {
+    border: 2px solid #7c3aed;
+    background-color: #f0ebff;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
