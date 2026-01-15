@@ -33,7 +33,7 @@ CREATE TABLE events (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	latitude DOUBLE PRECISION,
 	longitude DOUBLE PRECISION,
-    event_tags TEXT[] DEFAULT '{}',
+    tags TEXT[] DEFAULT '{}',
 	
     -- Foreign Key: Links the event to the user who created it (Organizer)
     CONSTRAINT fk_organizer FOREIGN KEY (organizer_id) REFERENCES users (id) ON DELETE CASCADE
