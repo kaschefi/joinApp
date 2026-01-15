@@ -45,7 +45,7 @@ class UserRepository {
   async findByUserId(userId) {
     try {
       const query = `
-        SELECT id, username, email, role, password_hash
+        SELECT id, username, first_name, email, role, password_hash
         FROM users
         WHERE id = $1
       `;

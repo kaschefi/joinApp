@@ -2,6 +2,7 @@
 const bcrypt = require('bcryptjs');
 const userRepository = require('./repository');
 const jwt = require('jsonwebtoken');
+const mailer = require('../mailer');
 require('dotenv').config();
 class UserService {
   // Login mit Username + Password
@@ -145,6 +146,7 @@ class UserService {
   async addUserToBlackList(userId, reason) {
     const user = this.getUser(userId);
     userRepository.addEmailToBlackList(user.email, reason);
+    mailer.sendBlockAccountEmail(user.email, user.first_name, reason);
     result = this.deleteAccount(userId);
     return result;
   }
