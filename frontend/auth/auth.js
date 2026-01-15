@@ -144,12 +144,22 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
-            // a token will be send from backend and store in localstorage to check authentication
-            if (data.token) {
-                localStorage.setItem('joinapp_token', data.token);
+            document.title = "⌛ JoinApp - Lädt..."
+
+            if (!isLoginMode) {
+                showSuccess("Konto erfolgreich erstellt! Du wirst gleich weitergeleitet...");
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2500);
+            } else {
+                showSuccess("Login erfolgreich! Du wirst gleich weitergeleitet...");
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2500);
             }
-            window.location.href = '/';
+
         } else {
             showError(data.error || "Ein Fehler ist aufgetreten.");
         }
@@ -181,4 +191,12 @@ if (backButton) {
     backButton.addEventListener('click', () => {
         window.location.href = '/';
     });
+}
+
+// Show Success
+function showSuccess(message) {
+    if (!errorBox) return;
+    errorBox.innerText = message;
+    errorBox.className = 'success-box';
+    errorBox.style.display = 'block';
 }

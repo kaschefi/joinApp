@@ -59,7 +59,7 @@
 
 .auth-card .form-group {
     text-align: left;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .auth-card input {
@@ -137,7 +137,17 @@
     border-radius: 12px;
     font-size: 14px;
     font-weight: 600;
-    margin: 0 0 -10px 0;
+    margin: 10px 0 -20px 0;
+    text-align: center;
+}
+
+.success-box {
+    color: #84cc16;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 -20px 0;
     text-align: center;
 }
 
@@ -183,6 +193,10 @@
     color: var(--purple);
     font-weight: 700;
     text-decoration: none;
+}
+
+#toggle-text {
+    margin-bottom: 0px;
 }
 
 /* Mobile Optimierung */
