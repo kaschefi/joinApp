@@ -1,18 +1,22 @@
 .map-page-main {
     display: grid;
-     grid-template-columns:1fr 3fr;
+    grid-template-columns: 1fr 3fr;
     height: calc(100vh - 80px);
-    padding: 0px;
+    padding: 0;
     background-color: #f4f4f9;
-    align-items: center;
+    align-items: stretch; /* Stretch children to full height */
+    overflow: hidden;     /* Disable scrolling on the whole page */
 }
 .map-container {
     display: flex;
     height: 100%; 
 }
-.search-container{
+.search-container {
     height: 100%;
     display: grid;
+    grid-template-rows: auto 1fr; 
+    min-height: 0; /* Allows the grid item to shrink and scroll */
+    overflow: hidden; /* Prevents the container itself from scrolling */
 }
 .search-wrapper {
     padding-top: 10px;
@@ -34,9 +38,15 @@
     border: none;
     outline: none;
 }
-.result{
-    width: 100px;
-    height: 100px;
+.result {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto; /* Adds the scrollbar here */
+    padding: 15px;    /* Internal spacing for the scroll area */
+    box-sizing: border-box;
+}
+.event-card {
+    margin-bottom: 20px;
 }
 #all-events-map {
     flex-grow: 1;
