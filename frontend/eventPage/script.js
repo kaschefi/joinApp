@@ -101,10 +101,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         const chatLink = document.getElementById('chat-link');
         chatLink.href = `/chatRoom?id=${event.id}`;
         chatLink.style.display = 'block';
+
         const exportBtn = document.getElementById('export-btn');
         exportBtn.addEventListener('click', ()=>{
             exportToIcs(event);
         })
+        
     } catch (err) {
         console.error("Fehler beim Laden:", err);
         alert("Das Event konnte nicht geladen werden.");
