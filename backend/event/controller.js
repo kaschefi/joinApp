@@ -175,4 +175,17 @@ router.get('/search/:term', async (req, res) =>{
     res.status(500).json({ error: error.message });
   }
 })
+
+router.post('/:id/report', async (req, res) => {
+  const eventId = parseInt(req.params.id, 10);
+  const { reportText, reporterId } = req.body;
+
+  try {
+    await eventService.setNewReport(eventId, reportText, reporterId);
+    return res.json({ message: 'Event reported successfully' });
+  } catch (error) {
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message });
+  }
+});
 module.exports = router;

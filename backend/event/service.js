@@ -157,6 +157,10 @@ class EventService {
     }
     return deleteOldEvents(result);
   }
+  async setNewReport(eventId, reportText, reporterId){
+    const result = eventRepository.setNewReport(eventId, reportText, reporterId);
+    return result;
+  }
 }
 function deleteOldEvents(events) {
 

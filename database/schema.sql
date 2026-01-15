@@ -66,6 +66,17 @@ CREATE TABLE chat_messages (
     CONSTRAINT fk_chat_sender FOREIGN KEY (sender_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
+CREATE TABLE report_events (
+    id SERIAL PRIMARY KEY,
+    event_id INT NOT NULL,
+    reporter_id INT NOT NULL,
+    report_text TEXT NOT NULL,
+    sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    -- Foreign Keys
+    CONSTRAINT fk_report_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
+    CONSTRAINT fk_report_sender FOREIGN KEY (reporter_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
 CREATE TABLE favorites (
     user_id INT NOT NULL,
     event_id INT NOT NULL,
@@ -76,7 +87,7 @@ CREATE TABLE favorites (
     CONSTRAINT fk_fav_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE
 );
 
--- 1. Create Dummy USERS
+-- Create Dummy USERS
 -- (We use fake strings for password_hash for now. In the real app, these will be long encrypted strings)
 -- Updated Dummy USERS with missing first_name, last_name, and email
 INSERT INTO users (username, first_name, last_name, email, password_hash, role) VALUES 
@@ -111,7 +122,7 @@ INSERT INTO users (username, first_name, last_name, email, password_hash, role) 
   'diana@example.com', 
   '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
   'REGISTERED_USER');
--- 2. Create Dummy EVENTS
+-- Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
 INSERT INTO events (organizer_id, title, description, category, event_date, location, latitude, longitude, max_participants, price, duration) VALUES 
 (1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123', 48.2045, 16.4025, 22, 5, 90),
@@ -125,7 +136,7 @@ INSERT INTO participations (user_id, event_id) VALUES
 (1, 2), -- Alice joins JS Workshop
 (4, 2); -- Diana joins JS Workshop
 
--- 4. Create CHAT MESSAGES
+-- Create CHAT MESSAGES
 INSERT INTO chat_messages (event_id, sender_id, message_text) VALUES 
 (1, 3, 'I will bring the ball'),     -- Charlie asks in Soccer event
 (1, 1, 'I will bring the equipment!'),      -- Alice (Organizer) replies
@@ -133,7 +144,7 @@ INSERT INTO chat_messages (event_id, sender_id, message_text) VALUES
 (3, 2, 'Looking forward to the Jazz Night!'),
 (3, 2, 'see you guys');-- Bob in Jazz Night
 
--- 5. Create FAVORITES (Saved events)
+-- Create FAVORITES (Saved events)
 INSERT INTO favorites (user_id, event_id) VALUES 
 (2, 3), -- Bob favorited the Jazz Night
 (4, 1), -- Diana favorited the Soccer match

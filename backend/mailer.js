@@ -29,7 +29,7 @@ async function sendTestEmail() {
         console.error(' Error occurred:', error.message);
     }
 }
-async function sendCancelationEmail(receiverEmail,eventTitle) {
+async function sendCancelationEmail(receiverEmail,eventTitle,userFirstname) {
     //  Create the 'Transporter' (The connection to Gmail)
     const transporter = nodemailer.createTransport({
         service: 'gmail',
@@ -45,7 +45,13 @@ async function sendCancelationEmail(receiverEmail,eventTitle) {
         to: `${receiverEmail}`,
         subject: 'Event cancelation',
         text: 'Event cancelation',
-        html: `<p>the Event ${eventTitle} has been cancelled :( </p>`
+        html: ` <p>Dear ${userFirstname}, </p>
+                <p>we hope this email finds you well.</p>
+                <p>With this email we would like to inform you that the Event you wanted to participatein (${eventTitle}) got cancelled,</p>
+                <p>but you can always find new ones in our website ;)</p>
+                <p>Link to our website: http://10.124.27.58:3000/.</p>
+                <p>Best regards,</p>
+                <p>JoinApp team</p>`
     };
 
     //  Send the mail
