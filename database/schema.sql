@@ -33,7 +33,8 @@ CREATE TABLE events (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	latitude DOUBLE PRECISION,
 	longitude DOUBLE PRECISION,
-    
+    event_tags TEXT[] DEFAULT '{}',
+	
     -- Foreign Key: Links the event to the user who created it (Organizer)
     CONSTRAINT fk_organizer FOREIGN KEY (organizer_id) REFERENCES users (id) ON DELETE CASCADE
 );
@@ -133,11 +134,24 @@ INSERT INTO users (username, first_name, last_name, email, password_hash, role) 
   'REGISTERED_USER');
 -- Create Dummy EVENTS
 -- (Note: organizer_id numbers 1-4 correspond to the users above)
-INSERT INTO events (organizer_id, title, description, category, event_date, location, latitude, longitude, max_participants, price, duration) VALUES 
-(1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123', 48.2045, 16.4025, 22, 5, 90),
-(2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56', 48.1995, 16.3530, 15, 0, 120),
-(3, 'Jazz Night', 'Live music at a classic venue.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Riemergasse 11', 48.2075, 16.3755, 50, 20, 180),
-(1, 'Morning Yoga', 'Zen start in the park.', 'Sport', '2026-12-02 07:00:00', 'Parkring 1', 48.2055, 16.3785, 10, 10, 60);-- 3. Create PARTICIPATIONS (Who joined what?)
+INSERT INTO events (
+    organizer_id, 
+    title, 
+    description, 
+    category, 
+    event_date, 
+    location, 
+    latitude, 
+    longitude, 
+    max_participants, 
+    price, 
+    duration, 
+    event_tags
+) VALUES 
+(1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123', 48.2045, 16.4025, 22, 5, 90, ARRAY['Outdoor', 'Teamwork', 'Competition']),
+(2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56', 48.1995, 16.3530, 15, 0, 120, ARRAY['Coding', 'NodeJS', 'WebDev']),
+(3, 'Jazz Night', 'Live music at a classic venue.', 'Kunst & Kultur', '2026-12-10 20:00:00', 'Riemergasse 11', 48.2075, 16.3755, 50, 20, 180, ARRAY['LiveMusic', 'Evening', 'Atmospheric']),
+(1, 'Morning Yoga', 'Zen start in the park.', 'Sport', '2026-12-02 07:00:00', 'Parkring 1', 48.2055, 16.3785, 10, 10, 60, ARRAY['Wellness', 'Morning', 'Outdoor']);-- 3. Create PARTICIPATIONS (Who joined what?)
 -- (Alice joined Bob's workshop, Charlie joined Alice's soccer game)
 INSERT INTO participations (user_id, event_id) VALUES 
 (3, 1), -- Charlie joins Soccer
@@ -168,4 +182,3 @@ JOIN users u ON p.user_id = u.id
 JOIN events e ON p.event_id = e.id;
 
 SELECT event_id FROM favorites WHERE user_id = 2;
-SELECT * FROM events

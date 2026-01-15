@@ -6,6 +6,7 @@ async function findAll() {
     SELECT
       e.id,
       e.organizer_id,
+      e.tags,
       e.title,
       e.description,
       e.category,
@@ -34,20 +35,20 @@ async function findAll() {
 
 async function create(eventData) {
   const {
-    title, description, category, event_date, location,
+    title, description,tags, category, event_date, location,
     max_participants, price, duration, organizer_id,
     latitude, longitude 
   } = eventData;
 
   const query = `
     INSERT INTO events
-      (title, description, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      (title, description, tags, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,$12)
     RETURNING *;
   `;
 
   const values = [
-    title, description, category, event_date, location,
+    title, description, tags, category, event_date, location,
     max_participants, price, duration, organizer_id, latitude, longitude
   ];
 
@@ -57,21 +58,21 @@ async function create(eventData) {
 
 async function editEvent(eventId, eventData) {
   const {
-    title, description, category, event_date, location,
+    title, description, tags, category, event_date, location,
     max_participants, price, duration, organizer_id,
     latitude, longitude 
   } = eventData;
 
   const query = `
     UPDATE events
-    SET (title, description, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
-      = ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-    WHERE id = $12
+    SET (title, description, tags, category, event_date, location, max_participants, price, duration, organizer_id, latitude, longitude)
+      = ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,$12)
+    WHERE id = $13
     RETURNING *;
   `;
 
   const values = [
-    title, description, category, event_date, location,
+    title, description, tags, category, event_date, location,
     max_participants, price, duration, organizer_id, 
     latitude, longitude, 
     eventId
@@ -107,6 +108,7 @@ async function findById(eventId) {
       e.organizer_id,
       e.title,
       e.description,
+      e.tags,
       e.category,
       e.event_date,
       e.location,
