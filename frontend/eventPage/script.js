@@ -1,3 +1,46 @@
+function formatCalDate(dateInput) {
+  const date = new Date(dateInput);
+  
+  // Example result: 20260115T143000Z
+  return date.toISOString().replace(/-|:|\.\d+/g, "");
+}
+function exportToIcs(event) {
+  const startTime = formatCalDate(event.event_date);
+  
+  // Set end time to 2 hours after start by default
+  const endDate = new Date(new Date(event.event_date).getTime() + 2 * 60 * 60 * 1000);
+  const endTime = formatCalDate(endDate);
+
+  // The actual .ics file content
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//JoinApp//Event Export//EN",
+    "BEGIN:VEVENT",
+    `UID:${event.id}@joinapp.com`,
+    `DTSTAMP:${formatCalDate(new Date())}`,
+    `DTSTART:${startTime}`,
+    `DTEND:${endTime}`,
+    `SUMMARY:${event.title}`,
+    `DESCRIPTION:${event.description || 'No description provided.'}`,
+    `LOCATION:${event.location}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  // Create the download link
+  const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${event.title.replace(/\s+/g, '_')}.ics`;
+  link.click();
+  
+  // Cleanup
+  URL.revokeObjectURL(url);
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     // Event ID aus der URL holen (z.B. ?id=5)
     const params = new URLSearchParams(window.location.search);
@@ -58,7 +101,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const chatLink = document.getElementById('chat-link');
         chatLink.href = `/chatRoom?id=${event.id}`;
         chatLink.style.display = 'block';
-
+        const exportBtn = document.getElementById('export-btn');
+        exportBtn.addEventListener('click', ()=>{
+            exportToIcs(event);
+        })
     } catch (err) {
         console.error("Fehler beim Laden:", err);
         alert("Das Event konnte nicht geladen werden.");
