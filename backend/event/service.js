@@ -76,19 +76,31 @@ class EventService {
   }
 
   async deleteEvent(eventId) {
-    const event = await eventRepository.findById(eventId);
+    // Convert to Number just in case 
+    const numericId = parseInt(eventId);
+    const event = await eventRepository.findById(numericId);
     if (!event) {
-      const error = new Error('Event not found');
-      error.statusCode = 404;
-      throw error;
+      console.log("Error: Event not found");
+      return false;
     }
-    const Participants = this.getParticipants(eventId)
-    const result = await eventRepository.deleteEvent(eventId);
-    if (result) {
-      Participants.forEach(Participant => {
-        mailer.sendCancelationEmail(Participant.email, event.title);
-      });
+
+    // FETCH PARTICIPANTS FIRST (While they still exist in the DB)
+    const Participants = await this.getParticipants(numericId);
+
+    const result = await eventRepository.deleteEvent(numericId);
+
+    if (Participants.length > 0) {
+      const emailPromises = Participants.map(p =>
+        mailer.sendCancelationEmail(p.email, event.title, p.first_name)
+      );
+
+      Promise.allSettled(emailPromises);
+      console.log("Notifications complete.");
+    } else {
+      console.log("No one was signed up for this event.");
     }
+
+    return result;
   }
   async getParticipants(eventId) {
     return eventRepository.getParticipants(eventId);
