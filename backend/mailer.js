@@ -35,7 +35,10 @@ async function sendCancelationEmail(receiverEmail, eventTitle, userFirstname) {
             <div style="font-family: sans-serif; line-height: 1.5;">
                 <p>Dear <strong>${userFirstname}</strong>,</p>
                 <p>The event <strong>"${eventTitle}"</strong> has been cancelled.</p>
-                <p>Link to our website: <a href="http://10.124.27.58:3000/">JoinApp Website</a></p>
+                <p>But you can always find new ones in our website ;) <p>
+                <p>Link to our website: <a href="http://10.124.27.58:3000/"
+                style="color: #007bff; text-decoration: none;">JoinApp Website</a></p>
+                <br>                
                 <p>Best regards,<br>The JoinApp Team</p>
             </div>`
     };
@@ -54,7 +57,15 @@ async function sendBlockAccountEmail(receiverEmail, userFirstname, reason = 'no 
         to: receiverEmail,
         subject: 'Your Account has been blocked',
         text: `Dear ${userFirstname}, your account has been blocked for ${reason}.`,
-        html: `<p>Dear ${userFirstname},</p><p>Account blocked due to: <strong>${reason}</strong>.</p>`
+        html: `<div style="font-family: sans-serif; line-height: 1.5;">
+                <p>Dear ${userFirstname},</p><p>Account blocked due to: <strong>${reason}</strong>.</p>
+                <p>If you believe this was a mistake, or if you have any questions regarding this action, please feel free to contact our support team by replying to this email.</p>
+                <p>Link to our website: <a href="http://10.124.27.58:3000/"
+                style="color: #007bff; text-decoration: none;">JoinApp Website</a></p>
+                <br>                
+                <p>Best regards,<br>The JoinApp Team</p>
+                </div>
+        `
     };
     try {
         const info = await transporter.sendMail(mailOptions);
