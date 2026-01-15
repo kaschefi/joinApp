@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const eventService = require('./service');
+const { authenticateToken } = require('../middleware');
 
 // GET /events  -> alle Events
 router.get('/', async (req, res) => {
@@ -38,7 +39,7 @@ router.put('/:id', async (req, res) => {
   try {
     const eventId = parseInt(req.params.id, 10);
     const eventData = req.body;
-    const newEvent = await eventService.editEvent(eventId,eventData);
+    const newEvent = await eventService.editEvent(eventId, eventData);
     res.status(201).json(newEvent);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -135,7 +136,7 @@ router.delete('/:id/chatRoom', async (req, res) => {
   try {
     const { messageId } = req.body;
     const result = await eventService.deleteMessage(req.params.id, messageId);
-    
+
     if (result) {
       return res.status(200).json({ success: true });
     }
@@ -149,7 +150,7 @@ router.put('/:id/chatRoom', async (req, res) => {
   try {
     const { messageId, newContent } = req.body;
     const result = await eventService.editMessage(req.params.id, messageId, newContent);
-    
+
     if (result) {
       return res.status(200).json({ success: true });
     }
@@ -158,24 +159,34 @@ router.put('/:id/chatRoom', async (req, res) => {
   }
 });
 
-router.get('/favorites/Ranking', async (req, res) =>{
+router.get('/favorites/Ranking', async (req, res) => {
   try {
     const ranking = await eventService.getFavoritesRanking();
     res.json(ranking);
-  }catch (error){
+  } catch (error) {
 
   }
 })
-router.get('/search/:term', async (req, res) =>{
-  try{
+router.get('/search/:term', async (req, res) => {
+  try {
     const term = req.params.term.toLocaleLowerCase();
     const event = await eventService.searchEvents(term);
     res.json(event);
-  }catch(error){
+  } catch (error) {
     res.status(500).json({ error: error.message });
   }
 })
-
+router.get('/reports', authenticateToken, async (req, res) => {
+  if (req.user.role !== 'ADMIN') {
+    return res.status(403).json({ error: "Only admins can do this." });
+  }
+  try {
+    const reports = await eventService.getReports();
+    return res.json(reports);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+})
 router.post('/:id/report', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   const { reportText, reporterId } = req.body;

@@ -84,15 +84,15 @@ class EventService {
     }
     const Participants = this.getParticipants(eventId)
     const result = await eventRepository.deleteEvent(eventId);
-    if(result){
-      array.forEach(Participants => {
-        mailer.sendCancelationEmail(Participants.email,event.title);
+    if (result) {
+      Participants.forEach(Participant => {
+        mailer.sendCancelationEmail(Participant.email, event.title);
       });
     }
   }
-  async getParticipants(eventId){
-  return eventRepository.getParticipants(eventId);
-}
+  async getParticipants(eventId) {
+    return eventRepository.getParticipants(eventId);
+  }
 
   // joined events ids
   async getJoinedEventIds(userId) {
@@ -157,9 +157,13 @@ class EventService {
     }
     return deleteOldEvents(result);
   }
-  async setNewReport(eventId, reportText, reporterId){
+  async setNewReport(eventId, reportText, reporterId) {
     const result = eventRepository.setNewReport(eventId, reportText, reporterId);
     return result;
+  }
+  async getReports() {
+    const reports = eventRepository.getAllReportsWithEvents();
+    return reports;
   }
 }
 function deleteOldEvents(events) {
