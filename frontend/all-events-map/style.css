@@ -105,3 +105,44 @@
     transform: translateY(-5px);
     transition: all 0.3s ease;
 }
+/* Mobile Styles  */
+@media (max-width: 768px) {
+    .map-page-main {
+        grid-template-columns: 1fr; /* Switch to a single column */
+        grid-template-rows: auto 300px 1fr; /* Stack: Search Bar -> Map -> Results */
+        height: calc(100vh - 70px); /* Adjust for mobile navbar height if needed */
+        align-items: stretch;
+    }
+
+    .search-container {
+        grid-row: 1; /* Keep search bar at the very top */
+        height: auto;
+        padding: 10px;
+    }
+
+    .map-container {
+        grid-row: 2; /* Place map in the middle */
+        height: 300px; /* Give the map a fixed height on mobile */
+        margin: 0 10px;
+    }
+
+    .result {
+        grid-row: 3; /* Results appear at the bottom */
+        height: 100%;
+        overflow-y: auto; /* Ensure only the results section scrolls */
+    }
+
+    .search-wrapper {
+        width: 100%;
+        padding: 5px 0;
+    }
+
+    .event-card {
+        margin: 10px 0;
+        padding: 15px;
+    }
+
+    #all-events-map {
+        border-radius: 10px; /* Slightly smaller radius for mobile screens */
+    }
+}

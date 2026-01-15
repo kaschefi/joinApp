@@ -52,12 +52,16 @@ app.get('/event', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/eventPage/index.html'));
 });
 
-// ✅ Profile statisch
+// Profile statisch
 app.use('/profile', express.static(path.join(__dirname, '../frontend/profile')));
 app.get('/profile', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/profile/index.html'));
 });
 
+app.use('/map-view', express.static(path.join(__dirname, '../frontend/all-events-map')));
+app.get('/map-view', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/all-events-map/index.html'));
+});
 // ---------- API ROUTES ----------
 app.use('/users', userController);
 app.use('/events', eventController);
