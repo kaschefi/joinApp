@@ -9,6 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const signup = document.getElementById('signup-link');
   const logout = document.getElementById('logout-link');
 
+  const tagInput = document.getElementById('tag-input');
+  const addTagBtn = document.getElementById('add-tag-btn');
+  const tagsDisplayArea = document.getElementById('tags-display-area');
+  let eventTags = [];
+
+  const errorBox = document.getElementById('error-box');
+
   // Banner Elements
   const banner = document.getElementById('auth-error-banner');
   const bannerBackBtn = document.getElementById('banner-back-btn');
@@ -49,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- Access Control mit Banner ---
   const user = getCurrentUser();
   if (!user) {
-    // Banner anzeigen (statt alert)
+    // Banner anzeigen
     if (banner) banner.classList.add('show');
 
     // Zurück Button
@@ -58,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '/';
       });
     }
-    return; // STOP: kein Formular submit möglich
+    return;
   }
 
   // Logout
@@ -81,6 +88,76 @@ document.addEventListener('DOMContentLoaded', () => {
     console.error('Form .event-form not found!');
     return;
   }
+
+  // Tags formatieren
+  function formatTag(text) {
+    if (!text) return '';
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  // Add Tags
+  function handleAddTag() {
+    const rawValue = tagInput.value.trim();
+
+    // Prüfen, ob mehr als ein Wort eingegeben wurde
+    if (rawValue.includes(' ')) {
+      showTagError("Nur ein Wort pro Tag erlaubt!");
+      return;
+    }
+
+    // Formatierung
+    let value = formatTag(rawValue);
+
+    if (value && !eventTags.includes(value)) {
+      eventTags.push(value);
+      renderTags();
+      tagInput.value = '';
+      hideTagError();
+    }
+  }
+
+  // Hilfsfunktionen für das Feedback
+  const tagGroup = tagInput.closest('.form-group');
+  const helpText = tagGroup.querySelector('.form-help');
+
+  function showTagError(message) {
+    helpText.innerText = message;
+    tagGroup.classList.add('has-error');
+  }
+
+  function hideTagError() {
+    helpText.innerText = "Nur ein Wort pro Tag erlaubt!";
+    tagGroup.classList.remove('has-error');
+  }
+
+  addTagBtn.addEventListener('click', handleAddTag);
+
+  // Enter in Tag field
+  tagInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault(); // Verhindert Form-Submit
+      handleAddTag();
+    }
+  });
+
+  function renderTags() {
+    tagsDisplayArea.innerHTML = '';
+    eventTags.forEach((tag, index) => {
+      const tagBadge = document.createElement('div');
+      tagBadge.className = 'tag-badge';
+      tagBadge.innerHTML = `
+            ${tag}
+            <span class="remove-tag-x" onclick="removeStoredTag(${index})">×</span>
+        `;
+      tagsDisplayArea.appendChild(tagBadge);
+    });
+  }
+
+  // Remove Tag
+  window.removeStoredTag = function (index) {
+    eventTags.splice(index, 1);
+    renderTags();
+  };
 
   // --- Submit ---
   form.addEventListener('submit', async (e) => {
@@ -105,6 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const payload = {
       title: data.title,
       description: data.description,
+      tags: eventTags,
       category: data.category,
       event_date: fullDateTime, // YYYY-MM-DDTHH:mm
       location: fullLocation,
@@ -128,15 +206,35 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!r.ok) {
         throw new Error(resp.error || 'Fehler beim Speichern.');
       }
+      showSuccess("Event erfolgreich erstellt!");
 
-      alert('Event erfolgreich erstellt!');
-      window.location.href = '/#events';
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 2500);
+
     } catch (err) {
       console.error(err);
-      alert('Fehler: ' + err.message);
-    } finally {
+      showError('Fehler: ' + err.message);
+
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     }
   });
+
+  // Show Success
+  function showSuccess(message) {
+    if (!errorBox) return;
+    errorBox.innerText = message;
+    errorBox.className = 'success-box';
+    errorBox.style.display = 'block';
+  }
+
+  // Show Error
+  function showError(message) {
+    if (!errorBox) return;
+    errorBox.innerText = message;
+    errorBox.className = 'error-message';
+    errorBox.style.display = 'block';
+  }
+
 });
