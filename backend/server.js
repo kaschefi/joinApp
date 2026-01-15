@@ -1,4 +1,6 @@
 // backend/server.js
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
 const path = require('path');
@@ -7,7 +9,7 @@ const path = require('path');
 const eventController = require('./event/controller');
 const userController = require('./user/controller');
 
-// --- CONFIGURATION ---
+// --- CONFIG ---
 const PORT = 3000;
 
 // --- MIDDLEWARE ---
@@ -15,15 +17,15 @@ app.use(express.json());
 
 // ---------- STATIC FRONTEND ----------
 
-// 1) Homepage als default
-app.use(express.static(path.join(__dirname, '../frontend/homepage')));
+// 1) Homepage default
+app.use(express.static(path.join(__dirname, '../frontend/homePage')));
 
-// 2) Generell alles unter /frontend erreichbar (chatRoom, assets, etc.)
+// 2) Alles unter /frontend erreichbar (assets, chatRoom, etc.)
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Root -> Homepage
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/homepage/index.html'));
+  res.sendFile(path.join(__dirname, '../frontend/homePage/index.html'));
 });
 
 // Events statisch
@@ -43,23 +45,24 @@ app.use('/auth', express.static(path.join(__dirname, '../frontend/auth')));
 app.get('/login', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/auth/auth.html'));
 });
+
+// Event Page statisch
 app.use('/event', express.static(path.join(__dirname, '../frontend/eventPage')));
 app.get('/event', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/eventPage/index.html'));
 });
 
+// ✅ Profile statisch
+app.use('/profile', express.static(path.join(__dirname, '../frontend/profile')));
+app.get('/profile', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/profile/index.html'));
+});
+
 // ---------- API ROUTES ----------
-
-// Users (WICHTIG: nur 1x mounten, nicht doppelt!)
 app.use('/users', userController);
-
-// Events
 app.use('/events', eventController);
-
-// BONUS: Alias, damit /api/events auch geht (falls irgendwo noch im HTML steht)
 app.use('/api/events', eventController);
 
-// --- START SERVER ---
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });
