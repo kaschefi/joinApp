@@ -48,6 +48,11 @@ app.get('/event', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/eventPage/index.html'));
 });
 
+app.use('/map-view', express.static(path.join(__dirname, '../frontend/all-events-map')));
+app.get('/map-view', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/all-events-map/index.html'));
+});
+
 // ---------- API ROUTES ----------
 
 // Users (WICHTIG: nur 1x mounten, nicht doppelt!)
