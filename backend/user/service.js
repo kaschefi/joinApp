@@ -32,58 +32,63 @@ class UserService {
   }
 
   // Registrierung mit Username + Password
-async signup(userData) {
-  const { username, password, firstname, lastname, email } = userData;
+  async signup(userData) {
+    const { username, password, firstname, lastname, email } = userData;
 
-  // Comprehensive Presence Validation
-  if (!username || !password || !firstname || !lastname || !email) {
-    const error = new Error('All fields (username, password, name, email) are required');
-    error.statusCode = 400;
-    throw error;
+    // Comprehensive Presence Validation
+    if (!username || !password || !firstname || !lastname || !email) {
+      const error = new Error('All fields (username, password, name, email) are required');
+      error.statusCode = 400;
+      throw error;
+    }
+
+    // Data Cleaning
+    const cleanUsername = username.trim();
+    const cleanEmail = email.trim().toLowerCase();
+
+    // Length & Format Validations
+    if (cleanUsername.length < 3) {
+      throw Object.assign(new Error('Username must be at least 3 characters'), { statusCode: 400 });
+    }
+    if (password.length < 6) {
+      throw Object.assign(new Error('Password must be at least 6 characters'), { statusCode: 400 });
+    }
+    if (!cleanEmail.includes('@')) { // Simple email check
+      throw Object.assign(new Error('Please provide a valid email address'), { statusCode: 400 });
+    }
+
+    // Duplicate Check (Username AND Email)
+    const existingUser = await userRepository.findByUsername(cleanUsername);
+    if (existingUser) {
+      throw Object.assign(new Error('Username already taken'), { statusCode: 409 });
+    }
+
+    const existingEmail = await userRepository.findByEmail(cleanEmail);
+    if (existingEmail) {
+      throw Object.assign(new Error('Email already registered'), { statusCode: 409 });
+    }
+    
+    const isEmailBlacklisted = await userRepository.isEmailBlacklisted(cleanEmail);
+    if (isEmailBlacklisted) {
+      throw Object.assign(new Error('This email is Blocked by Admin'), { statusCode: 409 });
+    }
+
+    // Security: Hash Password
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    // 7. Creation
+    // In userService.js
+    const created = await userRepository.create(
+      cleanUsername,
+      passwordHash,
+      firstname,
+      lastname,
+      cleanEmail,
+      'REGISTERED_USER' // role
+    );
+
+    return created;
   }
-
-  // Data Cleaning
-  const cleanUsername = username.trim();
-  const cleanEmail = email.trim().toLowerCase(); 
-
-  // Length & Format Validations
-  if (cleanUsername.length < 3) {
-    throw Object.assign(new Error('Username must be at least 3 characters'), { statusCode: 400 });
-  }
-  if (password.length < 6) {
-    throw Object.assign(new Error('Password must be at least 6 characters'), { statusCode: 400 });
-  }
-  if (!cleanEmail.includes('@')) { // Simple email check
-    throw Object.assign(new Error('Please provide a valid email address'), { statusCode: 400 });
-  }
-
-  // Duplicate Check (Username AND Email)
-  const existingUser = await userRepository.findByUsername(cleanUsername);
-  if (existingUser) {
-    throw Object.assign(new Error('Username already taken'), { statusCode: 409 });
-  }
-
-  const existingEmail = await userRepository.findByEmail(cleanEmail);
-  if (existingEmail) {
-    throw Object.assign(new Error('Email already registered'), { statusCode: 409 });
-  }
-
-  // Security: Hash Password
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  // 7. Creation
-// In userService.js
-const created = await userRepository.create(
-  cleanUsername,
-  passwordHash,
-  firstname,
-  lastname,
-  cleanEmail,
-  'REGISTERED_USER' // role
-);
-
-  return created; 
-}
 
   async deleteAccount(userId) {
     const result = await userRepository.deleteAccount(userId);
@@ -128,6 +133,24 @@ const created = await userRepository.create(
     if (user.password_hash === password) {
       result = userRepository.setNewUsername(userId, newUsername);
     }
+    return result;
+  }
+  async addUserToBlackList(userId, reason) {
+    const user = this.getUser(userId);
+    userRepository.addEmailToBlackList(user.email, reason);
+    result = this.deleteAccount(userId);
+    return result;
+  }
+  async removeUserFromBlackList(blockedEmail) {
+
+    const result = await blacklistRepository.removeEmailFromBlackList(blockedEmail);
+
+    if (!result) {
+      const error = new Error('This email was not on the blacklist.');
+      error.statusCode = 404;
+      throw error;
+    }
+
     return result;
   }
 }

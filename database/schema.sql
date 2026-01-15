@@ -1,8 +1,11 @@
 DROP TABLE IF EXISTS favorites;
 DROP TABLE IF EXISTS chat_messages;
 DROP TABLE IF EXISTS participations;
+DROP TABLE IF EXISTS report_events;
+DROP TABLE IF EXISTS blacklisted_emails;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS users;
+
 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
@@ -75,6 +78,12 @@ CREATE TABLE report_events (
     -- Foreign Keys
     CONSTRAINT fk_report_event FOREIGN KEY (event_id) REFERENCES events (id) ON DELETE CASCADE,
     CONSTRAINT fk_report_sender FOREIGN KEY (reporter_id) REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE TABLE blacklisted_emails (
+    email VARCHAR(255) PRIMARY KEY,
+    reason TEXT,
+    blocked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE favorites (

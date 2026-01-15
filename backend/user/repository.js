@@ -30,10 +30,10 @@ class UserRepository {
     }
   }
 
-  async findByUserId(userId){
-       try {
+  async findByUserId(userId) {
+    try {
       const query = `
-        SELECT id, username, role, password_hash
+        SELECT id, username, email, role, password_hash
         FROM users
         WHERE id = $1
       `;
@@ -41,7 +41,7 @@ class UserRepository {
       return rows[0] || null;
     } catch (error) {
       throw new Error('Database error: ' + error.message);
-    } 
+    }
   }
 
   // Für Login (MIT Passwort-Hash, aber wird NIE ans Frontend zurückgegeben)
@@ -60,7 +60,7 @@ class UserRepository {
   }
 
   // Neuen User anlegen (Signup)
-  async create(username, passwordHash,firstname,lastname,email, role = 'REGISTERED_USER') {
+  async create(username, passwordHash, firstname, lastname, email, role = 'REGISTERED_USER') {
     try {
       const query = `
         INSERT INTO users (username, password_hash, first_name ,last_name, email, role)
@@ -74,81 +74,116 @@ class UserRepository {
     }
   }
 
-  async deleteAccount(userId){
-    try{
+  async deleteAccount(userId) {
+    try {
       const query = `
         DELETE FROM users
         WHERE id = $1
         RETURNING *;
       `;
-      const {rows} = await db.query(query, [userId]);
+      const { rows } = await db.query(query, [userId]);
       return rows[0];
-    }catch(error){  
+    } catch (error) {
       throw new Error('Database error: ' + error.message);
     }
   }
-  async setNewPassword(userId, password){
-      const sql = `
+  async setNewPassword(userId, password) {
+    const sql = `
         UPDATE users
         SET password_hash = $2,
         WHERE id = $1
         RETURNING id;
       `;
-      const { rows } = await db.query(sql, [userId, password]);
-      return rows.length;
+    const { rows } = await db.query(sql, [userId, password]);
+    return rows.length;
   }
-    async setNewPassword(userId, username){
-      const sql = `
+  async setNewPassword(userId, username) {
+    const sql = `
         UPDATE users
         SET username = $2,
         WHERE id = $1
         RETURNING id;
       `;
-      const { rows } = await db.query(sql, [userId, password]);
-      return rows.length;
+    const { rows } = await db.query(sql, [userId, password]);
+    return rows.length;
   }
 
-  async findFavoritesByUserId(userId){
-    try{
-    const query = `
+  async findFavoritesByUserId(userId) {
+    try {
+      const query = `
       SELECT e.* FROM events e
       JOIN favorites f ON e.id = f.event_id
       WHERE f.user_id = $1
       ORDER BY f.saved_at DESC; -- Shows most recently favorited first
     `;
-      const {rows} = await db.query(query, [userId]);
+      const { rows } = await db.query(query, [userId]);
       return rows;
-    }catch(error){
-      throw new Error('Database error: ' + error.message);  
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
     }
   }
 
-  async addFavorite(userId, eventId){
-    try{
+  async addFavorite(userId, eventId) {
+    try {
       const query = `
         INSERT INTO favorites (user_id, event_id, saved_at)
         VALUES ($1, $2, NOW())
         ON CONFLICT (user_id, event_id) DO NOTHING
         RETURNING *;
       `;
-      const {rows} = await db.query(query, [userId, eventId]);
+      const { rows } = await db.query(query, [userId, eventId]);
       return rows[0];
-    }catch(error){
+    } catch (error) {
       throw new Error('Database error: ' + error.message);
     }
   }
-  async removeFavorite(userId, eventId){
-    try{
+  async removeFavorite(userId, eventId) {
+    try {
       const query = `
         DELETE FROM favorites
         WHERE user_id = $1 AND event_id = $2
         RETURNING *;
       `;
-      const {rows} = await db.query(query, [userId, eventId]);
+      const { rows } = await db.query(query, [userId, eventId]);
       return rows[0];
-    }catch(error){  
+    } catch (error) {
       throw new Error('Database error: ' + error.message);
     }
+  }
+  async addEmailToBlackList(email, reason) {
+    try {
+      const query = `
+        INSERT INTO blacklisted_emails (email, reason, blocked_at)
+        VALUES ($1, $2, NOW())
+        ON CONFLICT (email) 
+        DO UPDATE SET reason = $2, blocked_at = NOW() -- Updates the reason if they were already blocked
+        RETURNING *;
+      `;
+      const { rows } = await db.query(query, [email, reason]);
+      return rows[0];
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
+    }
+  }
+  async removeEmailFromBlackList(blockedEmail) {
+    try {
+      const query = `
+        DELETE FROM blacklisted_emails
+        WHERE email = $1
+        RETURNING *;
+      `;
+      const { rows } = await db.query(query, [blockedEmail]);
+      return rows[0];
+    } catch (error) {
+      throw new Error('Database error: ' + error.message);
+    }
+  }
+  async isEmailBlacklisted(email) {
+    const { rows } = await db.query(
+      'SELECT 1 FROM blacklisted_emails WHERE email = $1',
+      [email]
+    );
+    return rows.length > 0;
   }
 }
 module.exports = new UserRepository();

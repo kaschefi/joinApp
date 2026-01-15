@@ -56,7 +56,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-router.get('/:id/Participants', async (req, res) => {
+router.get('/:id/participants', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   try {
     const participants = await eventService.getParticipants(eventId);

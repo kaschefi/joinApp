@@ -92,5 +92,27 @@ router.delete('/:userId/:eventId/favorites', async (req, res) => {
   }
 })
 
+router.post('/:userId/block', async (req, res) => {
+  const userId  = req.params;
+  const reason = req.body;
+  try{
+  const result = await userService.addUserToBlackList(userId, reason);
+  return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});
+  }
+})
+
+router.delete('/unblock', async (req, res) => {
+  const blockedEmail  = req.body;
+  try{
+  const result = await userService.removeUserFromBlackList(blockedEmail);
+  return res.json(result);
+  }catch(error){
+    const status = error.statusCode || 500;
+    return res.status(status).json({ error: error.message});
+  }
+})
 
 module.exports = router;
