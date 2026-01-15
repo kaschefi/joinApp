@@ -131,7 +131,7 @@ authForm.addEventListener('submit', async (e) => {
         payload.lastname = document.getElementById('lastname').value;
         payload.email = document.getElementById('email').value;
     }
- 
+
     const endpoint = isLoginMode ? '/users/login' : '/users/signup';
 
     try {
@@ -144,16 +144,27 @@ authForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (response.ok) {
-            localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
-            window.location.href = '/';
-        } else {
-            showError(data.error || "Ein Fehler ist aufgetreten.");
+            if (!isLoginMode) {
+                showSuccess("Konto wurde erfolgreich erstellt! Du wirst gleich weitergeleitet...");
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2500);
+            } else {
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2500);
+            }
+
+            } else {
+                showError(data.error || "Ein Fehler ist aufgetreten.");
+            }
+        } catch (error) {
+            console.error("Auth error:", error);
+            showError("Server nicht erreichbar. Bitte versuche es später erneut.");
         }
-    } catch (error) {
-        console.error("Auth error:", error);
-        showError("Server nicht erreichbar. Bitte versuche es später erneut.");
-    }
-});
+    });
 
 // Password Toggle
 togglePasswordBtn.addEventListener('click', () => {
@@ -177,4 +188,12 @@ if (backButton) {
     backButton.addEventListener('click', () => {
         window.location.href = '/';
     });
+}
+
+// Show Success
+function showSuccess(message) {
+    if (!errorBox) return;
+    errorBox.innerText = message;
+    errorBox.className = 'success-box';
+    errorBox.style.display = 'block';
 }
