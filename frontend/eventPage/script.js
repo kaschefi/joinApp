@@ -79,6 +79,18 @@ async function renderEventDetails(event) {
       joinBtn.classList.add('state-join');
     }
   }
+  const tagsContainer = document.getElementById('event-tags-container');
+  if (tagsContainer && event.tags) {
+    // Clear previous tags first
+    tagsContainer.innerHTML = '';
+
+    event.tags.forEach(tag => {
+      const tagSpan = document.createElement('span');
+      tagSpan.className = 'tag-badge';
+      tagSpan.textContent = `#${tag}`;
+      tagsContainer.appendChild(tagSpan);
+    });
+  }
 }
 
 // --- ACTIONS ---
@@ -210,13 +222,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const chatLink = document.getElementById('chat-link');
     chatLink.addEventListener('click', () => {
       if (!user) {
-      alert('Bitte logge dich ein, um den Chat zu verwenden.');
-      window.location.href = '/login';
-      return;
-    }
+        alert('Bitte logge dich ein, um den Chat zu verwenden.');
+        window.location.href = '/login';
+        return;
+      }
 
-    //Eingeloggt -> Chat öffnen
-    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+      //Eingeloggt -> Chat öffnen
+      window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
     });
     chatLink.style.display = 'block';
 

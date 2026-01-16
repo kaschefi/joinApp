@@ -48,15 +48,59 @@
     <main class="event-details-main">
         <div class="container detail-grid">
             <section class="event-content">
-                <div class="category-badge" id="event-category"></div>
+                <div class="event-meta-header">
+                    <span id="event-category" class="category-badge">Category</span>
+                    <div id="event-tags-container" class="tags-list">
+                    </div>
+                </div>
                 <h1 id="event-title">Lade Event...</h1>
 
                 <div class="event-description-box">
                     <h3>Beschreibung</h3>
                     <p id="event-description"></p>
                 </div>
-                <button id="export-btn" class="btn-primary full-width">export to calendar</button>
-                <button id="google-cal-btn" class="btn-primary full-width">export to google calendar</button>
+                <div class="calendar-invite">
+                    <p class="invite-text"><strong>Termin speichern!</strong> Füge das Event zu deinem Kalender
+                        hinzu.</p>
+
+                    <div class="calendar-btn-group">
+                        <button id="google-cal-btn" class="calendar-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M19 4H5C3.89 4 3 4.9 3 6V20C3 21.1 3.89 22 5 22H19C20.1 22 21 21.1 21 20V6C21 4.9 20.1 4 19 4Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M16 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M12 14V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M10 16H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Google Calendar
+                        </button>
+
+                        <button id="export-btn" class="calendar-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            iCal / Outlook (.ics)
+                        </button>
+                    </div>
+                </div>
                 <div class="location-section">
                     <h3>Standort</h3>
                     <p id="event-address" class="address-text"></p>
@@ -88,7 +132,7 @@
                     <div class="btn-holder">
                         <button id="join-btn" class="btn-primary btn-join" type="button">Joinen</button>
                         <button id="chat-link" href="#" class="btn-outline full-width"
-                        style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</button>
+                            style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</button>
                     </div>
                 </div>
             </aside>

@@ -31,6 +31,30 @@
     margin-bottom: 20px;
     letter-spacing: -0.02em;
 }
+.event-meta-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tag-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 0px 2px;
+    background: #a3e635; /* Very light green */
+    color: #111827;      /* Strong green text */
+    border: 1px solid #a3e635;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    transition: all 0.2s ease;
+}
+.tag-badge:hover {
+    transform: translateY(-1.5px);
+}
 
 .category-badge {
     display: inline-block;
@@ -72,6 +96,52 @@
     border: none;
     margin-top: 20px;
     box-shadow: var(--shadow-strong);
+}
+.calendar-invite {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f1f1f1;
+}
+
+.invite-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.calendar-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.calendar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calendar-btn:hover {
+    background: #f1f5f9;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.calendar-btn svg {
+    /* This ensures the icon takes the color of the text (currentColor) */
+    flex-shrink: 0;
 }
 
 /* CSS trick to change Leaflet marker color to PURPLE */
