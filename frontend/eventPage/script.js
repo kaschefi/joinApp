@@ -25,6 +25,12 @@ async function fetchEventData(eventId) {
   return await response.json();
 }
 
+async function getAllParticipants(eventId) {
+  const response = await fetch(`/events/${eventId}/participants`);
+  if (!response.ok) throw new Error("Event nicht gefunden");
+  return await response.json();
+}
+
 async function isUserParticipant(eventId) {
   const user = getCurrentUser();
   if (!user) return false;
@@ -44,9 +50,6 @@ async function isUserParticipant(eventId) {
 }
 // --- UI UPDATERS ---
 
-/**
- * Updates only the parts of the page that change when an event is joined/updated
- */
 async function renderEventDetails(event) {
   const user = getCurrentUser();
 
@@ -124,7 +127,6 @@ async function handleJoinClick(event) {
     // 2. Refresh only the data and UI (No page reload!)
     const updatedEvent = await fetchEventData(event.id);
     renderEventDetails(updatedEvent);
-
   } catch (err) {
     console.error(err);
   }
@@ -169,6 +171,17 @@ function exportToIcs(event) {
   URL.revokeObjectURL(url);
 }
 
+function isEventClose(event) {
+  const now = new Date();
+  const eventTime = new Date(event.event_date);
+
+  // Calculate the difference in milliseconds
+  const diff = eventTime - now;
+
+  // 3600000 ms = 1 hour
+  return diff > 0 && diff <= 3600000;
+}
+
 async function report(reason, eventId) {
   try {
     const user = getCurrentUser();
@@ -208,7 +221,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const user = getCurrentUser();
 
     // Initial Render
-    renderEventDetails(event);
+    await renderEventDetails(event);
+
+    await handleParticipantListDisplay(event);
 
     // Favorites Logic
     const favBtn = document.getElementById('fav-btn');
@@ -244,21 +259,66 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('export-btn').addEventListener('click', () => exportToIcs(event));
     document.getElementById('google-cal-btn').addEventListener('click', () => openInGoogleCalendar(event));
     const chatLink = document.getElementById('chat-link');
-    chatLink.addEventListener('click', () => {
-      if (!user) {
-        alert('Bitte logge dich ein, um den Chat zu verwenden.');
-        window.location.href = '/login';
+    const reportInput = document.getElementById('report-input');
+
+
+    const handleReportSubmission = () => {
+      const reason = reportInput.value.trim();
+
+      if (!reason) {
+        alert("Bitte gib einen Grund für die Meldung ein.");
         return;
       }
 
-      //Eingeloggt -> Chat öffnen
-      window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
-    }); 
-    reportBtn.addEventListener('click', () => {
-      report("", eventId);
-    });
-    chatLink.style.display = 'block';
+      report(reason, eventId, user.id);
 
+      // Clear the input after sending
+      reportInput.value = '';
+    };
+
+    // Trigger when clicking the "melden" button
+    if (reportBtn) {
+      reportBtn.onclick = (e) => {
+        e.preventDefault();
+        handleReportSubmission();
+      };
+    }
+
+    // Trigger when pressing "Enter" inside the input field
+    if (reportInput) {
+      reportInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleReportSubmission();
+        }
+      });
+    }
+    chatLink.style.display = 'block';
+    async function handleParticipantListDisplay(event) {
+      const participantListContainer = document.getElementById('participants-list');
+      const participantSection = document.getElementById('participants-list-box');
+
+      const isJoined = await isUserParticipant(event.id);
+
+      if (isJoined && isEventClose(event)) {
+
+        const participants = await getAllParticipants(event.id);
+
+        if (participants.length > 0) {
+          participantSection.style.display = 'block';
+          participantListContainer.innerHTML = '';
+
+          participants.forEach(p => {
+            const li = document.createElement('li');
+            li.className = 'participant-item';
+            li.textContent = p.username;
+            participantListContainer.appendChild(li);
+          });
+        }
+      } else {
+        participantSection.style.display = 'none';
+      }
+    }
   } catch (err) {
     console.error("Fehler beim Laden:", err);
   }
