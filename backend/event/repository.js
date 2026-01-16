@@ -173,7 +173,7 @@ async function deleteEvent(eventId) {
 }
 async function getParticipants(eventId){
   const participantSql = `
-      SELECT u.email, u.first_name ,u.username
+      SELECT u.email, u.first_name ,u.username, u.id
       FROM users u
       JOIN participations p ON u.id = p.user_id
       WHERE p.event_id = $1;

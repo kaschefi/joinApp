@@ -22,7 +22,6 @@
     display: grid;
     grid-template-columns: 1fr 380px;
     gap: 50px;
-    align-items: start;
 }
 
 /* --- Left Column: Content --- */
@@ -84,15 +83,15 @@
 }
 
 /* --- Right Column: Sidebar --- */
+.event-sidebar{
+    top: 20px;
+}
 .sticky-card {
-    position: -webkit-sticky;
     position: sticky;
-    top: 40px;
+    top: 80px;
     background: #ffffff;
     padding: 35px;
     border-radius: 20px;
-    
-    /* Elegant layered shadow */
     box-shadow: 
         0 10px 15px -3px rgba(0, 0, 0, 0.05), 
         0 4px 6px -2px rgba(0, 0, 0, 0.03),
@@ -100,7 +99,7 @@
         
     border: 1px solid rgba(0, 0, 0, 0.04);
     z-index: 10;
-    transition: box-shadow 0.3s ease; /* Smooth transition if you want to hover */
+    transition: box-shadow 0.3s ease;
 }
 .sticky-card:hover {
     box-shadow: 
@@ -173,18 +172,60 @@
     transition: all 0.3s ease;
     border: none;
 }
-
-#join-btn {
+.btn-holder{
+    display: grid;
+    
+}
+.join-btn {
     background: var(--primary-color);
     color: white;
     margin-bottom: 15px;
 }
 
-#join-btn:hover {
+.join-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+}
+.btn-primary {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+/* Keep your structural styles exactly as they are */
+.full-width {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent; /* Added to prevent jumping when border appears */
+    display: block;
+    box-sizing: border-box; /* Ensures padding doesn't increase width */
+}
+
+/* Primary State: JOIN */
+.state-join {
+    background: var(--primary-color);
+    color: white;
+}
+
+.state-join:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
 }
 
+/* Cancel State: CANCEL (Specific for this event page) */
+.state-cancel {
+    background: transparent;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.state-cancel:hover {
+    background: rgba(124, 58, 237, 0.05);
+    transform: translateY(-3px);
+}
 #chat-link {
     text-decoration: none;
     background: #f1f2f6;
