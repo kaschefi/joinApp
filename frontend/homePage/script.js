@@ -155,50 +155,32 @@ function createEventCard(event) {
   actions.className = 'event-actions';
 
 
-  const joinKey = user ? `joinapp.join.${user.id}.${event.id}` : null;
-  const isJoined = joinKey ? localStorage.getItem(joinKey) === '1' : false;
 
-  const joinButton = document.createElement('button');
-  joinButton.className = 'btn-primary btn-join';
-  joinButton.type = 'button';
-  joinButton.textContent = isJoined ? CANCEL_TEXT : 'Joinen';
+//Details Button
+  const detailsButton = document.createElement('button');
+  detailsButton.type = 'button';
+  detailsButton.className = 'btn-primary btn-details';
 
-  joinButton.addEventListener('click', async () => {
+  detailsButton.innerHTML = `
+    <span class="details-icon-wrap" aria-hidden="true">
+      <img class="details-icon" src="/assets/info.svg" alt="">
+    </span>
+    <span>Details</span>
+  `;
+
+  detailsButton.addEventListener('click', () => {
     window.location.href = `/eventPage/index.html?id=${event.id}`;
-    /*
-    
-        const user = getCurrentUser();
-        if (!user) {
-          alert('Bitte melde dich an, um einem Event beizutreten.');
-          window.location.href = '/login';
-          return;
-        }
-    
-        const key = `joinapp.join.${user.id}.${event.id}`;
-        const currentlyJoined = localStorage.getItem(key) === '1';
-    
-        const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
-    
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId: user.id })
-        });
-    
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          alert(data.error || 'Fehler.');
-          return;
-        }
-    
-        localStorage.setItem(key, currentlyJoined ? '0' : '1');
-        await loadEvents();
-    */
-  });
+  }); 
+  
+  actions.appendChild(detailsButton);
 
   const chatButton = document.createElement('button');
   chatButton.type = 'button';
-  chatButton.textContent = 'Chat';
+  chatButton.className = 'btn-chat-icon';
+  chatButton.setAttribute('aria-label', 'Chat');
+
+  chatButton.innerHTML = `<img src="/assets/chat.svg" alt="">`;
+
   chatButton.addEventListener('click', () => {
     const user = getCurrentUser();
 
@@ -213,8 +195,7 @@ function createEventCard(event) {
     window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
   });
 
-
-  actions.appendChild(joinButton);
+  actions.appendChild(chatButton);
 
   if (getCurrentUser()?.role === 'ADMIN') {
     const deleteButton = document.createElement('button');
@@ -239,8 +220,6 @@ function createEventCard(event) {
 
     actions.appendChild(deleteButton);
   }
-
-  actions.appendChild(chatButton);
 
   body.appendChild(title);
   body.appendChild(meta);
