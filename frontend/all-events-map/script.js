@@ -29,14 +29,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (event.latitude && event.longitude) {
                 const purpleIcon = L.divIcon({
                     html: `
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#7c3aed" stroke="white" stroke-width="1"/>
                         <circle cx="12" cy="9" r="2.5" fill="white"/>
                     </svg>`,
                     className: 'custom-marker',
-                    iconSize: [40, 40],
-                    iconAnchor: [20, 40],
-                    popupAnchor: [0, -40]
+                    iconSize: [50, 50],
+                    iconAnchor: [25, 50],
+                    popupAnchor: [0, -50]
                 });
 
                 const marker = L.marker([event.latitude, event.longitude], { icon: purpleIcon }).addTo(map);
