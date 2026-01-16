@@ -207,9 +207,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('join-btn').addEventListener('click', () => handleJoinClick(event));
     document.getElementById('export-btn').addEventListener('click', () => exportToIcs(event));
     document.getElementById('google-cal-btn').addEventListener('click', () => openInGoogleCalendar(event));
-
     const chatLink = document.getElementById('chat-link');
-    chatLink.href = `/chatRoom?id=${event.id}`;
+    chatLink.addEventListener('click', () => {
+      if (!user) {
+      alert('Bitte logge dich ein, um den Chat zu verwenden.');
+      window.location.href = '/login';
+      return;
+    }
+
+    //Eingeloggt -> Chat öffnen
+    window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+    });
     chatLink.style.display = 'block';
 
   } catch (err) {
