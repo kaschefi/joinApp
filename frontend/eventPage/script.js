@@ -99,36 +99,40 @@ async function renderEventDetails(event) {
 // --- ACTIONS ---
 
 async function handleJoinClick(event) {
-  const user = getCurrentUser();
-  if (!user) return alert("Bitte logge dich ein.");
+  if (!isEventClose(event)) {
+    const user = getCurrentUser();
+    if (!user) return alert("Bitte logge dich ein.");
 
-  const key = `joinapp.join.${user.id}.${event.id}`;
-  const isJoinedServer = await isUserParticipant(event.id);
-  const isJoinedLocal = localStorage.getItem(key) === '1';
-  const currentlyJoined = isJoinedLocal || isJoinedServer;
-  const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
+    const key = `joinapp.join.${user.id}.${event.id}`;
+    const isJoinedServer = await isUserParticipant(event.id);
+    const isJoinedLocal = localStorage.getItem(key) === '1';
+    const currentlyJoined = isJoinedLocal || isJoinedServer;
+    const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
 
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: user.id })
-    });
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: user.id })
+      });
 
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      alert(data.error || 'Fehler beim Teilnehmen.');
-      return;
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        alert(data.error || 'Fehler beim Teilnehmen.');
+        return;
+      }
+
+      // 1. Update Local Storage
+      localStorage.setItem(key, currentlyJoined ? '0' : '1');
+
+      // 2. Refresh only the data and UI (No page reload!)
+      const updatedEvent = await fetchEventData(event.id);
+      renderEventDetails(updatedEvent);
+    } catch (err) {
+      console.error(err);
     }
-
-    // 1. Update Local Storage
-    localStorage.setItem(key, currentlyJoined ? '0' : '1');
-
-    // 2. Refresh only the data and UI (No page reload!)
-    const updatedEvent = await fetchEventData(event.id);
-    renderEventDetails(updatedEvent);
-  } catch (err) {
-    console.error(err);
+  }else{
+    alert('Anmeldung schließt 1h vor Start.')
   }
 }
 
