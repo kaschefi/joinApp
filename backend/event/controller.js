@@ -189,10 +189,10 @@ router.get('/reports', authenticateToken, async (req, res) => {
 })
 router.post('/:id/report', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
-  const { reportText, reporterId } = req.body;
+  const { reason, userId } = req.body;
 
   try {
-    await eventService.setNewReport(eventId, reportText, reporterId);
+    await eventService.setNewReport(eventId, reason, userId);
     return res.json({ message: 'Event reported successfully' });
   } catch (error) {
     const status = error.statusCode || 500;

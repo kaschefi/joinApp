@@ -90,6 +90,7 @@
 }
 
 #event-map {
+    z-index: 0;
     height: 450px;
     width: 100%;
     border-radius: 20px;
@@ -305,7 +306,12 @@
 #chat-link:hover {
     background: #dfe4ea;
 }
-
+.report-holder{
+    display: flex;
+}
+.report-btn{
+    width: 50px;
+}
 /* --- Responsive --- */
 @media (max-width: 992px) {
     .detail-grid {

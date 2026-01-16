@@ -242,7 +242,7 @@ async function setNewReport(eventId, reportText, reporterId){
     const sql = `
     INSERT INTO report_events (event_id, reporter_id, report_text)
     VALUES ($1, $2, $3)
-    RETURNING id, event_id, sender_id, message_text, sent_at;
+    RETURNING id, event_id, reporter_id, report_text, sent_at;
   `;
   const { rows } = await db.query(sql, [eventId, reporterId, reportText]);
   return rows[0];

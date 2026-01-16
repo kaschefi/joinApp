@@ -169,6 +169,29 @@ function exportToIcs(event) {
   URL.revokeObjectURL(url);
 }
 
+async function report(reason, eventId) {
+  try {
+    const user = getCurrentUser();
+    const response = await fetch(`/events/${eventId}/report`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      // Packe Grund und UserID in ein Objekt
+      body: JSON.stringify({ reason: reason, userId: user.id })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Fehler beim Melden des Events.');
+    }
+
+    alert("Vielen Dank. Das Event wurde gemeldet.");
+  } catch (error) {
+    console.error("Report Error:", error);
+    alert(error.message);
+  }
+}
+
 // --- MAIN INITIALIZATION ---
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -217,6 +240,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Event Listeners
     document.getElementById('join-btn').addEventListener('click', () => handleJoinClick(event));
+    const reportBtn = document.getElementById('report-btn');
     document.getElementById('export-btn').addEventListener('click', () => exportToIcs(event));
     document.getElementById('google-cal-btn').addEventListener('click', () => openInGoogleCalendar(event));
     const chatLink = document.getElementById('chat-link');
@@ -229,6 +253,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       //Eingeloggt -> Chat öffnen
       window.location.href = `/chatRoom/index.html?eventId=${event.id}`;
+    }); 
+    reportBtn.addEventListener('click', () => {
+      report("", eventId);
     });
     chatLink.style.display = 'block';
 
