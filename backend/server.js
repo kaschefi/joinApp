@@ -1,6 +1,6 @@
 // backend/server.js
 require('dotenv').config();
-const eventService = require('./event/service'); // (bei dir vorhanden)
+const eventService = require('./event/service'); 
 const cron = require('node-cron');
 
 const express = require('express');
