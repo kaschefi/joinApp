@@ -11,17 +11,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Categories link
     if (categoriesLink) {
-    categoriesLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        
-        const currentParams = window.location.search;
-        const baseUrl = "/all-events";
-        
-        const targetUrl = `${baseUrl}${currentParams}#categories`;
-        
-        window.location.href = targetUrl;
-    });
-}
+        categoriesLink.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const currentParams = window.location.search;
+            const baseUrl = "/all-events";
+
+            const targetUrl = `${baseUrl}${currentParams}#categories`;
+
+            window.location.href = targetUrl;
+        });
+    }
 
     // MAPPING: URL-Key -> Datenbank-Wert & Anzeige
     const CATEGORY_MAP = {
@@ -32,27 +32,36 @@ document.addEventListener('DOMContentLoaded', async () => {
         'culture': 'Kunst & Kultur'
     };
 
-    // --- SUCHFUNKTION ---
+    // --- SEARCH FUNCTION ---
     searchInput.addEventListener('input', (e) => {
         const searchTerm = e.target.value.toLowerCase();
         const allCards = document.querySelectorAll('.event-card');
 
         allCards.forEach(card => {
+            // Title
             const title = card.querySelector('.event-title').textContent.toLowerCase();
-            card.style.display = title.includes(searchTerm) ? 'flex' : 'none';
+
+            // Tags
+            const tags = Array.from(card.querySelectorAll('.tag'))
+                .map(t => t.textContent.toLowerCase())
+                .join(' ');
+
+            const matches = title.includes(searchTerm) || tags.includes(searchTerm);
+
+            card.style.display = matches ? 'flex' : 'none';
         });
     });
 
-    // --- HAUPTFUNKTION ---
+    // --- MAIN FUNCTION ---
     async function loadEvents() {
         eventList.innerHTML = '<div class="loader">Lade Events...</div>';
 
-        // Titel-Anzeige aktualisieren
+        // Update title
         if (heroTitle) {
             if (currentCategoryKey === 'all') {
                 heroTitle.innerHTML = 'Alle <span class="accent">Events</span>';
             } else {
-                // Zeigt den Namen der Kategorie (z.B. Musik) direkt an
+                // Shows the name of the category
                 heroTitle.textContent = CATEGORY_MAP[currentCategoryKey];
             }
         }
@@ -61,7 +70,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const response = await fetch('/events');
             const events = await response.json();
 
-            // Filtern
+            // Filter
             const filtered = currentCategoryKey === 'all'
                 ? events
                 : events.filter(e => e.category === CATEGORY_MAP[currentCategoryKey]);
@@ -74,7 +83,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 filtered.forEach(e => eventList.appendChild(createEventCard(e)));
             }
 
-            // Aktiven Chip markieren
             filterButtons.forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === currentCategoryKey);
             });
@@ -85,13 +93,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // --- FILTER-KLICKS ---
+    // --- FILTER-CLICKS ---
     filterButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             currentCategoryKey = btn.dataset.cat;
             const newUrl = currentCategoryKey === 'all' ? '/all-events' : `/all-events?category=${currentCategoryKey}`;
             window.history.pushState({}, '', newUrl);
-            if (searchInput) searchInput.value = ''; // Suche bei Filterwechsel leeren
+            if (searchInput) searchInput.value = '';
             loadEvents();
         });
     });
