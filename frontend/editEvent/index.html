@@ -8,6 +8,7 @@
 
   <link rel="stylesheet" href="/style.css" />
   <link rel="stylesheet" href="/create-event/create-event.css" />
+
 </head>
 
 <body>
@@ -22,45 +23,54 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/#events">Events</a>
-        <a href="/#categories">Kategorien</a>
-        <a href="/create-event" id="create-event-link">Event erstellen</a>
+        <a href="/#events" data-i18n="nav_events">Events</a>
+        <a href="/#categories" data-i18n="nav_categories">Kategorien</a>
+        <a href="/create-event" id="create-event-link" data-i18n="nav_create_event">Event erstellen</a>
+        <a href="/profile/index.html" id="profile-link" style="display:none;" data-i18n="nav_profile">Profil</a>
       </nav>
 
       <div class="nav-actions">
-        <!-- Username -->
+        <div class="lang-switcher">
+          <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+          <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+        </div>
         <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+
+        <a href="/login" id="login-link" data-i18n="nav_login">Login</a>
+        <a href="/signup" id="signup-link" data-i18n="nav_signup">Registrieren</a>
 
         <div id="user-menu-container" class="dropdown" style="display:none;">
           <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
-            <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
+            <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" />
+          </button>
           <div class="dropdown-content" id="user-dropdown">
-            <a href="/profile" id="profile-link-new">Profil</a>
+            <a href="/profile" id="profile-link-new" data-i18n="nav_profile">Profil</a>
             <hr class="dropdown-divider">
-            <a href="#" id="logout-link-new">Logout</a>
+            <a href="#" id="logout-link-new" data-i18n="nav_logout">Logout</a>
           </div>
         </div>
       </div>
-      <!-- Auth Error Banner (if not logged in) -->
-      <div id="auth-error-banner">
-        <div class="banner-card">
-          <div class="banner-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 9v4"></path>
-              <path d="M12 17h.01"></path>
-              <path d="M10.3 3.5h3.4L21 20H3L10.3 3.5Z"></path>
-            </svg>
-          </div>
+    </div>
+    <!-- Auth Error Banner (if not logged in) -->
+    <div id="auth-error-banner">
+      <div class="banner-card">
+        <div class="banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.3 3.5h3.4L21 20H3L10.3 3.5Z"></path>
+          </svg>
+        </div>
 
-          <h2>Bitte einloggen</h2>
-          <p>Du musst eingeloggt sein, um ein Event zu erstellen.</p>
+        <h2 data-i18n="banner_title">Bitte einloggen</h2>
+        <p data-i18n="banner_text">Du musst eingeloggt sein, um ein Event zu erstellen.</p>
 
-          <div class="banner-actions">
-            <a class="btn-primary" href="/login">Zum Login</a>
-            <button class="back-btn" type="button" id="banner-back-btn">Zurück</button>
-          </div>
+        <div class="banner-actions">
+          <a class="btn-primary" href="/login" data-i18n="banner_btn_login">Zum Login</a>
+          <button class="back-btn" type="button" id="banner-back-btn" data-i18n="banner_btn_back">Zurück</button>
         </div>
       </div>
+    </div>
 
 
   </header>
@@ -69,82 +79,89 @@
     <section class="create-event-section">
       <div class="container form-card">
         <div class="form-header">
-          <h1>Neues Event erstellen</h1>
-          <p>Fülle die Details aus, um dein Event zu veröffentlichen.</p>
+          <h1 data-i18n="edit_event_h1">Neues Event erstellen</h1>
+          <p data-i18n="edit_event_p">Fülle die Details aus, um dein Event zu veröffentlichen.</p>
         </div>
 
         <form class="event-form">
           <div class="form-row">
             <div class="form-group">
-              <label for="title">Titel des Events</label>
-              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park" required
-                maxlength="100">
+              <label for="title" data-i18n="label_title">Titel des Events</label>
+              <input type="text" id="title" name="title" placeholder="z.B. Beachvolleyball im Park"
+                data-i18n-placeholder="placeholder_title" required maxlength="100">
             </div>
 
             <div class="form-group">
-              <label for="category">Kategorie</label>
+              <label for="category" data-i18n="label_category">Kategorie</label>
               <select id="category" name="category" required>
-                <option value="" disabled selected>Kategorie wählen</option>
-                <option value="Musik">Musik</option>
-                <option value="Sport">Sport</option>
-                <option value="Gaming">Gaming</option>
-                <option value="Lernen">Lernen</option>
-                <option value="Kunst & Kultur">Kunst & Kultur</option>
+                <option value="" disabled selected data-i18n="category_select">Kategorie wählen</option>
+                <option value="Musik" data-i18n="cat_music">Musik</option>
+                <option value="Sport" data-i18n="cat_sport">Sport</option>
+                <option value="Gaming" data-i18n="cat_gaming">Gaming</option>
+                <option value="Lernen" data-i18n="cat_learn">Lernen</option>
+                <option value="Kunst & Kultur" data-i18n="cat_culture">Kunst & Kultur</option>
               </select>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="description">Beschreibung</label>
+            <label for="description" data-i18n="label_description">Beschreibung</label>
             <textarea id="description" name="description" rows="4"
-              placeholder="Beschreibe, was dein Event besonders macht..."></textarea>
+              placeholder="Beschreibe, was dein Event besonders macht..."
+              data-i18n-placeholder="placeholder_description"></textarea>
           </div>
 
           <div class="form-group">
             <label for="tag-input">Tags</label>
             <div class="input-with-icon">
-              <input type="text" id="tag-input" placeholder="z.B. Volleyball, Outdoor, ...">
+              <input type="text" id="tag-input" placeholder="z.B. Volleyball, Outdoor, ..."
+                data-i18n-placeholder="placeholder_tags">
               <button type="button" id="add-tag-btn" class="icon-button">
                 <span class="plus-icon">+</span>
               </button>
             </div>
-            <small class="form-help">Nur ein Wort pro Tag erlaubt!</small>
+            <small class="form-help" data-i18n="tags_help">Nur ein Wort pro Tag erlaubt!</small>
             <div id="tags-display-area" class="tags-display"></div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="zip_city">PLZ & Stadt</label>
-              <input type="text" id="zip_city" name="zip_city" placeholder="12345 Stadt" required>
+              <label for="zip_city" data-i18n="label_zip_city">PLZ & Stadt</label>
+              <input type="text" id="zip_city" name="zip_city" placeholder="1234 Stadt"
+                data-i18n-placeholder="placeholder_city" required>
+              <small class="form-help zip-error" style="display:none;"></small>
             </div>
             <div class="form-group">
-              <label for="address">Straße & Hausnummer</label>
+              <label for="address" data-i18n="label_address">Straße & Hausnummer</label>
               <input type="text" id="address" name="address" placeholder="Musterstraße 1" required>
             </div>
 
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="event_date">Datum</label>
+              <label for="event_date" data-i18n="label_date">Datum</label>
               <input type="date" id="event_date" name="event_date" required>
+              <small class="form-help date-error" style="display:none;"></small>
             </div>
             <div class="form-group">
-              <label for="event_time">Uhrzeit</label>
+              <label for="event_time" data-i18n="label_time">Uhrzeit</label>
               <input type="time" id="event_time" name="event_time" required>
+              <small class="form-help time-error" style="display:none;"></small>
             </div>
           </div>
 
           <div class="form-row triple">
             <div class="form-group">
-              <label for="max_participants">Max. Teilnehmer</label>
-              <input type="number" id="max_participants" name="max_participants" min="1" placeholder="z.B. 10" required>
+              <label for="max_participants" data-i18n="label_max_participants">Max. Teilnehmer</label>
+              <input type="number" id="max_participants" name="max_participants" min="1" placeholder="z.B. 10"
+                data-i18n-placeholder="placeholder_max_participants" required>
             </div>
             <div class="form-group">
-              <label for="price">Preis (in €)</label>
+              <label for="price" data-i18n="label_price">Preis (in €)</label>
               <input type="number" id="price" name="price" min="0" value="0" required>
             </div>
             <div class="form-group">
-              <label for="duration">Dauer (Minuten)</label>
+              <label for="duration" data-i18n="label_duration">Dauer (Minuten)</label>
               <input type="number" id="duration" name="duration" min="15" step="15" value="60" required>
             </div>
           </div>
@@ -153,7 +170,7 @@
 
           <div class="form-footer">
             <button type="button" class="btn-secondary" onclick="window.history.back()">Abbrechen</button>
-            <button type="submit" class="btn-accent">Änderung speichern</button>
+            <button type="submit" class="btn-accent" data-i18n="btn_edit_submit">Event erstellen</button>
           </div>
         </form>
       </div>
@@ -163,11 +180,9 @@
   <footer class="footer">
     <p>© 2025 JoinApp</p>
   </footer>
-
-  <script src="../navbar.js"></script>
   <script src="../translations.js"></script>
+  <script src="/navbar.js"></script>
   <script src="script.js"></script>
-
 </body>
 
 </html>

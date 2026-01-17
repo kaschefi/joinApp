@@ -138,11 +138,9 @@ function createEventCard(event) {
 
   if (isAdmin || isOwn) {
     controlsContainer.appendChild(editBtn);
-  }
-
-  if (isAdmin) {
     controlsContainer.appendChild(deleteBtn);
   }
+
 
   header.appendChild(controlsContainer)
   header.appendChild(icon);

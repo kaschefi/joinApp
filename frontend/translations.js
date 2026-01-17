@@ -144,6 +144,12 @@ const translations = {
         "banner_text": "Du musst eingeloggt sein, um ein Event zu erstellen.",
         "banner_btn_login": "Zum Login",
         "banner_btn_back": "Zurück",
+        //      --- edit event ---
+        "edit_event_title": "JoinApp – Event bearbeiten",
+        "edit_event_h1": "Event bearbeiten",
+        "edit_event_p": "Aktualisiere die Details deines Events.",
+        "btn_edit_submit": "Änderungen speichern",
+        "success_updated": "Änderungen erfolgreich gespeichert!",
     },
     en: {
         //--- HomePage---
@@ -291,6 +297,12 @@ const translations = {
         "banner_text": "You must be logged in to create an event.",
         "banner_btn_login": "To Login",
         "banner_btn_back": "Back",
+        //      --- edit event ---
+        "edit_event_title": "JoinApp – Edit Event",
+        "edit_event_h1": "Edit Event",
+        "edit_event_p": "Update your event details.",
+        "btn_edit_submit": "Save Changes",
+        "success_updated": "Changes saved successfully!"
     }
 };
 

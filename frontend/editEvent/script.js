@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Prüfen, ob mehr als ein Wort eingegeben wurde
     if (rawValue.includes(' ')) {
-      showTagError("Nur ein Wort pro Tag erlaubt!");
+      showTagError( window.i18n('tags_help'));
       return;
     }
 
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function hideTagError() {
-    helpText.innerText = "Nur ein Wort pro Tag erlaubt!";
+    helpText.innerText = window.i18n('tags_help');
     tagGroup.classList.remove('has-error');
   }
 
