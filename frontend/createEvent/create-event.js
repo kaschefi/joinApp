@@ -14,6 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const tagsDisplayArea = document.getElementById('tags-display-area');
   let eventTags = [];
 
+  const zipInput = document.getElementById('zip_city');
+  const dateInput = document.getElementById('event_date');
+  const timeInput = document.getElementById('event_time');
+
   const errorBox = document.getElementById('error-box');
 
   // Banner Elements
@@ -76,6 +80,51 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = '/';
     });
   }
+
+  // --- Postcode Validation ---
+zipInput.addEventListener('input', (e) => {
+    const value = e.target.value.trim();
+    const zipPart = value.split(' ')[0];
+    const zipRegex = /^[0-9]{4}$/;
+    
+    const parent = zipInput.closest('.form-group');
+    const errorDisplay = parent.querySelector('.zip-error');
+    
+    if (zipPart.length > 0 && !zipRegex.test(zipPart)) {
+        parent.classList.add('has-error');
+        errorDisplay.innerText = "Ungültige PLZ (4 Ziffern nötig)";
+        errorDisplay.style.display = 'block';
+        errorDisplay.style.color = '#dc2626';
+    } else {
+        parent.classList.remove('has-error');
+        errorDisplay.style.display = 'none';
+    }
+});
+
+// Date & Time Validation
+function validateDate() {
+    const dateVal = dateInput.value;
+    
+    if (!dateVal) return;
+
+    const selectedDate = new Date(`${dateVal}`);
+    const now = new Date();
+    
+    const dateParent = dateInput.closest('.form-group');
+    const dateError = dateParent.querySelector('.date-error');
+
+    if (selectedDate <= now) {
+        dateParent.classList.add('has-error');
+        dateError.innerText = "Das Event muss in der Zukunft liegen.";
+        dateError.style.display = 'block';
+        dateError.style.color = '#dc2626';
+    } else {
+        dateParent.classList.remove('has-error');
+        dateError.style.display = 'none';
+    }
+}
+
+dateInput.addEventListener('change', validateDate);
 
   // Abbrechen Button
   if (cancelBtn) {

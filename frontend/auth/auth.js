@@ -95,6 +95,15 @@ function toggleAuthMode() {
     if (emailInput) emailInput.required = false;
     if (confirmInput) confirmInput.required = false;
 
+        authContainer.classList.remove('wide');
+        authTitle.innerText = window.i18n('login_welcome');
+        authSubtitle.innerText = window.i18n('login_subtitle');
+        submitBtn.innerText = window.i18n('btn_login_submit');
+        toggleText.innerHTML = window.i18n('switch_to_signup');
+        if (signupFields) signupFields.style.display = 'none';
+        if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'none';
+    } else {
+        document.title = window.i18n('auth_title_signup');
     authContainer?.classList.remove('wide');
     if (authTitle) authTitle.innerText = "Willkommen zurück";
     if (authSubtitle) authSubtitle.innerText = "Logge dich ein, um Events zu erstellen.";
@@ -110,6 +119,14 @@ function toggleAuthMode() {
     if (emailInput) emailInput.required = true;
     if (confirmInput) confirmInput.required = true;
 
+        authContainer.classList.add('wide');
+        authTitle.innerText = window.i18n('signup_welcome');
+        authSubtitle.innerText = window.i18n('signup_subtitle');
+        submitBtn.innerText = window.i18n('btn_signup_submit');
+        toggleText.innerHTML = window.i18n('switch_to_login');
+        if (signupFields) signupFields.style.display = 'block';
+        if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'block';
+    }
     authContainer?.classList.add('wide');
     if (authTitle) authTitle.innerText = "Konto erstellen";
     if (authSubtitle) authSubtitle.innerText = "Erstelle ein Konto, um Teil der Community zu werden.";
@@ -153,6 +170,10 @@ authForm?.addEventListener('submit', async (e) => {
     return;
   }
 
+    if (!isLoginMode && password !== confirmPassword) {
+        showError(window.i18n('error_pw_match'));
+        return;
+    }
   if (!isLoginMode && password !== confirmPassword) {
     showError("Die Passwörter stimmen nicht überein!");
     return;
@@ -171,6 +192,24 @@ authForm?.addEventListener('submit', async (e) => {
 
       const data = await response.json().catch(() => ({}));
 
+        if (response.ok) {
+            document.title = "⌛ JoinApp - Lädt..."
+
+            if (!isLoginMode) {
+                showSuccess(window.i18n('success_signup'));
+                localStorage.setItem('joinapp_token', data.token);
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 1000);
+            } else {
+                showSuccess(window.i18n('success_login'));
+                localStorage.setItem('joinapp_token', data.token);
+                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 1000);
+            }
       if (!response.ok) {
         showError(data.error || "Ein Fehler ist aufgetreten.");
         return;
@@ -230,6 +269,13 @@ authForm?.addEventListener('submit', async (e) => {
       }, 1200);
     }
 
+        } else {
+            showError(data.error || window.i18n('error_generic_auth'));
+        }
+    } catch (error) {
+        console.error("Auth error:", error);
+        showError("Server nicht erreichbar. Bitte versuche es später erneut.");
+    }
   } catch (error) {
     console.error("Auth error:", error);
     showError("Server nicht erreichbar. Bitte versuche es später erneut.");

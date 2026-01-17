@@ -20,31 +20,31 @@
             </div>
 
             <div class="auth-welcome-section">
-                <h2 id="auth-title">Willkommen zurück</h2>
-                <p id="auth-subtitle">Logge dich ein, um Events zu erstellen.</p>
+                <h2 id="auth-title" data-i18n="login_welcome">Willkommen zurück</h2>
+                <p id="auth-subtitle" data-i18n="login_subtitle">Logge dich ein, um Events zu erstellen.</p>
             </div>
 
             <form id="auth-form">
                 <div id="signup-fields" style="display: none;">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="firstname">Vorname</label>
+                            <label for="firstname" data-i18n="label_firstname">Vorname</label>
                             <input type="text" id="firstname" placeholder="Max">
                         </div>
                         <div class="form-group">
-                            <label for="lastname">Nachname</label>
+                            <label for="lastname" data-i18n="label_lastname">Nachname</label>
                             <input type="text" id="lastname" placeholder="Mustermann">
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="email">E-Mail</label>
-                        <input type="email" id="email" placeholder="max.mustermann@beispiel.at">
+                        <label for="email" data-i18n="label_email">E-Mail</label>
+                        <input type="email" id="email" placeholder="max.mustermann@beispiel.at" data-i18n-placeholder="placeholder_email">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="username">Benutzername</label>
+                    <label for="username" data-i18n="label_username">Benutzername</label>
                     <input type="text" id="username" required>
                 </div>
 
@@ -70,18 +70,19 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn-accent" id="submit-btn">Einloggen</button>
-                <button type="button" class="btn-secondary" id="back-btn">Zurück</button>
+                <button type="submit" class="btn-accent" id="submit-btn" data-i18n="btn_login_submit">Einloggen</button>
+                <button type="button" class="btn-secondary" id="back-btn" data-i18n="btn_back">Zurück</button>
                 <div id="error-message" class="error-box" style="display: none;"></div>
             </form>
 
             <div class="auth-footer">
-                <p id="toggle-text">Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a></p>
+                <p id="toggle-text" data-i18n="switch_to_signup">Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a></p>
             </div>
             </form>
 
         </div>
     </div>
+    <script src="../translations.js"></script>
     <script src="/auth/auth.js"></script>
 </body>
 

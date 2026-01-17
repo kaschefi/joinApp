@@ -1,14 +1,16 @@
 // frontend/translations.js
 const translations = {
-  de: {
-    "nav_events": "Events",
-    "nav_categories": "Kategorien",
-    "nav_create_event": "Event erstellen",
-    "nav_profile": "Profil",
-    "nav_login": "Login",
-    "nav_signup": "Registrieren",
-    "nav_logout": "Logout",
-    "nav_hello": "Hallo, {username}!",
+    de: {
+        //        --- HomePage---
+        // Navbar
+        "nav_events": "Events",
+        "nav_categories": "Kategorien",
+        "nav_create_event": "Event erstellen",
+        "nav_profile": "Profil",
+        "nav_login": "Login",
+        "nav_signup": "Registrieren",
+        "nav_logout": "Logout",
+        "nav_hello": "Hallo, {username}!",
 
     "hero_title": "Finde Events.<br />Triff Menschen.<br />Erlebe mehr.",
     "hero_subtitle": "Entdecke Events in deiner Nähe oder erstelle dein eigenes und vernetze dich mit neuen Leuten.",
@@ -39,26 +41,93 @@ const translations = {
     "label_duration": "Dauer",
     "free": "Gratis",
 
-    "cta_title": "Du hast eine Idee für ein Event?",
-    "cta_subtitle": "Erstelle dein eigenes Event und bring Leute zusammen.",
-    "btn_cta_create": "Jetzt Event erstellen",
+        // CTA Section
+        "cta_title": "Du hast eine Idee für ein Event?",
+        "cta_subtitle": "Erstelle dein eigenes Event und bring Leute zusammen.",
+        "btn_cta_create": "Jetzt Event erstellen",
+        //               --- events ---
+        "events_title": "Alle <span class='accent'>Events</span>",
+        "events_subtitle": "Entdecke spannende Erlebnisse in deiner Nähe.",
+        "cat_all": "Alle Events",
+        "btn_show_map": "Auf Karte anzeigen",
+        "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
+        "error_fetch": "Fehler beim Abrufen der Events.",
+        //              --- eventPage ---
+        "event_details_title": "JoinApp - Event Details",
+        "loading_details": "Lade Event-Details...",
+        "label_time": "Uhrzeit",
+        "label_organizer": "Organisator",
+        "btn_edit": "Event bearbeiten",
+        "btn_chat_room": "Zum Chatraum",
+        "event_full": "Event ist voll",
+        "cat_sport": "Sport",
+        "cat_musik": "Musik",
+        "cat_lernen": "Lernen",
+        "cat_gaming": "Gaming",
+        "cat_kunst_kultur": "Kunst & Kultur",
 
-    "events_title": "Alle <span class='accent'>Events</span>",
-    "events_subtitle": "Entdecke spannende Erlebnisse in deiner Nähe.",
-    "cat_all": "Alle Events",
-    "btn_show_map": "Auf Karte anzeigen",
-    "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
-    "error_fetch": "Fehler beim Abrufen der Events."
-  },
-  en: {
-    "nav_events": "Events",
-    "nav_categories": "Categories",
-    "nav_create_event": "Create Event",
-    "nav_profile": "Profile",
-    "nav_login": "Login",
-    "nav_signup": "Sign Up",
-    "nav_logout": "Logout",
-    "nav_hello": "Hello, {username}!",
+        // Alerts & Messages
+        "alert_login_required": "Bitte logge dich ein, um einem Event beizutreten.",
+        "alert_joined": "Du bist dem Event beigetreten!",
+        "alert_join_error": "Fehler beim Beitreten.",
+        "alert_left": "Du hast das Event verlassen.",
+        "alert_leave_error": "Fehler beim Verlassen.",
+        "alert_delete_confirm": "Willst du dieses Event wirklich löschen?",
+        "alert_delete_success": "Event erfolgreich gelöscht.",
+        "alert_delete_error": "Fehler beim Löschen des Events.",
+        "alert_load_error": "Fehler beim Laden der Event-Details.",
+        "heading_description": "Beschreibung",
+        "heading_participants": "Wer ist dabei?",
+        "calendar_invite_text": "<strong>Termin speichern!</strong> Füge das Event zu deinem Kalender hinzu.",
+        "btn_google_cal": "Google Kalender",
+        "heading_location": "Standort",
+        "report_invite_text": "<strong>Helfe mit, JoinApp sicher zu halten</strong>, ist dir etwas aufgefallen? Wenn dieses Event gegen unsere Community-Richtlinien verstößt oder unangemessene Inhalte enthält, lass es uns bitte wissen.",
+        "report_placeholder": "Grund für Meldung angeben...",
+        "btn_report": "melden",
+        //          --- Auth ---
+        "auth_title": "JoinApp - Login & Registrierung",
+        "tab_login": "Login",
+        "tab_signup": "Registrieren",
+        "login_welcome": "Willkommen zurück!",
+        "signup_welcome": "Account erstellen",
+        "label_email": "Email",
+        "label_password": "Passwort",
+        "label_username": "Username",
+        "label_confirm_password": "Passwort bestätigen",
+        "placeholder_email": "deine@email.de",
+        "placeholder_password": "••••••••",
+        "placeholder_username": "wähle einen Namen",
+        "btn_login_submit": "Einloggen",
+        "btn_signup_submit": "Registrieren",
+        "switch_to_signup": "Noch keinen Account? <a href='#' id='auth-toggle'>Jetzt registrieren</a>",
+        "switch_to_login": "Schon dabei? <a href='#' id='auth-toggle'>Jetzt einloggen</a>",
+        "login_subtitle": "Logge dich ein, um Events zu erstellen.",
+        "signup_subtitle": "Erstelle ein Konto, um Teil der Community zu werden.",
+        "label_firstname": "Vorname",
+        "label_lastname": "Nachname",
+        "label_username": "Benutzername",
+        "label_password": "Passwort",
+        "btn_back": "Zurück",
+        "success_login": "Login erfolgreich!",
+        "success_signup": "Konto erfolgreich erstellt!",
+        // Auth Alerts & Errors
+        "error_fill_all": "Bitte fülle alle Felder aus.",
+        "error_pw_match": "Passwörter stimmen nicht überein.",
+        "error_login_failed": "Login fehlgeschlagen. Bitte prüfe deine Daten.",
+        "error_signup_failed": "Registrierung fehlgeschlagen.",
+        "error_generic_auth": "Ein Fehler ist aufgetreten. Bitte versuche es später erneut."
+    },
+    en: {
+        //--- HomePage---
+        // Navbar
+        "nav_events": "Events",
+        "nav_categories": "Categories",
+        "nav_create_event": "Create Event",
+        "nav_profile": "Profile",
+        "nav_login": "Login",
+        "nav_signup": "Sign Up",
+        "nav_logout": "Logout",
+        "nav_hello": "Hello, {username}!",
 
     "hero_title": "Find Events.<br />Meet People.<br />Experience More.",
     "hero_subtitle": "Discover events near you or create your own and connect with new people.",
@@ -89,36 +158,110 @@ const translations = {
     "label_duration": "Duration",
     "free": "Free",
 
-    "cta_title": "Have an idea for an event?",
-    "cta_subtitle": "Create your own event and bring people together.",
-    "btn_cta_create": "Create Event Now",
+        // CTA Section
+        "cta_title": "Have an idea for an event?",
+        "cta_subtitle": "Create your own event and bring people together.",
+        "btn_cta_create": "Create Event Now",
+        //--- events ---
+        "events_title": "All <span class='accent'>Events</span>",
+        "events_subtitle": "Discover exciting experiences near you.",
+        "cat_all": "All Events",
+        "btn_show_map": "Show on map",
+        "no_events_cat": "No events found in this category.",
+        "error_fetch": "Error fetching events.",
+        //              --- eventPage ---
+        "event_details_title": "JoinApp - Event Details",
+        "loading_details": "Loading event details...",
+        "label_time": "Time",
+        "label_organizer": "Organizer",
+        "btn_edit": "Edit Event",
+        "btn_chat_room": "To Chat Room",
+        "event_full": "Event is full",
+        "cat_sport": "Sports",
+        "cat_musik": "Music",
+        "cat_lernen": "Learning",
+        "cat_gaming": "Gaming",
+        "cat_kunst_kultur": "Arts & Culture",
 
-    "events_title": "All <span class='accent'>Events</span>",
-    "events_subtitle": "Discover exciting experiences near you.",
-    "cat_all": "All Events",
-    "btn_show_map": "Show on map",
-    "no_events_cat": "No events found in this category.",
-    "error_fetch": "Error fetching events."
-  }
+        // Alerts & Messages
+        "alert_login_required": "Please log in to join an event.",
+        "alert_joined": "You have joined the event!",
+        "alert_join_error": "Error joining event.",
+        "alert_left": "You have left the event.",
+        "alert_leave_error": "Error leaving event.",
+        "alert_delete_confirm": "Are you sure you want to delete this event?",
+        "alert_delete_success": "Event successfully deleted.",
+        "alert_delete_error": "Error deleting event.",
+        "alert_load_error": "Error loading event details.",
+        "heading_description": "Description",
+        "heading_participants": "Who's coming?",
+        "calendar_invite_text": "<strong>Save the date!</strong> Add this event to your calendar.",
+        "btn_google_cal": "Google Calendar",
+        "heading_location": "Location",
+        "report_invite_text": "<strong>Help us keep JoinApp safe</strong>, did you notice something? If this event violates our community guidelines or contains inappropriate content, please let us know.",
+        "report_placeholder": "Enter reason for reporting...",
+        "btn_report": "report",
+        //          --- Auth ---
+        "auth_title": "JoinApp - Login & Sign Up",
+        "tab_login": "Login",
+        "tab_signup": "Sign Up",
+        "login_welcome": "Welcome back!",
+        "signup_welcome": "Create Account",
+        "label_email": "Email",
+        "label_password": "Password",
+        "label_username": "Username",
+        "label_confirm_password": "Confirm Password",
+        "placeholder_email": "your@email.com",
+        "placeholder_password": "••••••••",
+        "placeholder_username": "choose a name",
+        "btn_login_submit": "Log In",
+        "btn_signup_submit": "Sign Up",
+        "switch_to_signup": "Don't have an account? <a href='#' id='auth-toggle'>Register now</a>",
+        "switch_to_login": "Already joined? <a href='#' id='auth-toggle'>Log in now</a>",
+        "login_subtitle": "Log in to create and manage events.",
+        "signup_subtitle": "Create an account to join the community.",
+        "label_firstname": "First Name",
+        "label_lastname": "Last Name",
+        "label_username": "Username",
+        "label_password": "Password",
+        "btn_back": "Back",
+        "success_login": "Login successful!",
+        "success_signup": "Account created successfully!",
+
+
+        // Auth Alerts & Errors
+        "error_fill_all": "Please fill in all fields.",
+        "error_pw_match": "Passwords do not match.",
+        "error_login_failed": "Login failed. Please check your credentials.",
+        "error_signup_failed": "Registration failed.",
+        "error_generic_auth": "An error occurred. Please try again later."
+    }
 };
 
 window.i18n = (key, variables = {}) => {
-  const lang = localStorage.getItem('joinapp_lang') || 'de';
-  let text = translations[lang][key] || key;
+    const lang = localStorage.getItem('joinapp_lang') || 'de';
+    let text = translations[lang][key] || key;
 
-  Object.keys(variables).forEach(varKey => {
-    text = text.replace(`{${varKey}}`, variables[varKey]);
-  });
-  return text;
+    // Replace variables like {username}
+    Object.keys(variables).forEach(varKey => {
+        text = text.replace(`{${varKey}}`, variables[varKey]);
+    });
+    return text;
 };
 
-window.applyTranslations = () => {
-  const lang = localStorage.getItem('joinapp_lang') || 'de';
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang][key]) el.innerHTML = translations[lang][key];
-  });
+//Applies translations to all HTML elements with data-i18n attributes
+
+window.applyTranslations = () => {
+    const lang = localStorage.getItem('joinapp_lang') || 'de';
+
+    // Update Text Content
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            el.innerHTML = translations[lang][key];
+        }
+    });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');

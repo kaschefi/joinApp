@@ -24,20 +24,18 @@
             </a>
 
             <nav class="nav-links">
-                <a href="/all-events">Events</a>
-
-
-                <!-- wichtig: ID damit navbar.js es show/hide kann -->
-                <a href="/create-event" id="create-event-link">Event erstellen</a>
-
-                <!-- wichtig: Profil-Link + ID -->
+                <a href="/#events" data-i18n="nav_events">Events</a>
+                <a href="/create-event" id="create-event-link" data-i18n="nav_create_event">Event erstellen</a>
                 <a href="/profile" id="profile-link" style="display:none;">Profil</a>
-
             </nav>
 
             <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+                    <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+                </div>
                 <span id="user-greeting" class="user-greeting" style="display:none;"></span>
-                
+
 
                 <a href="/login" id="login-link">Login</a>
                 <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
@@ -56,18 +54,18 @@
                     <div id="event-tags-container" class="tags-list">
                     </div>
                 </div>
-                <h1 id="event-title">Lade Event...</h1>
+                <h1 id="event-title" data-i18n="loading_details">Lade Event...</h1>
 
                 <div class="event-description-box">
-                    <h3>Beschreibung</h3>
+                    <h3 data-i18n="heading_description">Beschreibung</h3>
                     <p id="event-description"></p>
                 </div>
                 <div id="participants-list-box" class="participants-list-box">
-                    <h3>Wer ist dabei?</h3>
+                    <h3 data-i18n="heading_participants">Wer ist dabei?</h3>
                     <ul id="participants-list"></ul>
                 </div>
                 <div class="calendar-invite">
-                    <p class="invite-text"><strong>Termin speichern!</strong> Füge das Event zu deinem Kalender
+                    <p class="invite-text" data-i18n="calendar_invite_text"><strong>Termin speichern!</strong> Füge das Event zu deinem Kalender
                         hinzu.</p>
 
                     <div class="calendar-btn-group">
@@ -109,19 +107,19 @@
                     </div>
                 </div>
                 <div class="location-section">
-                    <h3>Standort</h3>
+                    <h3 data-i18n="heading_location">Standort</h3>
                     <p id="event-address" class="address-text"></p>
                     <div id="event-map"></div>
                 </div>
                 <div class="report-holder">
-                    <p class="invite-text"><strong>Helfe mit, JoinApp sicher zu halten</strong>, ist dir etwas
+                    <p class="invite-text" data-i18n="report_invite_text"><strong>Helfe mit, JoinApp sicher zu halten</strong>, ist dir etwas
                         aufgefallen? Wenn dieses Event gegen unsere Community-Richtlinien verstößt oder unangemessene
                         Inhalte enthält, lass es uns bitte wissen.</p>
                     <div class="search-holder">
                         <div class="search-wrapper">
-                            <input type="text" id="report-input" placeholder="" />
+                            <input type="text" id="report-input" placeholder="" data-i18n-placeholder="report_placeholder"/>
                         </div>
-                        <button id="report-btn" class="report-link btn-primary">melden</button>
+                        <button id="report-btn" class="report-link btn-primary" data-i18n="btn_report">melden</button>
                     </div>
                 </div>
             </section>
@@ -129,28 +127,32 @@
             <aside class="event-sidebar">
                 <div class="sticky-card">
                     <div class="price-box">
-                        <span class="label">Preis</span>
+                        <span class="label" data-i18n="label_price">Preis</span>
                         <span class="value" id="event-price"></span>
                     </div>
 
                     <div class="stats-list">
                         <div class="stat-item">
-                            <strong>Datum:</strong> <span id="event-date"></span>
+                            <strong data-i18n="label_date">Datum:</strong>
+                            <span id="event-date"></span>
                         </div>
                         <div class="stat-item">
-                            <strong>Organisator:</strong> <span id="event-organizer"></span>
+                            <strong data-i18n="label_organizer">Organisator:</strong>
+                            <span id="event-organizer"></span>
                         </div>
                         <div class="stat-item">
-                            <strong>Teilnehmer:</strong> <span id="event-participants"></span>
+                            <strong data-i18n="label_participants">Teilnehmer:</strong>
+                            <span id="event-participants"></span>
                         </div>
                         <div class="stat-item">
-                            <strong>Dauer:</strong> <span id="event-duration"></span> Min.
+                            <strong data-i18n="label_duration">Dauer:</strong>
+                            <span id="event-duration"></span> <span data-i18n="unit_min">Min.</span>
                         </div>
                     </div>
                     <div class="btn-holder">
                         <button id="join-btn" class="btn-primary btn-join" type="button">Joinen</button>
                         <button id="chat-link" href="#" class="btn-outline full-width"
-                            style="display:none; text-align: center; margin-top: 10px;">Zum Chatraum</button>
+                            style="display:none; text-align: center; margin-top: 10px;" data-i18n="btn_chat_room">Zum Chatraum</button>
                     </div>
                 </div>
             </aside>
@@ -162,6 +164,7 @@
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../translations.js"></script>
     <script src="/navbar.js"></script>
     <script src="script.js"></script>
 </body>
