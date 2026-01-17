@@ -16,14 +16,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         'culture': 'Kunst & Kultur'
     };
 
-    // --- SUCHFUNKTION ---
+    // --- SEARCH FUNCTION ---
     searchInput.addEventListener('input', (e) => {
         const searchTerm = e.target.value.toLowerCase();
         const allCards = document.querySelectorAll('.event-card');
 
         allCards.forEach(card => {
+            // Title
             const title = card.querySelector('.event-title').textContent.toLowerCase();
-            card.style.display = title.includes(searchTerm) ? 'flex' : 'none';
+
+            // Tags
+            const tags = Array.from(card.querySelectorAll('.tag'))
+                .map(t => t.textContent.toLowerCase())
+                .join(' ');
+
+            const matches = title.includes(searchTerm) || tags.includes(searchTerm);
+
+            card.style.display = matches ? 'flex' : 'none';
         });
     });
 
