@@ -20,13 +20,17 @@
             </a>
 
             <nav class="nav-links">
-                <a href="/#events">Events</a>
-                <a href="/#categories">Kategorien</a>
-                <a href="/create-event" id="create-event-link">Event erstellen</a>
-                <a href="/profile/index.html" id="profile-link" style="display:none;">Profil</a>
+                <a href="/#events" data-i18n="nav_events">Events</a>
+                <a href="/#categories" data-i18n="nav_categories">Kategorien</a>
+                <a href="/create-event" id="create-event-link" data-i18n="nav_create_event">Event erstellen</a>
+                <a href="/profile" id="profile-link" style="display:none;">Profil</a>
             </nav>
 
             <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+                    <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+                </div>
                 <span id="user-greeting" class="user-greeting" style="display:none;"></span>
 
                 <a href="/login" id="login-link">Login</a>
@@ -42,15 +46,15 @@
         <section class="hero hero-compact">
             <div class="container">
                 <div class="hero-content">
-                    <h1 id="dynamic-hero-title">Alle <span class="accent">Events</span></h1>
+                    <h1 id="dynamic-hero-title" data-i18n="events_title">Alle <span class="accent">Events</span></h1>
 
-                    <p id="dynamic-hero-subtitle">
+                    <p id="dynamic-hero-subtitle" data-i18n="events_subtitle"> 
                         Entdecke spannende Erlebnisse in deiner Nähe.
                     </p>
 
                     <div class="hero-search">
                         <div class="search-wrapper">
-                            <input type="text" id="event-search-input" placeholder="Nach Events suchen..." />
+                            <input type="text" id="event-search-input" data-i18n-placeholder="search_placeholder" placeholder="Nach Events suchen..." />
                         </div>
                     </div>
                 </div>
@@ -64,42 +68,41 @@
                         <div class="cat-icon">
                             <img src="/homePage/assets/all.svg" alt="Alle Events">
                         </div>
-                        <span class="cat-label">Alle Events</span>
+                        <span class="cat-label" data-i18n="cat_all">Alle Events</span>
                     </button>
-
                     <button class="cat filter-chip" data-cat="musik">
                         <div class="cat-icon">
                             <img src="/homePage/assets/music.svg" alt="Musik">
                         </div>
-                        <span class="cat-label">Musik</span>
+                        <span class="cat-label" data-i18n="cat_music">Musik</span>
                     </button>
 
                     <button class="cat filter-chip" data-cat="sport">
                         <div class="cat-icon">
                             <img src="/homePage/assets/sport.svg" alt="Sport">
                         </div>
-                        <span class="cat-label">Sport</span>
+                        <span class="cat-label" data-i18n="cat_sport">Sport</span>
                     </button>
 
                     <button class="cat filter-chip" data-cat="lernen">
                         <div class="cat-icon">
                             <img src="/homePage/assets/learn.svg" alt="Lernen">
                         </div>
-                        <span class="cat-label">Lernen</span>
+                        <span class="cat-label" data-i18n="cat_learn">Lernen</span>
                     </button>
 
                     <button class="cat filter-chip" data-cat="gaming">
                         <div class="cat-icon">
                             <img src="/homePage/assets/gaming.svg" alt="Gaming">
                         </div>
-                        <span class="cat-label">Gaming</span>
+                        <span class="cat-label" data-i18n="cat_gaming">Gaming</span>
                     </button>
 
                     <button class="cat filter-chip" data-cat="culture">
                         <div class="cat-icon">
                             <img src="/homePage/assets/culture.svg" alt="Kunst & Kultur">
                         </div>
-                        <span class="cat-label">Kunst & Kultur</span>
+                        <span class="cat-label" data-i18n="cat_culture">Kunst & Kultur</span>
                     </button>
                 </div>
             </div>
@@ -118,8 +121,8 @@
         <div class="container">
             <div class="results-header"
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <a href="/map-view" class="btn-outline"
-                    style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                <a href="/map-view" class="btn-outline" data-i18n="btn_show_map"
+                    style="display: flex; align-items: center; gap: 8px; text-decoration: none;" >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -136,6 +139,7 @@
     </footer>
 
     <script src="/navbar.js"></script>
+    <script src="../translations.js"></script>
     <script src="/homePage/script.js"></script>
     <script src="/events/events.js"></script>
 </body>

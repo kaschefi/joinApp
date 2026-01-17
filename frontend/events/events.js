@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- HAUPTFUNKTION ---
     async function loadEvents() {
-        eventList.innerHTML = '<div class="loader">Lade Events...</div>';
+        eventList.innerHTML = `<div class="loader">${window.i18n('loading_events')}</div>`;
 
         // Titel-Anzeige aktualisieren
         if (heroTitle) {
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 heroTitle.innerHTML = 'Alle <span class="accent">Events</span>';
             } else {
                 // Zeigt den Namen der Kategorie (z.B. Musik) direkt an
-                heroTitle.textContent = CATEGORY_MAP[currentCategoryKey];
+               heroTitle.textContent = CATEGORY_MAP[currentCategoryKey].label;
             }
         }
 
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             eventList.innerHTML = '';
 
             if (filtered.length === 0) {
-                eventList.innerHTML = '<p class="no-results">Keine Events in dieser Kategorie gefunden.</p>';
+               eventList.innerHTML = `<p class="no-results">${window.i18n('no_events_cat')}</p>`;
             } else {
                 filtered.forEach(e => eventList.appendChild(createEventCard(e)));
             }

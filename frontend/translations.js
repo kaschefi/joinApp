@@ -1,6 +1,7 @@
 // frontend/translations.js
 const translations = {
     de: {
+    //--- HomePage---
         // Navbar
         "nav_events": "Events",
         "nav_categories": "Kategorien",
@@ -47,9 +48,17 @@ const translations = {
         // CTA Section
         "cta_title": "Du hast eine Idee für ein Event?",
         "cta_subtitle": "Erstelle dein eigenes Event und bring Leute zusammen.",
-        "btn_cta_create": "Jetzt Event erstellen"
+        "btn_cta_create": "Jetzt Event erstellen",
+    //--- events ---
+        "events_title": "Alle <span class='accent'>Events</span>",
+        "events_subtitle": "Entdecke spannende Erlebnisse in deiner Nähe.",
+        "cat_all": "Alle Events",
+        "btn_show_map": "Auf Karte anzeigen",
+        "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
+        "error_fetch": "Fehler beim Abrufen der Events."
     },
     en: {
+    //--- HomePage---
         // Navbar
         "nav_events": "Events",
         "nav_categories": "Categories",
@@ -96,7 +105,14 @@ const translations = {
         // CTA Section
         "cta_title": "Have an idea for an event?",
         "cta_subtitle": "Create your own event and bring people together.",
-        "btn_cta_create": "Create Event Now"
+        "btn_cta_create": "Create Event Now",
+    //--- events ---
+        "events_title": "All <span class='accent'>Events</span>",
+        "events_subtitle": "Discover exciting experiences near you.",
+        "cat_all": "All Events",
+        "btn_show_map": "Show on map",
+        "no_events_cat": "No events found in this category.",
+        "error_fetch": "Error fetching events."
     }
 };
 
