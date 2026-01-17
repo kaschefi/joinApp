@@ -1,7 +1,7 @@
 // frontend/translations.js
 const translations = {
     de: {
-    //--- HomePage---
+        //        --- HomePage---
         // Navbar
         "nav_events": "Events",
         "nav_categories": "Kategorien",
@@ -49,16 +49,48 @@ const translations = {
         "cta_title": "Du hast eine Idee für ein Event?",
         "cta_subtitle": "Erstelle dein eigenes Event und bring Leute zusammen.",
         "btn_cta_create": "Jetzt Event erstellen",
-    //--- events ---
+        //               --- events ---
         "events_title": "Alle <span class='accent'>Events</span>",
         "events_subtitle": "Entdecke spannende Erlebnisse in deiner Nähe.",
         "cat_all": "Alle Events",
         "btn_show_map": "Auf Karte anzeigen",
         "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
-        "error_fetch": "Fehler beim Abrufen der Events."
+        "error_fetch": "Fehler beim Abrufen der Events.",
+        //              --- eventPage ---
+        "event_details_title": "JoinApp - Event Details",
+        "loading_details": "Lade Event-Details...",
+        "label_time": "Uhrzeit",
+        "label_organizer": "Organisator",
+        "btn_edit": "Event bearbeiten",
+        "btn_chat_room": "Zum Chatraum",
+        "event_full": "Event ist voll",
+        "cat_sport": "Sport",
+        "cat_musik": "Musik",
+        "cat_lernen": "Lernen",
+        "cat_gaming": "Gaming",
+        "cat_kunst_kultur": "Kunst & Kultur",
+
+        // Alerts & Messages
+        "alert_login_required": "Bitte logge dich ein, um einem Event beizutreten.",
+        "alert_joined": "Du bist dem Event beigetreten!",
+        "alert_join_error": "Fehler beim Beitreten.",
+        "alert_left": "Du hast das Event verlassen.",
+        "alert_leave_error": "Fehler beim Verlassen.",
+        "alert_delete_confirm": "Willst du dieses Event wirklich löschen?",
+        "alert_delete_success": "Event erfolgreich gelöscht.",
+        "alert_delete_error": "Fehler beim Löschen des Events.",
+        "alert_load_error": "Fehler beim Laden der Event-Details.",
+        "heading_description": "Beschreibung",
+        "heading_participants": "Wer ist dabei?",
+        "calendar_invite_text": "<strong>Termin speichern!</strong> Füge das Event zu deinem Kalender hinzu.",
+        "btn_google_cal": "Google Kalender",
+        "heading_location": "Standort",
+        "report_invite_text": "<strong>Helfe mit, JoinApp sicher zu halten</strong>, ist dir etwas aufgefallen? Wenn dieses Event gegen unsere Community-Richtlinien verstößt oder unangemessene Inhalte enthält, lass es uns bitte wissen.",
+        "report_placeholder": "Grund für Meldung angeben...",
+        "btn_report": "melden",
     },
     en: {
-    //--- HomePage---
+        //--- HomePage---
         // Navbar
         "nav_events": "Events",
         "nav_categories": "Categories",
@@ -106,13 +138,45 @@ const translations = {
         "cta_title": "Have an idea for an event?",
         "cta_subtitle": "Create your own event and bring people together.",
         "btn_cta_create": "Create Event Now",
-    //--- events ---
+        //--- events ---
         "events_title": "All <span class='accent'>Events</span>",
         "events_subtitle": "Discover exciting experiences near you.",
         "cat_all": "All Events",
         "btn_show_map": "Show on map",
         "no_events_cat": "No events found in this category.",
-        "error_fetch": "Error fetching events."
+        "error_fetch": "Error fetching events.",
+        //              --- eventPage ---
+        "event_details_title": "JoinApp - Event Details",
+        "loading_details": "Loading event details...",
+        "label_time": "Time",
+        "label_organizer": "Organizer",
+        "btn_edit": "Edit Event",
+        "btn_chat_room": "To Chat Room",
+        "event_full": "Event is full",
+        "cat_sport": "Sports",
+        "cat_musik": "Music",
+        "cat_lernen": "Learning",
+        "cat_gaming": "Gaming",
+        "cat_kunst_kultur": "Arts & Culture",
+
+        // Alerts & Messages
+        "alert_login_required": "Please log in to join an event.",
+        "alert_joined": "You have joined the event!",
+        "alert_join_error": "Error joining event.",
+        "alert_left": "You have left the event.",
+        "alert_leave_error": "Error leaving event.",
+        "alert_delete_confirm": "Are you sure you want to delete this event?",
+        "alert_delete_success": "Event successfully deleted.",
+        "alert_delete_error": "Error deleting event.",
+        "alert_load_error": "Error loading event details.",
+        "heading_description": "Description",
+        "heading_participants": "Who's coming?",
+        "calendar_invite_text": "<strong>Save the date!</strong> Add this event to your calendar.",
+        "btn_google_cal": "Google Calendar",
+        "heading_location": "Location",
+        "report_invite_text": "<strong>Help us keep JoinApp safe</strong>, did you notice something? If this event violates our community guidelines or contains inappropriate content, please let us know.",
+        "report_placeholder": "Enter reason for reporting...",
+        "btn_report": "report",
     }
 };
 
@@ -122,7 +186,7 @@ const translations = {
 window.i18n = (key, variables = {}) => {
     const lang = localStorage.getItem('joinapp_lang') || 'de';
     let text = translations[lang][key] || key;
-    
+
     // Replace variables like {username}
     Object.keys(variables).forEach(varKey => {
         text = text.replace(`{${varKey}}`, variables[varKey]);
@@ -132,15 +196,15 @@ window.i18n = (key, variables = {}) => {
 
 
 //Applies translations to all HTML elements with data-i18n attributes
- 
+
 window.applyTranslations = () => {
     const lang = localStorage.getItem('joinapp_lang') || 'de';
-    
+
     // Update Text Content
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang][key]) {
-            el.innerHTML = translations[lang][key]; 
+            el.innerHTML = translations[lang][key];
         }
     });
 
