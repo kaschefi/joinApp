@@ -1,20 +1,19 @@
 // frontend/homepage/script.js
-
-const CANCEL_TEXT = 'Canceln'; // <-- HIER kannst du "Stornieren" statt "Canceln" reinschreiben
+const CANCEL_TEXT = window.i18n('btn_cancel');
 
 function getCurrentUser() {
   return window.JoinAppAuth?.getCurrentUser?.() || null;
 }
 // --- Category → Icon mapping ---
 const CATEGORY_MAP = {
-  sport: { label: 'Sport', icon: '/assets/sport.svg' },
-  musik: { label: 'Musik', icon: '/assets/music.svg' },
-  music: { label: 'Musik', icon: '/assets/music.svg' },
-  gaming: { label: 'Gaming', icon: '/assets/gaming.svg' },
-  lernen: { label: 'Lernen', icon: '/assets/learn.svg' },
-  learning: { label: 'Lernen', icon: '/assets/learn.svg' },
-  culture: { label: 'Kunst & Kultur', icon: '/assets/culture.svg' },
-  'kunst & kultur': { label: 'Kunst & Kultur', icon: '/assets/culture.svg' }
+  sport: { label: window.i18n('cat_sport'), icon: '/assets/sport.svg' },
+  musik: { label: window.i18n('cat_music'), icon: '/assets/music.svg' },
+  music: { label: window.i18n('cat_music'), icon: '/assets/music.svg' },
+  gaming: { label: window.i18n('cat_gaming'), icon: '/assets/gaming.svg' },
+  lernen: { label: window.i18n('cat_learn'), icon: '/assets/learn.svg' },
+  learning: { label: window.i18n('cat_learn'), icon: '/assets/learn.svg' },
+  culture: { label: window.i18n('cat_culture'), icon: '/assets/culture.svg' },
+  'kunst & kultur': { label: window.i18n('cat_culture'), icon: '/assets/culture.svg' }
 };
 function createEventCard(event) {
   const rawCategory = String(event.category ?? '').trim().toLowerCase();
@@ -56,7 +55,7 @@ function createEventCard(event) {
   `;
 
 
- const favKey = `joinapp.fav.${event.id}`;
+  const favKey = `joinapp.fav.${event.id}`;
   favBtn.classList.toggle('active', localStorage.getItem(favKey) === '1');
 
   favBtn.addEventListener('click', async (e) => {
@@ -110,9 +109,9 @@ function createEventCard(event) {
   if (isAdmin || isOwn) {
     controlsContainer.appendChild(editBtn);
   }
-    header.appendChild(controlsContainer)
-    header.appendChild(icon);
-    header.appendChild(badge);
+  header.appendChild(controlsContainer)
+  header.appendChild(icon);
+  header.appendChild(badge);
   /*
     controlsContainer.appendChild(favBtn);
     if (user?.id === event.organizer_id) {
@@ -141,12 +140,12 @@ function createEventCard(event) {
   const currentParticipants = event.current_participants ?? 0;
 
   meta.innerHTML = `
-    <li class="meta-item"><span class="meta-label">Datum</span><span class="meta-value">${date}</span></li>
-    <li class="meta-item"><span class="meta-label">Ort</span><span class="meta-value">${event.location}</span></li>
-    <li class="meta-item"><span class="meta-label">Teilnehmer</span><span class="meta-value">${currentParticipants}/${event.max_participants}</span></li>
-    <li class="meta-item"><span class="meta-label">Preis</span><span class="meta-value">${event.price === 0 ? 'Gratis' : `${event.price} €`}</span></li>
-    <li class="meta-item"><span class="meta-label">Dauer</span><span class="meta-value">${event.duration} min</span></li>
-  `;
+  <li class="meta-item"><span class="meta-label">${window.i18n('label_date')}</span><span class="meta-value">${date}</span></li>
+  <li class="meta-item"><span class="meta-label">${window.i18n('label_location')}</span><span class="meta-value">${event.location}</span></li>
+  <li class="meta-item"><span class="meta-label">${window.i18n('label_participants')}</span><span class="meta-value">${currentParticipants}/${event.max_participants}</span></li>
+  <li class="meta-item"><span class="meta-label">${window.i18n('label_price')}</span><span class="meta-value">${event.price === 0 ? window.i18n('free') : `${event.price} €`}</span></li>
+  <li class="meta-item"><span class="meta-label">${window.i18n('label_duration')}</span><span class="meta-value">${event.duration} min</span></li>
+`;
 
   const description = document.createElement('p');
   description.textContent = event.description;
@@ -166,35 +165,35 @@ function createEventCard(event) {
 
   joinButton.addEventListener('click', async () => {
     window.location.href = `/eventPage/index.html?id=${event.id}`;
-/*
-
-    const user = getCurrentUser();
-    if (!user) {
-      alert('Bitte melde dich an, um einem Event beizutreten.');
-      window.location.href = '/login';
-      return;
-    }
-
-    const key = `joinapp.join.${user.id}.${event.id}`;
-    const currentlyJoined = localStorage.getItem(key) === '1';
-
-    const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
-
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: user.id })
-    });
-
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      alert(data.error || 'Fehler.');
-      return;
-    }
-
-    localStorage.setItem(key, currentlyJoined ? '0' : '1');
-    await loadEvents();
-*/
+    /*
+    
+        const user = getCurrentUser();
+        if (!user) {
+          alert('Bitte melde dich an, um einem Event beizutreten.');
+          window.location.href = '/login';
+          return;
+        }
+    
+        const key = `joinapp.join.${user.id}.${event.id}`;
+        const currentlyJoined = localStorage.getItem(key) === '1';
+    
+        const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
+    
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: user.id })
+        });
+    
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          alert(data.error || 'Fehler.');
+          return;
+        }
+    
+        localStorage.setItem(key, currentlyJoined ? '0' : '1');
+        await loadEvents();
+    */
   });
 
   const chatButton = document.createElement('button');
@@ -258,7 +257,7 @@ async function loadEvents() {
   const listElement = document.getElementById('event-list');
   if (!listElement) return;
 
-  listElement.textContent = 'Loading events...';
+  listElement.textContent = window.i18n('loading_events');
 
   try {
     const response = await fetch('/events');
@@ -275,7 +274,7 @@ async function loadEvents() {
     events.forEach((event) => listElement.appendChild(createEventCard(event)));
   } catch (err) {
     console.error(err);
-    listElement.textContent = 'Error loading events. Check console.';
+    listElement.textContent = window.i18n('no_events_found');
   }
 }
 

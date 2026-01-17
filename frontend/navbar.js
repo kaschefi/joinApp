@@ -41,7 +41,7 @@
 
     if (user) {
       if (greetingEl) {
-        greetingEl.textContent = `Hallo, ${user.username}!`;
+        greetingEl.textContent = window.i18n('nav_hello', { username: user.username });
         greetingEl.style.display = 'inline-block';
       }
       if (loginEl) loginEl.style.display = 'none';
