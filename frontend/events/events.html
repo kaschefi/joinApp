@@ -32,13 +32,16 @@
                     <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
                 </div>
                 <span id="user-greeting" class="user-greeting" style="display:none;"></span>
-
-                <a href="/login" id="login-link">Login</a>
-                <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
-
-                <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
+                <div id="user-menu-container" class="dropdown" style="display:none;">
+                    <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
+                        <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
+                    <div class="dropdown-content" id="user-dropdown">
+                        <a href="/profile" id="profile-link-new">Profil</a>
+                        <hr class="dropdown-divider">
+                        <a href="#" id="logout-link-new">Logout</a>
+                    </div>
+                </div>
             </div>
-        </div>
     </header>
 
     <main class="events-page-main">
@@ -48,13 +51,14 @@
                 <div class="hero-content">
                     <h1 id="dynamic-hero-title" data-i18n="events_title">Alle <span class="accent">Events</span></h1>
 
-                    <p id="dynamic-hero-subtitle" data-i18n="events_subtitle"> 
+                    <p id="dynamic-hero-subtitle" data-i18n="events_subtitle">
                         Entdecke spannende Erlebnisse in deiner Nähe.
                     </p>
 
                     <div class="hero-search">
                         <div class="search-wrapper">
-                            <input type="text" id="event-search-input" data-i18n-placeholder="search_placeholder" placeholder="Nach Events suchen..." />
+                            <input type="text" id="event-search-input" data-i18n-placeholder="search_placeholder"
+                                placeholder="Nach Events suchen..." />
                         </div>
                     </div>
                 </div>
@@ -122,7 +126,7 @@
             <div class="results-header"
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <a href="/map-view" class="btn-outline" data-i18n="btn_show_map"
-                    style="display: flex; align-items: center; gap: 8px; text-decoration: none;" >
+                    style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
