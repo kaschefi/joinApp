@@ -35,12 +35,18 @@
                     <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
                 </div>
                 <span id="user-greeting" class="user-greeting" style="display:none;"></span>
-
+                <div id="user-menu-container" class="dropdown" style="display:none;">
+                    <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
+                        <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
+                    <div class="dropdown-content" id="user-dropdown">
+                        <a href="/profile" id="profile-link-new">Profil</a>
+                        <hr class="dropdown-divider">
+                        <a href="#" id="logout-link-new">Logout</a>
+                    </div>
+                </div>
 
                 <a href="/login" id="login-link">Login</a>
-                <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
-
-                <a href="#" id="logout-link" class="btn-outline" style="display:none;">Logout</a>
+                <a href="/login?mode=signup" id="signup-link">Registrieren</a>
             </div>
         </div>
     </header>
@@ -65,7 +71,8 @@
                     <ul id="participants-list"></ul>
                 </div>
                 <div class="calendar-invite">
-                    <p class="invite-text" data-i18n="calendar_invite_text"><strong>Termin speichern!</strong> Füge das Event zu deinem Kalender
+                    <p class="invite-text" data-i18n="calendar_invite_text"><strong>Termin speichern!</strong> Füge das
+                        Event zu deinem Kalender
                         hinzu.</p>
 
                     <div class="calendar-btn-group">
@@ -112,12 +119,14 @@
                     <div id="event-map"></div>
                 </div>
                 <div class="report-holder">
-                    <p class="invite-text" data-i18n="report_invite_text"><strong>Helfe mit, JoinApp sicher zu halten</strong>, ist dir etwas
+                    <p class="invite-text" data-i18n="report_invite_text"><strong>Helfe mit, JoinApp sicher zu
+                            halten</strong>, ist dir etwas
                         aufgefallen? Wenn dieses Event gegen unsere Community-Richtlinien verstößt oder unangemessene
                         Inhalte enthält, lass es uns bitte wissen.</p>
                     <div class="search-holder">
                         <div class="search-wrapper">
-                            <input type="text" id="report-input" placeholder="" data-i18n-placeholder="report_placeholder"/>
+                            <input type="text" id="report-input" placeholder=""
+                                data-i18n-placeholder="report_placeholder" />
                         </div>
                         <button id="report-btn" class="report-link btn-primary" data-i18n="btn_report">melden</button>
                     </div>
@@ -152,7 +161,8 @@
                     <div class="btn-holder">
                         <button id="join-btn" class="btn-primary btn-join" type="button">Joinen</button>
                         <button id="chat-link" href="#" class="btn-outline full-width"
-                            style="display:none; text-align: center; margin-top: 10px;" data-i18n="btn_chat_room">Zum Chatraum</button>
+                            style="display:none; text-align: center; margin-top: 10px;" data-i18n="btn_chat_room">Zum
+                            Chatraum</button>
                     </div>
                 </div>
             </aside>

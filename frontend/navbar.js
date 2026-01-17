@@ -28,45 +28,52 @@
 
   function updateNavbar() {
     const user = getCurrentUser();
-
-    const greetingEl = document.getElementById('user-greeting');
+    const userMenu = document.getElementById('user-menu-container');
     const loginEl = document.getElementById('login-link');
     const signupEl = document.getElementById('signup-link');
-    const logoutEl = document.getElementById('logout-link');
-    const profileEl = document.getElementById('profile-link');
-
-    const createEventEl = document.getElementById('create-event-link');
-    const heroCreateEl = document.getElementById('hero-create-link');
-    const ctaCreateEl = document.getElementById('cta-create-link');
+    const greetingEl = document.getElementById('user-greeting');
 
     if (user) {
+      if (userMenu) userMenu.style.display = 'inline-block';
       if (greetingEl) {
         greetingEl.textContent = window.i18n('nav_hello', { username: user.username });
         greetingEl.style.display = 'inline-block';
       }
       if (loginEl) loginEl.style.display = 'none';
       if (signupEl) signupEl.style.display = 'none';
-      if (logoutEl) logoutEl.style.display = 'inline-block';
-      if (profileEl) profileEl.style.display = 'inline-block';
-
-
     } else {
+      if (userMenu) userMenu.style.display = 'none';
       if (greetingEl) greetingEl.style.display = 'none';
       if (loginEl) loginEl.style.display = 'inline-block';
       if (signupEl) signupEl.style.display = 'inline-block';
-      if (logoutEl) logoutEl.style.display = 'none';
-      if (profileEl) profileEl.style.display = 'none';
     }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const logoutEl = document.getElementById('logout-link');
-    if (logoutEl) {
-      logoutEl.addEventListener('click', (e) => {
-        e.preventDefault();
-        logout();
+    const btn = document.getElementById('dropdown-btn');
+    const menu = document.getElementById('user-dropdown');
+    const logoutBtn = document.getElementById('logout-link-new');
+
+    if (btn && menu) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('show');
       });
     }
+
+    // Schließen beim Klick außerhalb
+    window.addEventListener('click', () => {
+      if (menu) menu.classList.remove('show');
+    });
+
+    // Logout-Funktion für den neuen Link
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.JoinAppAuth.logout();
+      });
+    }
+
     updateNavbar();
   });
 

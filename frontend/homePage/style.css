@@ -47,7 +47,65 @@ button{font:inherit;cursor:pointer}
 .nav-links a{color:rgba(255,255,255,.92);font-weight:600;padding:8px 10px;border-radius:12px}
 .nav-links a:hover{background:rgba(255,255,255,.08)}
 .nav-actions{display:flex;gap:10px;align-items:center}
+/* Dropdown Container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
 
+.dropdown-trigger {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon {
+  width: 32px;
+  height: 32px;
+  filter: brightness(0) invert(1); /* Macht das Icon weiß, falls es dunkel ist */
+}
+
+/* Das eigentliche Menü (standardmäßig versteckt) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  color: #000;
+  right: 0;
+  top: 100%;
+  margin-top: 10px;
+  background-color: var(--surface);
+  min-width: 160px;
+  box-shadow: var(--shadow);
+  border-radius: 12px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.dropdown-content.show {
+  display: block;
+}
+
+.dropdown-content a {
+  color: black !important;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--bg);
+}
+
+.dropdown-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
 /* Hallo, Username (ohne Border/Box) */
 .user-greeting{
   color:#fff;

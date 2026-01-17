@@ -1,22 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat Room</title>
+    <link rel="stylesheet" href="/homePage/style.css">
+    <link rel="stylesheet" href="/events/events.css">
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
-    <header>
-      <a class="logo-link" href="/homePage/index.html" aria-label="Go to homepage">
-        <a href="/profile/index.html" id="profile-link" style="display:none;">Profil</a>
-        <span class="logo">
-          <img src="assets/logo.svg" alt="JoinApp Logo" />
-          <span class="logo-text">Join<span class="accent">App</span></span>
-        </span>
-      </a>
-        <h1 id="chat-title"></h1>
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <a class="logo-link" href="/" aria-label="Go to homepage">
+                <span class="logo">
+                    <img src="/assets/logo.svg" alt="JoinApp Logo" />
+                    <span class="logo-text">Join<span class="accent">App</span></span>
+                </span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="/#events" data-i18n="nav_events">Events</a>
+                <a href="/#categories" data-i18n="nav_categories">Kategorien</a>
+                <a href="/create-event" id="create-event-link" data-i18n="nav_create_event">Event erstellen</a>
+                <a href="/profile" id="profile-link" style="display:none;">Profil</a>
+            </nav>
+
+
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+                    <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+                </div>
+                <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+                <div id="user-menu-container" class="dropdown" style="display:none;">
+                    <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
+                        <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
+                    <div class="dropdown-content" id="user-dropdown">
+                        <a href="/profile" id="profile-link-new">Profil</a>
+                        <hr class="dropdown-divider">
+                        <a href="#" id="logout-link-new">Logout</a>
+                    </div>
+                </div>
+                <a href="/login" id="login-link">Login</a>
+                <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
+            </div>
+        </div>
     </header>
+
     <main>
         <div id="chat-container">
             <div id="messages-area"></div>
@@ -26,6 +60,9 @@
             </div>
         </div>
     </main>
-    <script src="script.js"></script>    
+    <script src="../translations.js"></script>
+    <script src="/navbar.js"></script>
+    <script src="script.js"></script>
 </body>
+
 </html>
