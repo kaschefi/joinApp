@@ -1,4 +1,5 @@
 // frontend/auth/auth.js
+
 const authForm = document.getElementById('auth-form');
 const authTitle = document.getElementById('auth-title');
 const authSubtitle = document.getElementById('auth-subtitle');
@@ -7,6 +8,7 @@ const toggleText = document.getElementById('toggle-text');
 const errorBox = document.getElementById('error-message');
 const authContainer = document.querySelector('.auth-container');
 const confirmPasswordGroup = document.getElementById('confirm-password-group');
+const signupFields = document.getElementById('signup-fields');
 
 const STORAGE_KEY_USER = 'joinapp.currentUser';
 const STORAGE_KEY_TOKEN = 'joinapp_token';
@@ -14,6 +16,7 @@ const STORAGE_KEY_TOKEN = 'joinapp_token';
 const passwordInput = document.getElementById('password');
 const togglePasswordBtn = document.getElementById('toggle-password');
 const eyeIcon = document.getElementById('eye-icon');
+
 const toggleConfirmPasswordBtn = document.getElementById('toggle-confirm-password');
 const confirmPasswordInput = document.getElementById('confirm-password');
 const eyeIconConfirm = document.getElementById('eye-icon-confirm');
@@ -21,12 +24,18 @@ const eyeIconConfirm = document.getElementById('eye-icon-confirm');
 const iconShow = "/assets/icons/eye-show.svg";
 const iconHide = "/assets/icons/eye-hide.svg";
 
-// Referenz zum Signup-Container
-const signupFields = document.getElementById('signup-fields');
-
 let isLoginMode = true;
 
-// Error Function
+// ---------- UI helpers ----------
+function t(key, fallback) {
+  // safe fallback, falls keys fehlen
+  try {
+    return window.i18n ? window.i18n(key) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function showError(message) {
   if (!errorBox) return;
   errorBox.innerText = message;
@@ -35,7 +44,6 @@ function showError(message) {
   errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-// Show Success
 function showSuccess(message) {
   if (!errorBox) return;
   errorBox.innerText = message;
@@ -43,7 +51,7 @@ function showSuccess(message) {
   errorBox.style.display = 'block';
 }
 
-// Helper: save session (token + user) in ONE place
+// Speichert token + user so, wie navbar.js es erwartet
 function saveSessionFromLoginResponse(data) {
   if (!data || !data.token) throw new Error('Login response missing token.');
 
@@ -54,20 +62,16 @@ function saveSessionFromLoginResponse(data) {
     username: data.username,
     role: data.role
   };
+
   localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userObj));
 
-  // update navbar instantly (if navbar.js is loaded on target page it will also update on DOMContentLoaded)
+  // navbar sofort updaten (falls navbar.js auf der Seite geladen ist)
   window.JoinAppAuth?.setCurrentUser?.(userObj);
 }
 
-// 1. Function to handle UI changes
-function toggleAuthMode() {
-  isLoginMode = !isLoginMode;
+function setMode(loginMode) {
+  isLoginMode = loginMode;
 
-  const newUrl = isLoginMode ? '/login' : '/login?mode=signup';
-  window.history.replaceState(null, '', newUrl);
-
-  // References
   const firstNameInput = document.getElementById('firstname');
   const lastNameInput = document.getElementById('lastname');
   const emailInput = document.getElementById('email');
@@ -75,69 +79,62 @@ function toggleAuthMode() {
 
   if (errorBox) errorBox.style.display = 'none';
 
-  // Reset eye icon
-  passwordInput.type = 'password';
-  confirmPasswordInput.type = 'password';
-  eyeIcon.src = iconShow;
-  eyeIconConfirm.src = iconShow;
+  // Eye reset
+  if (passwordInput) passwordInput.type = 'password';
+  if (confirmPasswordInput) confirmPasswordInput.type = 'password';
+  if (eyeIcon) eyeIcon.src = iconShow;
+  if (eyeIconConfirm) eyeIconConfirm.src = iconShow;
 
-  // Clear main fields
-  document.getElementById('username').value = '';
-  document.getElementById('password').value = '';
-  if (confirmPasswordInput) confirmPasswordInput.value = '';
+  // required toggles
+  if (firstNameInput) firstNameInput.required = !loginMode;
+  if (lastNameInput) lastNameInput.required = !loginMode;
+  if (emailInput) emailInput.required = !loginMode;
+  if (confirmInput) confirmInput.required = !loginMode;
 
-  // UI-Anpassungen
-  if (isLoginMode) {
+  if (loginMode) {
     document.title = "JoinApp - Login";
-
-    if (firstNameInput) firstNameInput.required = false;
-    if (lastNameInput) lastNameInput.required = false;
-    if (emailInput) emailInput.required = false;
-    if (confirmInput) confirmInput.required = false;
-
-        authContainer.classList.remove('wide');
-        authTitle.innerText = window.i18n('login_welcome');
-        authSubtitle.innerText = window.i18n('login_subtitle');
-        submitBtn.innerText = window.i18n('btn_login_submit');
-        toggleText.innerHTML = window.i18n('switch_to_signup');
-        if (signupFields) signupFields.style.display = 'none';
-        if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'none';
-    } else {
-        document.title = window.i18n('auth_title_signup');
     authContainer?.classList.remove('wide');
-    if (authTitle) authTitle.innerText = "Willkommen zurück";
-    if (authSubtitle) authSubtitle.innerText = "Logge dich ein, um Events zu erstellen.";
-    if (submitBtn) submitBtn.innerText = "Einloggen";
-    if (toggleText) toggleText.innerHTML = 'Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a>';
+
+    if (authTitle) authTitle.innerText = t('login_welcome', 'Willkommen zurück');
+    if (authSubtitle) authSubtitle.innerText = t('login_subtitle', 'Logge dich ein, um fortzufahren.');
+    if (submitBtn) submitBtn.innerText = t('btn_login_submit', 'Einloggen');
+
+    if (toggleText) {
+      toggleText.innerHTML = t(
+        'switch_to_signup',
+        'Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a>'
+      );
+    }
+
     if (signupFields) signupFields.style.display = 'none';
     if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'none';
   } else {
     document.title = "JoinApp - Registrierung";
-
-    if (firstNameInput) firstNameInput.required = true;
-    if (lastNameInput) lastNameInput.required = true;
-    if (emailInput) emailInput.required = true;
-    if (confirmInput) confirmInput.required = true;
-
-        authContainer.classList.add('wide');
-        authTitle.innerText = window.i18n('signup_welcome');
-        authSubtitle.innerText = window.i18n('signup_subtitle');
-        submitBtn.innerText = window.i18n('btn_signup_submit');
-        toggleText.innerHTML = window.i18n('switch_to_login');
-        if (signupFields) signupFields.style.display = 'block';
-        if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'block';
-    }
     authContainer?.classList.add('wide');
-    if (authTitle) authTitle.innerText = "Konto erstellen";
-    if (authSubtitle) authSubtitle.innerText = "Erstelle ein Konto, um Teil der Community zu werden.";
-    if (submitBtn) submitBtn.innerText = "Registrieren";
-    if (toggleText) toggleText.innerHTML = 'Bereits registriert? <a href="#" id="auth-toggle">Zum Login</a>';
+
+    if (authTitle) authTitle.innerText = t('signup_welcome', 'Konto erstellen');
+    if (authSubtitle) authSubtitle.innerText = t('signup_subtitle', 'Erstelle ein Konto, um Teil der Community zu werden.');
+    if (submitBtn) submitBtn.innerText = t('btn_signup_submit', 'Registrieren');
+
+    if (toggleText) {
+      toggleText.innerHTML = t(
+        'switch_to_login',
+        'Bereits registriert? <a href="#" id="auth-toggle">Zum Login</a>'
+      );
+    }
+
     if (signupFields) signupFields.style.display = 'block';
     if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'block';
   }
 }
 
-// 2. Event Delegation
+function toggleAuthMode() {
+  setMode(!isLoginMode);
+  const newUrl = isLoginMode ? '/login' : '/login?mode=signup';
+  window.history.replaceState(null, '', newUrl);
+}
+
+// ---------- Event wiring ----------
 if (toggleText) {
   toggleText.addEventListener('click', (e) => {
     if (e.target && e.target.id === 'auth-toggle') {
@@ -147,35 +144,28 @@ if (toggleText) {
   });
 }
 
-// 3. Handle initial load
 document.addEventListener('DOMContentLoaded', () => {
   const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get('mode') === 'signup') {
-    toggleAuthMode();
-  }
+  const signup = urlParams.get('mode') === 'signup';
+  setMode(!signup); // signup -> loginMode false
 });
 
-// 4. Form Submission
+// ---------- Submit handler ----------
 authForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (errorBox) errorBox.style.display = 'none';
 
-  // Basis-Daten
-  const username = document.getElementById('username').value.trim();
-  const password = document.getElementById('password').value;
+  const username = document.getElementById('username')?.value?.trim() || '';
+  const password = document.getElementById('password')?.value || '';
   const confirmPassword = document.getElementById('confirm-password')?.value || '';
 
   if (!username || !password) {
-    showError("Username und Passwort sind erforderlich.");
+    showError('Username und Passwort sind erforderlich.');
     return;
   }
 
-    if (!isLoginMode && password !== confirmPassword) {
-        showError(window.i18n('error_pw_match'));
-        return;
-    }
   if (!isLoginMode && password !== confirmPassword) {
-    showError("Die Passwörter stimmen nicht überein!");
+    showError(t('error_pw_match', 'Die Passwörter stimmen nicht überein!'));
     return;
   }
 
@@ -183,53 +173,35 @@ authForm?.addEventListener('submit', async (e) => {
     document.title = "⌛ JoinApp - Lädt...";
 
     if (isLoginMode) {
-      // ---- LOGIN ----
-      const response = await fetch('/users/login', {
+      // -------- LOGIN --------
+      const res = await fetch('/users/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       });
 
-      const data = await response.json().catch(() => ({}));
+      const data = await res.json().catch(() => ({}));
 
-        if (response.ok) {
-            document.title = "⌛ JoinApp - Lädt..."
-
-            if (!isLoginMode) {
-                showSuccess(window.i18n('success_signup'));
-                localStorage.setItem('joinapp_token', data.token);
-                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
-                setTimeout(() => {
-                    window.location.href = '/';
-                }, 1000);
-            } else {
-                showSuccess(window.i18n('success_login'));
-                localStorage.setItem('joinapp_token', data.token);
-                localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
-                setTimeout(() => {
-                    window.location.href = '/';
-                }, 1000);
-            }
-      if (!response.ok) {
-        showError(data.error || "Ein Fehler ist aufgetreten.");
+      if (!res.ok) {
+        showError(data.error || 'Login fehlgeschlagen.');
         return;
       }
 
-      showSuccess("Login erfolgreich! Du wirst gleich weitergeleitet...");
+      showSuccess(t('success_login', 'Login erfolgreich! Du wirst gleich weitergeleitet...'));
       saveSessionFromLoginResponse(data);
 
       setTimeout(() => {
         window.location.href = '/';
-      }, 1200);
+      }, 800);
 
     } else {
-      // ---- SIGNUP ----
+      // -------- SIGNUP --------
       const firstname = document.getElementById('firstname')?.value?.trim() || '';
       const lastname = document.getElementById('lastname')?.value?.trim() || '';
       const email = document.getElementById('email')?.value?.trim() || '';
 
       if (!firstname || !lastname || !email) {
-        showError("Vorname, Nachname und E-Mail sind erforderlich.");
+        showError('Vorname, Nachname und E-Mail sind erforderlich.');
         return;
       }
 
@@ -242,13 +214,13 @@ authForm?.addEventListener('submit', async (e) => {
       const signupData = await signupRes.json().catch(() => ({}));
 
       if (!signupRes.ok) {
-        showError(signupData.error || "Ein Fehler ist aufgetreten.");
+        showError(signupData.error || 'Registrierung fehlgeschlagen.');
         return;
       }
 
-      // Auto-login after successful signup (because your backend signup returns no token)
-      showSuccess("Konto erstellt! Login läuft...");
+      showSuccess(t('success_signup', 'Konto erstellt! Login läuft...'));
 
+      // Auto-Login (weil signup kein token liefert)
       const loginRes = await fetch('/users/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -258,7 +230,7 @@ authForm?.addEventListener('submit', async (e) => {
       const loginData = await loginRes.json().catch(() => ({}));
 
       if (!loginRes.ok) {
-        showError(loginData.error || "Signup ok, aber Login fehlgeschlagen.");
+        showError(loginData.error || 'Signup ok, aber Login fehlgeschlagen.');
         return;
       }
 
@@ -266,38 +238,29 @@ authForm?.addEventListener('submit', async (e) => {
 
       setTimeout(() => {
         window.location.href = '/';
-      }, 1200);
+      }, 800);
     }
 
-        } else {
-            showError(data.error || window.i18n('error_generic_auth'));
-        }
-    } catch (error) {
-        console.error("Auth error:", error);
-        showError("Server nicht erreichbar. Bitte versuche es später erneut.");
-    }
-  } catch (error) {
-    console.error("Auth error:", error);
-    showError("Server nicht erreichbar. Bitte versuche es später erneut.");
+  } catch (err) {
+    console.error('Auth error:', err);
+    showError('Server nicht erreichbar. Bitte versuche es später erneut.');
   }
 });
 
-// Password Toggle
+// ---------- Password toggles ----------
 togglePasswordBtn?.addEventListener('click', () => {
-  const isPassword = passwordInput.type === 'password';
-  passwordInput.type = isPassword ? 'text' : 'password';
-  eyeIcon.src = isPassword ? iconHide : iconShow;
+  const isPw = passwordInput.type === 'password';
+  passwordInput.type = isPw ? 'text' : 'password';
+  if (eyeIcon) eyeIcon.src = isPw ? iconHide : iconShow;
 });
 
-// Confirm Password Toggle
 toggleConfirmPasswordBtn?.addEventListener('click', () => {
-  const isPassword = confirmPasswordInput.type === 'password';
-  confirmPasswordInput.type = isPassword ? 'text' : 'password';
-  eyeIconConfirm.src = isPassword ? iconHide : iconShow;
+  const isPw = confirmPasswordInput.type === 'password';
+  confirmPasswordInput.type = isPw ? 'text' : 'password';
+  if (eyeIconConfirm) eyeIconConfirm.src = isPw ? iconHide : iconShow;
 });
 
-// Back Button
-const backButton = document.getElementById('back-btn');
-backButton?.addEventListener('click', () => {
+// Back button
+document.getElementById('back-btn')?.addEventListener('click', () => {
   window.location.href = '/';
 });
