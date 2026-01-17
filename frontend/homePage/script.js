@@ -44,6 +44,38 @@ function createEventCard(event) {
     window.location.href = `/editEvent/index.html?eventId=${event.id}`;
   })
 
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'event-fav delete-btn'; // gleiche Basis wie fav/edit
+  deleteBtn.type = 'button';
+  deleteBtn.setAttribute('aria-label', 'Event löschen');
+  deleteBtn.title = 'Löschen';
+
+  const deleteIcon = document.createElement('img');
+  deleteIcon.src = '/assets/trash.svg';
+  deleteIcon.style.width = '20px';
+  deleteIcon.style.height = '20px';
+  deleteBtn.appendChild(deleteIcon);
+
+  deleteBtn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const user = getCurrentUser();
+    if (!user || user.role !== 'ADMIN') return;
+
+    const confirmed = confirm('Event wirklich löschen?');
+    if (!confirmed) return;
+
+    const response = await fetch(`/events/${event.id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: user.id })
+    });
+
+    if (response.ok) loadEvents();
+  });
+
+
   const favBtn = document.createElement('button');
   favBtn.className = 'event-fav';
   favBtn.type = 'button';
@@ -86,8 +118,6 @@ function createEventCard(event) {
     }
   });
 
-
-
   const icon = document.createElement('img');
   icon.className = 'event-cat-icon';
   icon.src = category.icon;
@@ -109,6 +139,11 @@ function createEventCard(event) {
   if (isAdmin || isOwn) {
     controlsContainer.appendChild(editBtn);
   }
+
+  if (isAdmin) {
+    controlsContainer.appendChild(deleteBtn);
+  }
+
   header.appendChild(controlsContainer)
   header.appendChild(icon);
   header.appendChild(badge);
@@ -132,28 +167,64 @@ function createEventCard(event) {
   const meta = document.createElement('ul');
   meta.className = 'event-meta';
 
-  const date = new Date(event.event_date).toLocaleString('de-AT', {
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  });
+  const d = new Date(event.event_date);
+
+  const dateOnly = d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const timeOnly = d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
+
+  // location split: "Straße 9/17, 1220 Wien" => ["Straße 9/17", "1220 Wien"]
+  const locationRaw = String(event.location || '').trim();
+  const [streetPart, cityPart] = locationRaw.split(',').map(s => s?.trim()).filter(Boolean);
+
+  const street = streetPart || locationRaw;          // fallback
+  const city = cityPart || '';                       // fallback leer
 
   const currentParticipants = event.current_participants ?? 0;
 
   meta.innerHTML = `
-  <li class="meta-item"><span class="meta-label">${window.i18n('label_date')}</span><span class="meta-value">${date}</span></li>
-  <li class="meta-item"><span class="meta-label">${window.i18n('label_location')}</span><span class="meta-value">${event.location}</span></li>
-  <li class="meta-item"><span class="meta-label">${window.i18n('label_participants')}</span><span class="meta-value">${currentParticipants}/${event.max_participants}</span></li>
-  <li class="meta-item"><span class="meta-label">${window.i18n('label_price')}</span><span class="meta-value">${event.price === 0 ? window.i18n('free') : `${event.price} €`}</span></li>
-  <li class="meta-item"><span class="meta-label">${window.i18n('label_duration')}</span><span class="meta-value">${event.duration} min</span></li>
-`;
+    <li class="meta-item">
+      <span class="meta-label">${window.i18n('label_date')}</span>
+      <span class="meta-value">${dateOnly}</span>
+    </li>
 
-  const description = document.createElement('p');
-  description.textContent = event.description;
+    <li class="meta-item">
+      <span class="meta-label">Uhrzeit</span>
+      <span class="meta-value">${timeOnly}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">${window.i18n('label_location')}</span>
+      <span class="meta-value meta-city">${city || '-'}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">Adresse</span>
+      <span class="meta-value meta-street" title="${street}">${street || '-'}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">${window.i18n('label_participants')}</span>
+      <span class="meta-value">${currentParticipants}/${event.max_participants}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">${window.i18n('label_price')}</span>
+      <span class="meta-value">${event.price === 0 ? window.i18n('free') : `${event.price} €`}</span>
+    </li>
+
+    <li class="meta-item">
+      <span class="meta-label">${window.i18n('label_duration')}</span>
+      <span class="meta-value">${event.duration} min</span>
+    </li>
+  `;
+
+
+  /*const description = document.createElement('p');
+  description.textContent = event.description;*/
 
   // ACTIONS
   const actions = document.createElement('div');
   actions.className = 'event-actions';
-
 
 
 //Details Button
@@ -197,33 +268,11 @@ function createEventCard(event) {
 
   actions.appendChild(chatButton);
 
-  if (getCurrentUser()?.role === 'ADMIN') {
-    const deleteButton = document.createElement('button');
-    deleteButton.type = 'button';
-    deleteButton.textContent = 'Delete';
-
-    deleteButton.addEventListener('click', async () => {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'ADMIN') {
-        alert('Du hast keine Berechtigung, dieses Event zu löschen.');
-        return;
-      }
-
-      const response = await fetch(`/events/${event.id}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id })
-      });
-
-      if (response.ok) loadEvents();
-    });
-
-    actions.appendChild(deleteButton);
-  }
+  
 
   body.appendChild(title);
   body.appendChild(meta);
-  body.appendChild(description);
+  //body.appendChild(description);
   body.appendChild(actions);
 
   card.appendChild(header);
@@ -250,7 +299,12 @@ async function loadEvents() {
       return;
     }
 
-    events.forEach((event) => listElement.appendChild(createEventCard(event)));
+    events
+      .filter(e => new Date(e.event_date) >= new Date())
+      .sort((a, b) => new Date(a.event_date) - new Date(b.event_date))
+      .slice(0, 6)
+      .forEach((event) => listElement.appendChild(createEventCard(event)));
+
   } catch (err) {
     console.error(err);
     listElement.textContent = window.i18n('no_events_found');
@@ -295,8 +349,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     console.warn("Favorites sync failed:", e.message);
   }
+
+  
+  if (window.location.pathname.startsWith('/all-events')) return;
+
   loadEvents();
 });
+
 
 async function fetchFavoritesForUser(userId) {
   const token = window.JoinAppAuth?.getToken?.() || localStorage.getItem('joinapp_token');

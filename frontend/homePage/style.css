@@ -137,10 +137,40 @@ button{font:inherit;cursor:pointer}
 .nav-actions a:hover{background:rgba(255,255,255,.08)}
 
 
-/* Optional: Wenn du Logout wie “Outline” willst */
 .btn-outline{
   border:1px solid rgba(255,255,255,.35);
 }
+/* Language Switcher (DE / EN) */
+.lang-switcher {
+  display: flex;
+  gap: 6px;
+  margin-right: 12px;
+}
+
+.lang-switcher button {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border .15s ease;
+}
+
+.lang-switcher button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* aktive Sprache */
+.lang-switcher button.active {
+  background: #fff;
+  color: #3f3f46;
+  border-color: #fff;
+  font-weight: 600;
+}
+
 
 /* ============ BUTTONS ============ */
 .btn-primary,.btn-accent{
@@ -411,24 +441,37 @@ main section{padding:54px 0;}
 }
 .event-meta{
   list-style:none;
-  padding:0;margin:0;
+  padding:0;
+  margin:0;
   display:grid;
   grid-template-columns: 1fr 1fr;
-  gap:10px 20px;
+  gap:14px 26px;            
+  align-items:start;
 }
-.meta-item{display:flex;flex-direction:column;gap:2px;}
+
+.meta-item{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;             
+}
+
 .meta-label{
   font-size:12px;
   font-weight:800;
-  letter-spacing:.04em;
+  letter-spacing:.06em;
   text-transform:uppercase;
   color:#9ca3af;
 }
+
 .meta-value{
-  font-size:15px;
-  font-weight:600;
+  font-size:16px;          
+  font-weight:800;          
   color:#111827;
+  line-height:1.2;
+  word-break:break-word;    
 }
+
 .description{
   white-space: nowrap;   
   overflow: hidden;   
@@ -528,6 +571,7 @@ main section{padding:54px 0;}
           brightness(95%) contrast(95%);
 }
 
+
 /* ============ CTA ============ */
 .cta{
   width:100%;
@@ -565,6 +609,39 @@ main section{padding:54px 0;}
   color:#fff;font-size:20px;
 }
 .scroll-up-fab:hover{background:rgba(0,0,0,.5)}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.icon-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.delete-btn:hover {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+.event-fav.delete-btn:hover {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.event-fav.delete-btn img {
+  filter: brightness(0) saturate(100%) invert(29%) sepia(94%) saturate(3247%) hue-rotate(350deg);
+}
+
 
 /* ============ FOOTER ============ */
 .footer{
