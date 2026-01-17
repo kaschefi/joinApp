@@ -13,6 +13,18 @@ router.get('/', async (req, res) => {
   }
 });
 
+router.get('/reports', authenticateToken, async (req, res) => {
+  if (req.user.role !== 'ADMIN') {
+    return res.status(403).json({ error: "Only admins can do this." });
+  }
+  try {
+    const reports = await eventService.getReports();
+    return res.json(reports);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+})
+
 // GET /events/joined/:userId -> [eventId, eventId, ...]
 router.get('/joined/:userId', async (req, res) => {
   const userId = parseInt(req.params.userId, 10);
@@ -176,17 +188,7 @@ router.get('/search/:term', async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 })
-router.get('/reports', authenticateToken, async (req, res) => {
-  if (req.user.role !== 'ADMIN') {
-    return res.status(403).json({ error: "Only admins can do this." });
-  }
-  try {
-    const reports = await eventService.getReports();
-    return res.json(reports);
-  } catch (error) {
-    return res.status(500).json({ error: error.message });
-  }
-})
+
 router.post('/:id/report', async (req, res) => {
   const eventId = parseInt(req.params.id, 10);
   const { reason, userId } = req.body;

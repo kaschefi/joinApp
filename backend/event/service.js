@@ -173,10 +173,10 @@ class EventService {
     const result = await eventRepository.setNewReport(eventId, reportText, reporterId);
     return result;
   }
-  async getReports() {
-    const reports = eventRepository.getAllReportsWithEvents();
-    return reports;
-  }
+async getReports() {
+  const reports = await eventRepository.getAllReportsWithEvents(); 
+  return reports;
+}
   async processUpcomingTickets() {
     const events = await eventRepository.findEventsForTickets();
     for (const event of events) {

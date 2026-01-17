@@ -126,19 +126,49 @@ function renderReportItem(r) {
     </div>
   `;
 }
+async function loadReports() {
+    const token = localStorage.getItem('joinapp_token');
 
+    try {
+        const response = await fetch('/events/reports', {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            if (response.status === 403) throw new Error("Zugriff verweigert: Nur Admins!");
+            throw new Error(data.error || "Fehler beim Laden der Meldungen.");
+        }
+
+        // IMPORTANT: Return the data so loadAdminReports can use it!
+        return await response.json(); 
+
+    } catch (error) {
+        console.error("Report Error:", error);
+        showError(error.message);
+        return []; // Return empty array on error to prevent map() crashes
+    }
+}
 async function loadAdminReports() {
-  const box = $('reports-list');
-  if (!box) return;
+    const box = $('reports-list');
+    if (!box) return;
 
-  box.innerHTML = `<p class="muted">Lade…</p>`;
-  const reports = await apiGet('/events/reports');
+    box.innerHTML = `<p class="muted">Lade…</p>`;
+    
+    // Now this will actually contain the data
+    const reports = await loadReports();
 
-  if (!Array.isArray(reports) || reports.length === 0) {
-    box.innerHTML = `<p class="muted">Keine Reports vorhanden.</p>`;
-    return;
-  }
-  box.innerHTML = reports.map(renderReportItem).join('');
+    if (!Array.isArray(reports) || reports.length === 0) {
+        box.innerHTML = `<p class="muted">Keine Reports vorhanden.</p>`;
+        return;
+    }
+
+    // Render the items
+    box.innerHTML = reports.map(renderReportItem).join('');
 }
 
 // --- ADMIN USERS ---

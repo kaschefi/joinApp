@@ -249,8 +249,15 @@ async function setNewReport(eventId, reportText, reporterId){
 }
 async function getAllReportsWithEvents() {
   const query = `
-    SELECT r.*, e.*
-    FROM reports r
+    SELECT 
+      r.id AS report_id, 
+      r.report_text, 
+      r.event_id,
+      r.sent_at,
+      e.title AS event_title, 
+      e.location, 
+      e.event_date
+    FROM report_events r 
     JOIN events e ON r.event_id = e.id;
   `;
   const { rows } = await db.query(query);
