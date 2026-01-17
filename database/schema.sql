@@ -146,7 +146,7 @@ INSERT INTO events (
     max_participants, 
     price, 
     duration, 
-    event_tags
+    tags
 ) VALUES 
 (1, 'Sunday Soccer League', 'Friendly match in the Prater.', 'Sport', '2026-12-01 10:00:00', 'Hauptallee 123', 48.2045, 16.4025, 22, 5, 90, ARRAY['Outdoor', 'Teamwork', 'Competition']),
 (2, 'Javascript Workshop', 'Node.js basics for beginners.', 'Lernen', '2026-12-05 18:00:00', 'Lindengasse 56', 48.1995, 16.3530, 15, 0, 120, ARRAY['Coding', 'NodeJS', 'WebDev']),

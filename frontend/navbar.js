@@ -49,19 +49,13 @@
       if (logoutEl) logoutEl.style.display = 'inline-block';
       if (profileEl) profileEl.style.display = 'inline-block';
 
-      if (createEventEl) createEventEl.style.display = 'inline-block';
-      if (heroCreateEl) heroCreateEl.style.display = 'inline-block';
-      if (ctaCreateEl) ctaCreateEl.style.display = 'inline-block';
+
     } else {
       if (greetingEl) greetingEl.style.display = 'none';
       if (loginEl) loginEl.style.display = 'inline-block';
       if (signupEl) signupEl.style.display = 'inline-block';
       if (logoutEl) logoutEl.style.display = 'none';
       if (profileEl) profileEl.style.display = 'none';
-
-      if (createEventEl) createEventEl.style.display = 'none';
-      if (heroCreateEl) heroCreateEl.style.display = 'none';
-      if (ctaCreateEl) ctaCreateEl.style.display = 'none';
     }
   }
 

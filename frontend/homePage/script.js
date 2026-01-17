@@ -5,7 +5,6 @@ const CANCEL_TEXT = 'Canceln'; // <-- HIER kannst du "Stornieren" statt "Canceln
 function getCurrentUser() {
   return window.JoinAppAuth?.getCurrentUser?.() || null;
 }
-
 // --- Category → Icon mapping ---
 const CATEGORY_MAP = {
   sport: { label: 'Sport', icon: '/assets/sport.svg' },
@@ -17,7 +16,6 @@ const CATEGORY_MAP = {
   culture: { label: 'Kunst & Kultur', icon: '/assets/culture.svg' },
   'kunst & kultur': { label: 'Kunst & Kultur', icon: '/assets/culture.svg' }
 };
-
 function createEventCard(event) {
   const rawCategory = String(event.category ?? '').trim().toLowerCase();
   const category = CATEGORY_MAP[rawCategory] ?? {
