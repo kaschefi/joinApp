@@ -58,8 +58,6 @@ async function renderEventDetails(event) {
   document.getElementById('event-title').textContent = event.title;
   document.getElementById('event-description').textContent = event.description;
   // Translate category (uses cat_ prefix keys from translation file)
-  const categoryKey = `cat_${event.category.toLowerCase().replace(/ & /g, '_').replace(/ /g, '_')}`;
-  document.getElementById('event-category').textContent = window.i18n(categoryKey);
 
   document.getElementById('event-address').textContent = event.location;
   document.getElementById('event-organizer').textContent = event.organizer_name;

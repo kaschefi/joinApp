@@ -179,7 +179,23 @@
     color: var(--text-muted);
     margin-bottom: 12px;
 }
-
+.btn-chat-icon {
+    position: relative;
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    padding: 6px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid rgba(124, 58, 237, .25);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
 .calendar-btn-group {
     display: flex;
     flex-direction: column;
@@ -320,7 +336,8 @@
 }
 
 .btn-holder {
-    display: grid;
+    display: flex;
+    justify-content: space-between;
 
 }
 
@@ -358,6 +375,8 @@
 
 /* Primary State: JOIN */
 .state-join {
+    width: 100%;
+    margin: 0px 10px;
     background: var(--primary-color);
     color: white;
 }

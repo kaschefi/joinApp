@@ -2,6 +2,7 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const userRepo = require('./repository');
+const mailer = require('../mailer');
 
 function httpError(statusCode, message) {
   const err = new Error(message);
@@ -161,6 +162,7 @@ async function blockUser(userId) {
   const id = parseInt(userId, 10);
   if (Number.isNaN(id)) throw httpError(400, 'Invalid user id.');
   const updated = await userRepo.setBlocked(id, true);
+  mailer.sendBlockAccountEmail();
   if (!updated) throw httpError(404, 'User not found.');
   return updated;
 }
