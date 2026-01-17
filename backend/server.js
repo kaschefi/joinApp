@@ -1,6 +1,8 @@
+// backend/server.js
 require('dotenv').config();
-const eventService = require('./event/service');
+const eventService = require('./event/service'); // (bei dir vorhanden)
 const cron = require('node-cron');
+
 const express = require('express');
 const app = express();
 const path = require('path');
@@ -58,25 +60,29 @@ app.get('/profile', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/profile/index.html'));
 });
 
+// Map view
 app.use('/map-view', express.static(path.join(__dirname, '../frontend/all-events-map')));
 app.get('/map-view', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontend/all-events-map/index.html'));
 });
+
 // ---------- API ROUTES ----------
 app.use('/users', userController);
 app.use('/events', eventController);
 app.use('/api/events', eventController);
 
 // * * * * * means every minute
-/*cron.schedule('* * * * *', async () => {
-    console.log('--- Checking for upcoming events ---');
-    try {
-        await eventService.processUpcomingTickets();
-    } catch (err) {
-        console.error('Error in Ticket Cron Job:', err);
-    }
+/*
+cron.schedule('* * * * *', async () => {
+  console.log('--- Checking for upcoming events ---');
+  try {
+    await eventService.processUpcomingTickets();
+  } catch (err) {
+    console.error('Error in Ticket Cron Job:', err);
+  }
 });
 */
+
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });

@@ -1,5 +1,6 @@
+// backend/db.js
 const { Pool } = require('pg');
-require('dotenv').config(); // Load environment variables
+require('dotenv').config();
 
 const pool = new Pool({
   user: process.env.DB_USER,

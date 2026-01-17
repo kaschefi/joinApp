@@ -35,21 +35,15 @@
     const logoutEl = document.getElementById('logout-link');
     const profileEl = document.getElementById('profile-link');
 
-    const createEventEl = document.getElementById('create-event-link');
-    const heroCreateEl = document.getElementById('hero-create-link');
-    const ctaCreateEl = document.getElementById('cta-create-link');
-
     if (user) {
       if (greetingEl) {
-        greetingEl.textContent = window.i18n('nav_hello', { username: user.username });
+        greetingEl.textContent = window.i18n ? window.i18n('nav_hello', { username: user.username }) : `Hallo, ${user.username}!`;
         greetingEl.style.display = 'inline-block';
       }
       if (loginEl) loginEl.style.display = 'none';
       if (signupEl) signupEl.style.display = 'none';
       if (logoutEl) logoutEl.style.display = 'inline-block';
       if (profileEl) profileEl.style.display = 'inline-block';
-
-
     } else {
       if (greetingEl) greetingEl.style.display = 'none';
       if (loginEl) loginEl.style.display = 'inline-block';
@@ -70,6 +64,5 @@
     updateNavbar();
   });
 
-  // global helper
   window.JoinAppAuth = { getCurrentUser, getToken, setCurrentUser, updateNavbar, logout };
 })();

@@ -2,7 +2,8 @@
 const express = require('express');
 const router = express.Router();
 const userService = require('./service');
-const { authenticateToken } = require('../middleware');
+const { authenticateToken, requireRole } = require('../middleware');
+
 
 // helper: self oder admin
 function requireSelfOrAdmin(req, userIdParamName = 'userId') {
@@ -38,20 +39,47 @@ router.post('/login', async (req, res) => {
   }
 });
 
-//  GET /users (ADMIN)
-router.get('/', authenticateToken, async (req, res) => {
-  if (req.user.role !== 'ADMIN') {
-    return res.status(403).json({ error: 'Only admins can do this.' });
-  }
+// --- ADMIN: Stats --- (vor dynamischen :userId Routen ist safe)
+router.get('/admin/stats', authenticateToken, requireRole('ADMIN'), async (req, res) => {
   try {
-    const users = await userService.getAllUsers();
-    return res.json(users);
-  } catch (error) {
-    return res.status(500).json({ error: error.message });
+    const stats = await userService.adminStats();
+    res.json(stats);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
-//  GET /users/:userId  (self/admin) -> Profil-Daten (Email etc.)
+// --- ADMIN: List Users ---
+router.get('/', authenticateToken, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const users = await userService.listUsers();
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// --- ADMIN: Block User ---
+router.put('/:id/block', authenticateToken, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const updated = await userService.blockUser(req.params.id);
+    res.json(updated);
+  } catch (err) {
+    res.status(err.statusCode || 400).json({ error: err.message });
+  }
+});
+
+// --- ADMIN: Unblock User ---
+router.put('/:id/unblock', authenticateToken, requireRole('ADMIN'), async (req, res) => {
+  try {
+    const updated = await userService.unblockUser(req.params.id);
+    res.json(updated);
+  } catch (err) {
+    res.status(err.statusCode || 400).json({ error: err.message });
+  }
+});
+
+//  GET /users/:userId  (self/admin) -> Profil-Daten
 router.get('/:userId', authenticateToken, async (req, res) => {
   const check = requireSelfOrAdmin(req);
   if (!check.ok) return res.status(check.status).json({ error: check.msg });
@@ -123,24 +151,6 @@ router.delete('/delete/account/:userId', authenticateToken, async (req, res) => 
 
   try {
     const result = await userService.deleteAccount(check.targetId);
-    return res.json(result);
-  } catch (error) {
-    return res.status(error.statusCode || 500).json({ error: error.message });
-  }
-});
-
-//  ADMIN: POST /users/:userId/block  {reason}
-router.post('/:userId/block', authenticateToken, async (req, res) => {
-  if (req.user.role !== 'ADMIN') {
-    return res.status(403).json({ error: 'Only admins can do this.' });
-  }
-
-  const userId = parseInt(req.params.userId, 10);
-  if (Number.isNaN(userId)) return res.status(400).json({ error: 'Invalid userId' });
-
-  try {
-    const { reason } = req.body || {};
-    const result = await userService.addUserToBlackList(userId, reason);
     return res.json(result);
   } catch (error) {
     return res.status(error.statusCode || 500).json({ error: error.message });

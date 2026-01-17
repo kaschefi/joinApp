@@ -1,3 +1,4 @@
+<!-- frontend/profile/index.html -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -88,12 +89,41 @@
           </div>
           <div id="fav-list" class="list"><p class="muted">Lade…</p></div>
         </section>
+
+        <section class="card" id="admin-panel" style="display:none;">
+          <h2>Admin Panel</h2>
+
+          <div class="divider"></div>
+
+          <h3>Statistics</h3>
+          <div class="info-grid" id="admin-stats">
+            <p class="muted">Lade…</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3>Users</h3>
+
+<input
+  id="admin-user-search"
+  class="input"
+  type="text"
+  placeholder="User suchen (Username / Email / ID)…"
+/>
+
+<div class="list" id="admin-users">
+  <p class="muted">Lade…</p>
+</div>
+
+        </section>
+
       </aside>
     </div>
   </main>
 
   <footer class="footer"><p>© 2026 JoinApp – Wien</p></footer>
 
+  <script src="/translations.js"></script>
   <script src="/navbar.js"></script>
   <script src="/profile/script.js"></script>
 </body>
