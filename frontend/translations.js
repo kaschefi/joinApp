@@ -12,38 +12,34 @@ const translations = {
         "nav_logout": "Logout",
         "nav_hello": "Hallo, {username}!",
 
-        // Hero Section
-        "hero_title": "Finde Events.<br />Triff Menschen.<br />Erlebe mehr.",
-        "hero_subtitle": "Entdecke Events in deiner Nähe oder erstelle dein eigenes und vernetze dich mit neuen Leuten.",
-        "btn_discover_events": "Events entdecken",
-        "btn_hero_create": "Event erstellen",
-        "search_placeholder": "Nach Events suchen...",
+    "hero_title": "Finde Events.<br />Triff Menschen.<br />Erlebe mehr.",
+    "hero_subtitle": "Entdecke Events in deiner Nähe oder erstelle dein eigenes und vernetze dich mit neuen Leuten.",
+    "btn_discover_events": "Events entdecken",
+    "btn_hero_create": "Event erstellen",
+    "search_placeholder": "Nach Events suchen...",
 
-        // Categories
-        "section_categories": "KATEGORIEN",
-        "cat_music": "Musik",
-        "cat_sport": "Sport",
-        "cat_gaming": "Gaming",
-        "cat_learn": "Lernen",
-        "cat_culture": "Kunst & Kultur",
+    "section_categories": "KATEGORIEN",
+    "cat_music": "Musik",
+    "cat_sport": "Sport",
+    "cat_gaming": "Gaming",
+    "cat_learn": "Lernen",
+    "cat_culture": "Kunst & Kultur",
 
-        // Events Section
-        "section_events": "EVENTS",
-        "link_all_events": "Alle Events anzeigen →",
-        "loading_events": "Events werden geladen...",
-        "no_events_found": "Keine Events gefunden.",
+    "section_events": "EVENTS",
+    "link_all_events": "Alle Events anzeigen →",
+    "loading_events": "Events werden geladen...",
+    "no_events_found": "Keine Events gefunden.",
 
-        // Event Card (Dynamic)
-        "btn_join": "Joinen",
-        "btn_cancel": "Canceln",
-        "btn_chat": "Chat",
-        "btn_delete": "Löschen",
-        "label_date": "Datum",
-        "label_location": "Ort",
-        "label_participants": "Teilnehmer",
-        "label_price": "Preis",
-        "label_duration": "Dauer",
-        "free": "Gratis",
+    "btn_join": "Joinen",
+    "btn_cancel": "Canceln",
+    "btn_chat": "Chat",
+    "btn_delete": "Löschen",
+    "label_date": "Datum",
+    "label_location": "Ort",
+    "label_participants": "Teilnehmer",
+    "label_price": "Preis",
+    "label_duration": "Dauer",
+    "free": "Gratis",
 
         // CTA Section
         "cta_title": "Du hast eine Idee für ein Event?",
@@ -133,38 +129,34 @@ const translations = {
         "nav_logout": "Logout",
         "nav_hello": "Hello, {username}!",
 
-        // Hero Section
-        "hero_title": "Find Events.<br />Meet People.<br />Experience More.",
-        "hero_subtitle": "Discover events near you or create your own and connect with new people.",
-        "btn_discover_events": "Discover Events",
-        "btn_hero_create": "Create Event",
-        "search_placeholder": "Search for events...",
+    "hero_title": "Find Events.<br />Meet People.<br />Experience More.",
+    "hero_subtitle": "Discover events near you or create your own and connect with new people.",
+    "btn_discover_events": "Discover Events",
+    "btn_hero_create": "Create Event",
+    "search_placeholder": "Search for events...",
 
-        // Categories
-        "section_categories": "CATEGORIES",
-        "cat_music": "Music",
-        "cat_sport": "Sports",
-        "cat_gaming": "Gaming",
-        "cat_learn": "Learning",
-        "cat_culture": "Arts & Culture",
+    "section_categories": "CATEGORIES",
+    "cat_music": "Music",
+    "cat_sport": "Sports",
+    "cat_gaming": "Gaming",
+    "cat_learn": "Learning",
+    "cat_culture": "Arts & Culture",
 
-        // Events Section
-        "section_events": "EVENTS",
-        "link_all_events": "Show all events →",
-        "loading_events": "Loading events...",
-        "no_events_found": "No events found.",
+    "section_events": "EVENTS",
+    "link_all_events": "Show all events →",
+    "loading_events": "Loading events...",
+    "no_events_found": "No events found.",
 
-        // Event Card (Dynamic)
-        "btn_join": "Join",
-        "btn_cancel": "Cancel",
-        "btn_chat": "Chat",
-        "btn_delete": "Delete",
-        "label_date": "Date",
-        "label_location": "Location",
-        "label_participants": "Participants",
-        "label_price": "Price",
-        "label_duration": "Duration",
-        "free": "Free",
+    "btn_join": "Join",
+    "btn_cancel": "Cancel",
+    "btn_chat": "Chat",
+    "btn_delete": "Delete",
+    "label_date": "Date",
+    "label_location": "Location",
+    "label_participants": "Participants",
+    "label_price": "Price",
+    "label_duration": "Duration",
+    "free": "Free",
 
         // CTA Section
         "cta_title": "Have an idea for an event?",
@@ -246,9 +238,6 @@ const translations = {
     }
 };
 
-
-// Global Translation Helper for JavaScript strings
-
 window.i18n = (key, variables = {}) => {
     const lang = localStorage.getItem('joinapp_lang') || 'de';
     let text = translations[lang][key] || key;
@@ -274,14 +263,10 @@ window.applyTranslations = () => {
         }
     });
 
-    // Update Placeholders
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (translations[lang][key]) {
-            el.placeholder = translations[lang][key];
-        }
-    });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (translations[lang][key]) el.placeholder = translations[lang][key];
+  });
 };
 
-// Auto-run on load
 document.addEventListener('DOMContentLoaded', window.applyTranslations);

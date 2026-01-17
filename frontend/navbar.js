@@ -36,7 +36,7 @@
     if (user) {
       if (userMenu) userMenu.style.display = 'inline-block';
       if (greetingEl) {
-        greetingEl.textContent = window.i18n('nav_hello', { username: user.username });
+        greetingEl.textContent = window.i18n ? window.i18n('nav_hello', { username: user.username }) : `Hallo, ${user.username}!`;
         greetingEl.style.display = 'inline-block';
       }
       if (loginEl) loginEl.style.display = 'none';
@@ -77,6 +77,5 @@
     updateNavbar();
   });
 
-  // global helper
   window.JoinAppAuth = { getCurrentUser, getToken, setCurrentUser, updateNavbar, logout };
 })();
