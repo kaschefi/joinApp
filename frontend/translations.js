@@ -177,6 +177,7 @@ const translations = {
         "confirm_delete_account": "Willst du deinen Account wirklich löschen?",
         "success_username_saved": "Username gespeichert ✅",
         "success_password_saved": "Passwort gespeichert ✅",
+        "btn_view_details": "Details ansehen →"
     },
     en: {
         //--- HomePage---
@@ -357,6 +358,7 @@ const translations = {
         "success_username_saved": "Username saved ✅",
         "success_password_saved": "Password saved ✅",
         "nofav_msg" : "No favorites saved.",
+        "btn_view_details": "View details →"
     }
 };
 

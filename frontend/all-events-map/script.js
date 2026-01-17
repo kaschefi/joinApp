@@ -58,13 +58,16 @@ document.addEventListener('DOMContentLoaded', async () => {
                     if (card) card.classList.remove('highlight');
                 });
                 */
-               const popupContent = `
+                const lang = localStorage.getItem('joinapp_lang') || 'de';
+                const dateLocale = lang === 'de' ? 'de-AT' : 'en-US';
+
+                const popupContent = `
                     <div class="popup-card">
                         <h3>${event.title}</h3>
-                        <p><b>Kategorie:</b> ${event.category}</p>
-                        <p><b>Datum:</b> ${new Date(event.event_date).toLocaleDateString('de-AT')}</p>
-                        <a href="/event?id=${event.id}" class="popup-link">Details ansehen →</a>
-                    </div>
+                        <p><b>${window.i18n('label_category')}:</b> ${event.category}</p>
+                        <p><b>${window.i18n('label_date')}:</b> ${new Date(event.event_date).toLocaleDateString(dateLocale)}</p>
+                        <a href="/event?id=${event.id}" class="popup-link">${window.i18n('btn_view_details')}</a>
+                    </div>     
                 `;
                 marker.bindPopup(popupContent);
             }

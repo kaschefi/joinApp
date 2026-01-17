@@ -31,6 +31,10 @@
             </nav>
 
             <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+                    <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+                </div>
                 <span id="user-greeting" class="user-greeting" style="display:none;"></span>
                 <div id="user-menu-container" class="dropdown" style="display:none;">
                     <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
@@ -51,7 +55,8 @@
     <main class="map-page-main">
         <div class="search-container">
             <div class="search-wrapper">
-                <input type="text" id="event-search-input" placeholder="Nach Events suchen..." />
+                <input type="text" id="event-search-input" placeholder="Nach Events suchen..."
+                    data-i18n-placeholder="search_placeholder" />
             </div>
             <div class="result"></div>
         </div>
