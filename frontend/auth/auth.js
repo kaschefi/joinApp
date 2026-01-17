@@ -67,14 +67,14 @@ function toggleAuthMode() {
         confirmInput.required = false;
 
         authContainer.classList.remove('wide');
-        authTitle.innerText = "Willkommen zurück";
-        authSubtitle.innerText = "Logge dich ein, um Events zu erstellen.";
-        submitBtn.innerText = "Einloggen";
-        toggleText.innerHTML = 'Noch kein Konto? <a href="#" id="auth-toggle">Jetzt registrieren</a>';
+        authTitle.innerText = window.i18n('login_welcome');
+        authSubtitle.innerText = window.i18n('login_subtitle');
+        submitBtn.innerText = window.i18n('btn_login_submit');
+        toggleText.innerHTML = window.i18n('switch_to_signup');
         if (signupFields) signupFields.style.display = 'none';
         if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'none';
     } else {
-        document.title = "JoinApp - Registrierung";
+        document.title = window.i18n('auth_title_signup');
 
         firstNameInput.required = true;
         lastNameInput.required = true;
@@ -82,10 +82,10 @@ function toggleAuthMode() {
         confirmInput.required = true;
 
         authContainer.classList.add('wide');
-        authTitle.innerText = "Konto erstellen";
-        authSubtitle.innerText = "Erstelle ein Konto, um Teil der Community zu werden.";
-        submitBtn.innerText = "Registrieren";
-        toggleText.innerHTML = 'Bereits registriert? <a href="#" id="auth-toggle">Zum Login</a>';
+        authTitle.innerText = window.i18n('signup_welcome');
+        authSubtitle.innerText = window.i18n('signup_subtitle');
+        submitBtn.innerText = window.i18n('btn_signup_submit');
+        toggleText.innerHTML = window.i18n('switch_to_login');
         if (signupFields) signupFields.style.display = 'block';
         if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'block';
     }
@@ -118,7 +118,7 @@ authForm.addEventListener('submit', async (e) => {
     const confirmPassword = document.getElementById('confirm-password').value;
 
     if (!isLoginMode && password !== confirmPassword) {
-        showError("Die Passwörter stimmen nicht überein!");
+        showError(window.i18n('error_pw_match'));
         return;
     }
 
@@ -147,14 +147,14 @@ authForm.addEventListener('submit', async (e) => {
             document.title = "⌛ JoinApp - Lädt..."
 
             if (!isLoginMode) {
-                showSuccess("Konto erfolgreich erstellt!");
+                showSuccess(window.i18n('success_signup'));
                 localStorage.setItem('joinapp_token', data.token);
                 localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
                 setTimeout(() => {
                     window.location.href = '/';
                 }, 1000);
             } else {
-                showSuccess("Login erfolgreich!");
+                showSuccess(window.i18n('success_login'));
                 localStorage.setItem('joinapp_token', data.token);
                 localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(data.user));
                 setTimeout(() => {
@@ -163,7 +163,7 @@ authForm.addEventListener('submit', async (e) => {
             }
 
         } else {
-            showError(data.error || "Ein Fehler ist aufgetreten.");
+            showError(data.error || window.i18n('error_generic_auth'));
         }
     } catch (error) {
         console.error("Auth error:", error);
