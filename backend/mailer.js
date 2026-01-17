@@ -26,6 +26,29 @@ async function sendTestEmail() {
     }
 }
 
+async function sendTicketEmail(receiverEmail, eventTitle, userFirstname, eventDate, location) {
+    const mailOptions = {
+        from: `Join App <${process.env.EMAIL_USER}>`,
+        to: receiverEmail,
+        subject: `Your Ticket for ${eventTitle}!`,
+        html: `
+            <div style="font-family: sans-serif; line-height: 1.5;">
+                <h2>Hi ${userFirstname}, here is your ticket!</h2>
+                <p>The event <strong>"${eventTitle}"</strong> is starting soon.</p>
+                <p><strong>When:</strong> ${eventDate}</p>
+                <p><strong>Where:</strong> ${location}</p>
+                <br>
+                <p>Enjoy the event!<br>The JoinApp Team</p>
+            </div>`
+    };
+    try {
+        await transporter.sendMail(mailOptions);
+        console.log(` Ticket sent to ${receiverEmail}`);
+    } catch (error) {
+        console.error(` Error sending ticket to ${receiverEmail}:`, error.message);
+    }
+}
+
 async function sendCancelationEmail(receiverEmail, eventTitle, userFirstname) {
     const mailOptions = {
         from: `Join App <${process.env.EMAIL_USER}>`,
@@ -79,5 +102,6 @@ async function sendBlockAccountEmail(receiverEmail, userFirstname, reason = 'no 
 module.exports = {
     sendTestEmail,
     sendCancelationEmail,
-    sendBlockAccountEmail
+    sendBlockAccountEmail,
+    sendTicketEmail,
 };

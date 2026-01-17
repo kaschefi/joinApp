@@ -34,6 +34,7 @@ CREATE TABLE events (
 	latitude DOUBLE PRECISION,
 	longitude DOUBLE PRECISION,
     tags TEXT[] DEFAULT '{}',
+	tickets_sent BOOLEAN DEFAULT FALSE,
 	
     -- Foreign Key: Links the event to the user who created it (Organizer)
     CONSTRAINT fk_organizer FOREIGN KEY (organizer_id) REFERENCES users (id) ON DELETE CASCADE
@@ -121,7 +122,7 @@ INSERT INTO users (username, first_name, last_name, email, password_hash, role) 
   'charlie_runner', 
   'Charlie', 
   'Runner', 
-  'charlie@example.com', 
+  'kaschefirad@gmail.com', 
   '$2b$10$L3rjthOCv3UPFN.X0hX/NeNNeETCP4dJk95b1wLH7P7MIwON9h4Zq', 
   'REGISTERED_USER'
 ),

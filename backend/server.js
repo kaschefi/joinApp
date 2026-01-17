@@ -1,6 +1,6 @@
-// backend/server.js
 require('dotenv').config();
-
+const eventService = require('./event/service');
+const cron = require('node-cron');
 const express = require('express');
 const app = express();
 const path = require('path');
@@ -67,6 +67,15 @@ app.use('/users', userController);
 app.use('/events', eventController);
 app.use('/api/events', eventController);
 
+// * * * * * means every minute
+cron.schedule('* * * * *', async () => {
+    console.log('--- Checking for upcoming events ---');
+    try {
+        await eventService.processUpcomingTickets();
+    } catch (err) {
+        console.error('Error in Ticket Cron Job:', err);
+    }
+});
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);
 });

@@ -177,6 +177,22 @@ class EventService {
     const reports = eventRepository.getAllReportsWithEvents();
     return reports;
   }
+  async processUpcomingTickets() {
+    const events = await eventRepository.findEventsForTickets();
+    for (const event of events) {
+      console.log(`Processing tickets for event: ${event.title}`);
+      const participants = await this.getParticipants(event.id);
+
+      const emailPromises = participants.map(p =>
+        mailer.sendTicketEmail(p.email, event.title, p.first_name, event.event_date, event.location)
+      );
+
+      await Promise.allSettled(emailPromises);
+
+      // Mark as sent so we don't do this again in 1 minute
+      await eventRepository.updateTicketsSentStatus(event.id);
+    }
+  }
 }
 function deleteOldEvents(events) {
 

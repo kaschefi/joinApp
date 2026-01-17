@@ -256,9 +256,6 @@ async function getAllReportsWithEvents() {
   const { rows } = await db.query(query);
   return rows;
 }
-
-
-
 async function findAllFavorites(){
   const sql = `
     SELECT event_id, COUNT(*) AS favorite_count
@@ -268,6 +265,21 @@ async function findAllFavorites(){
   `;
   const { rows } = await db.query(sql);
   return rows;
+}
+async function findEventsForTickets() {
+  const sql = `
+    SELECT * FROM events 
+    WHERE event_date <= (NOW() + INTERVAL '1 hour') 
+      AND event_date > NOW() 
+      AND tickets_sent = false;
+  `;
+  const { rows } = await db.query(sql);
+  return rows;
+}
+
+async function updateTicketsSentStatus(eventId) {
+  const sql = `UPDATE events SET tickets_sent = true WHERE id = $1;`;
+  await db.query(sql, [eventId]);
 }
 
 module.exports = {
@@ -288,5 +300,7 @@ module.exports = {
   findAllFavorites,
   getParticipants,
   setNewReport,
-  getAllReportsWithEvents
+  getAllReportsWithEvents,
+  findEventsForTickets,
+  updateTicketsSentStatus,
 };
