@@ -150,7 +150,7 @@ dateInput.addEventListener('change', validateDate);
 
     // Prüfen, ob mehr als ein Wort eingegeben wurde
     if (rawValue.includes(' ')) {
-      showTagError("Nur ein Wort pro Tag erlaubt!");
+      showTagError( window.i18n('tags_help'));
       return;
     }
 
@@ -175,7 +175,7 @@ dateInput.addEventListener('change', validateDate);
   }
 
   function hideTagError() {
-    helpText.innerText = "Nur ein Wort pro Tag erlaubt!";
+    helpText.innerText = window.i18n('tags_help');
     tagGroup.classList.remove('has-error');
   }
 
@@ -214,7 +214,7 @@ dateInput.addEventListener('change', validateDate);
 
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Wird gespeichert...';
+    submitBtn.textContent = window.i18n('status_saving');
     submitBtn.disabled = true;
 
     const formData = new FormData(form);
@@ -255,7 +255,7 @@ dateInput.addEventListener('change', validateDate);
       if (!r.ok) {
         throw new Error(resp.error || 'Fehler beim Speichern.');
       }
-      showSuccess("Event erfolgreich erstellt!");
+      showSuccess(window.i18n('success_created'));
 
       setTimeout(() => {
         window.location.href = '/';
