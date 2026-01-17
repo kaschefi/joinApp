@@ -115,7 +115,8 @@
           <div class="form-row">
             <div class="form-group">
               <label for="zip_city">PLZ & Stadt</label>
-              <input type="text" id="zip_city" name="zip_city" placeholder="12345 Stadt" required>
+              <input type="text" id="zip_city" name="zip_city" placeholder="1234 Stadt" required>
+              <small class="form-help zip-error" style="display:none;"></small>
             </div>
             <div class="form-group">
               <label for="address">Straße & Hausnummer</label>
@@ -127,10 +128,12 @@
             <div class="form-group">
               <label for="event_date">Datum</label>
               <input type="date" id="event_date" name="event_date" required>
+              <small class="form-help date-error" style="display:none;"></small>
             </div>
             <div class="form-group">
               <label for="event_time">Uhrzeit</label>
               <input type="time" id="event_time" name="event_time" required>
+              <small class="form-help time-error" style="display:none;"></small>
             </div>
           </div>
 
