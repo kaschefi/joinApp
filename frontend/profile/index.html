@@ -1,6 +1,7 @@
 <!-- frontend/profile/index.html -->
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,6 +29,10 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="lang-switcher">
+          <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+          <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+        </div>
         <span id="user-greeting" class="user-greeting" style="display:none;"></span>
         <a href="/login" id="login-link">Login</a>
         <a href="/login?mode=signup" id="signup-link" class="btn-primary">Registrieren</a>
@@ -39,7 +44,7 @@
   <main class="profile-main">
     <div class="container profile-grid">
       <section class="card">
-        <h1>Mein Profil</h1>
+        <h1 data-i18n="profile_h1">Mein Profil</h1>
 
         <div class="info-grid">
           <div class="info-item"><span>ID</span><b id="p-id">–</b></div>
@@ -50,38 +55,44 @@
 
         <div class="divider"></div>
 
-        <h2>Username ändern</h2>
+        <h2 data-i18n="h2_change_username">Username ändern</h2>
         <form id="form-username" class="form">
-          <input id="new-username" type="text" placeholder="Neuer Username" required />
-          <input id="username-password" type="password" placeholder="Passwort bestätigen" required />
-          <button class="btn-primary full" type="submit">Speichern</button>
+          <input id="new-username" type="text" placeholder="Neuer Username"
+            data-i18n-placeholder="placeholder_new_username" required />
+          <input id="username-password" type="password" placeholder="Passwort bestätigen"
+            data-i18n-placeholder="placeholder_confirm_pw" required />
+          <button class="btn-primary full" type="submit" data-i18n="btn_save">Speichern</button>
           <p class="hint" id="msg-username"></p>
         </form>
 
         <div class="divider"></div>
 
-        <h2>Passwort ändern</h2>
+        <h2 data-i18n="h2_change_password">Passwort ändern</h2>
         <form id="form-password" class="form">
-          <input id="old-password" type="password" placeholder="Altes Passwort" required />
-          <input id="new-password" type="password" placeholder="Neues Passwort (min. 6)" minlength="6" required />
-          <button class="btn-primary full" type="submit">Speichern</button>
+          <input id="old-password" type="password" placeholder="Altes Passwort"
+            data-i18n-placeholder="placeholder_old_password" required />
+          <input id="new-password" type="password" placeholder="Neues Passwort (min. 6)" minlength="6"
+            data-i18n-placeholder="placeholder_new_password" required />
+          <button class="btn-primary full" type="submit" data-i18n="btn_save">Speichern</button>
           <p class="hint" id="msg-password"></p>
         </form>
 
         <div class="divider"></div>
 
-        <button class="btn-danger full" id="btn-delete" type="button">Account löschen</button>
+        <button class="btn-danger full" id="btn-delete" type="button" data-i18n="btn_delete">Account löschen</button>
       </section>
 
       <aside class="side">
         <section class="card">
           <div class="row">
-            <h2>Joined Events</h2>
-            <button class="btn-outline" id="export-cal" >
-            <img class="cal-img" src="../assets/icons/calendar.svg">
+            <h2 data-i18n="h2_joined_events">Joined Events</h2>
+            <button class="btn-outline" id="export-cal">
+              <img class="cal-img" src="../assets/icons/calendar.svg">
             </button>
           </div>
-          <div id="joined-list" class="list"><p class="muted">Lade…</p></div>
+          <div id="joined-list" class="list">
+            <p class="muted">Lade…</p>
+          </div>
         </section>
 
         <section class="card">
@@ -89,11 +100,13 @@
             <h2>Favorites</h2>
             <button class="btn-outline small" id="reload-favs" type="button">Neu laden</button>
           </div>
-          <div id="fav-list" class="list"><p class="muted">Lade…</p></div>
+          <div id="fav-list" class="list">
+            <p class="muted">Lade…</p>
+          </div>
         </section>
 
         <section class="card" id="admin-panel" style="display:none;">
-          <h2>Admin Panel</h2>
+          <h2 data-i18n="h2_admin_panel">Admin Panel</h2>
 
           <div class="divider"></div>
 
@@ -106,16 +119,12 @@
 
           <h3>Users</h3>
 
-<input
-  id="admin-user-search"
-  class="input"
-  type="text"
-  placeholder="User suchen (Username / Email / ID)…"
-/>
+          <input id="admin-user-search" class="input" type="text" placeholder="User suchen (Username / Email / ID)…"
+            data-i18n-placeholder="placeholder_search_users" />
 
-<div class="list" id="admin-users">
-  <p class="muted">Lade…</p>
-</div>
+          <div class="list" id="admin-users">
+            <p class="muted">Lade…</p>
+          </div>
 
         </section>
 
@@ -123,10 +132,13 @@
     </div>
   </main>
 
-  <footer class="footer"><p>© 2026 JoinApp – Wien</p></footer>
+  <footer class="footer">
+    <p>© 2026 JoinApp – Wien</p>
+  </footer>
 
   <script src="/translations.js"></script>
   <script src="/navbar.js"></script>
   <script src="/profile/script.js"></script>
 </body>
+
 </html>

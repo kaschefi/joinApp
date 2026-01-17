@@ -23,8 +23,10 @@ function authHeaders() {
 }
 
 function fmtDate(d) {
+  const lang = localStorage.getItem('joinapp_lang') || 'de';
+  const locale = lang === 'de' ? 'de-AT' : 'en-US';
   try {
-    return new Date(d).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' });
+    return new Date(d).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
   } catch { return d; }
 }
 
@@ -143,13 +145,14 @@ async function loadProfile() {
 }
 
 async function loadJoined() {
+
   const user = getCurrentUser();
   const box = document.getElementById('joined-list');
-  box.innerHTML = `<p class="muted">Lade…</p>`;
+  box.innerHTML = `<p class="muted">${window.i18n('msg_loading')}</p>`;
 
   const joined = await apiGet(`/users/${user.id}/joined`);
   if (!joined || joined.length === 0) {
-    box.innerHTML = `<p class="muted">Du hast noch keine Events gejoined.</p>`;
+    box.innerHTML = `<p class="muted">${window.i18n('msg_no_joined')}</p>`;
     return;
   }
   box.innerHTML = joined.map(eventItemHtml).join('');
@@ -162,7 +165,7 @@ async function loadFavs() {
 
   const favs = await apiGet(`/users/${user.id}/favorites`);
   if (!favs || favs.length === 0) {
-    box.innerHTML = `<p class="muted">Keine Favorites gespeichert.</p>`;
+    box.textContent = window.i18n('nofav_msg');
     return;
   }
   box.innerHTML = favs.map(eventItemHtml).join('');
@@ -193,7 +196,7 @@ document.getElementById('form-username').addEventListener('submit', async (e) =>
     localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(updatedUser));
     window.JoinAppAuth?.updateNavbar?.();
 
-    msg.textContent = 'Username gespeichert ✅';
+    msg.textContent = window.i18n('success_username_saved');
     document.getElementById('new-username').value = '';
     document.getElementById('username-password').value = '';
     await loadProfile();
@@ -214,7 +217,7 @@ document.getElementById('form-password').addEventListener('submit', async (e) =>
 
   try {
     await apiSend(`/users/${user.id}/change/password`, 'PUT', { oldPassword, newPassword });
-    msg.textContent = 'Passwort gespeichert ✅';
+    msg.textContent = window.i18n('success_password_saved');
     document.getElementById('old-password').value = '';
     document.getElementById('new-password').value = '';
   } catch (err) {
@@ -225,7 +228,7 @@ document.getElementById('form-password').addEventListener('submit', async (e) =>
 // Account löschen
 document.getElementById('btn-delete').addEventListener('click', async () => {
   const user = getCurrentUser();
-  if (!confirm('Willst du deinen Account wirklich löschen?')) return;
+  if (!confirm(window.i18n('confirm_delete_account'))) return;
 
   try {
     await apiSend(`/users/delete/account/${user.id}`, 'DELETE');
@@ -285,8 +288,8 @@ async function loadAdminUsers() {
   try {
     const users = await apiGet('/users');
     adminUsersCache = users;
-renderAdminUsers(users);
-wireAdminUserButtons();
+    renderAdminUsers(users);
+    wireAdminUserButtons();
 
 
     box.querySelectorAll('button[data-userid]').forEach(btn => {
