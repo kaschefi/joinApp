@@ -6,6 +6,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     const heroTitle = document.getElementById('dynamic-hero-title');
     const filterButtons = document.querySelectorAll('.cat.filter-chip');
     const searchInput = document.getElementById('event-search-input');
+    const categoriesLink = document.getElementById('nav-categories-link');
+
+
+    // Categories link
+    if (categoriesLink) {
+    categoriesLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const currentParams = window.location.search;
+        const baseUrl = "/all-events";
+        
+        const targetUrl = `${baseUrl}${currentParams}#categories`;
+        
+        window.location.href = targetUrl;
+    });
+}
 
     // MAPPING: URL-Key -> Datenbank-Wert & Anzeige
     const CATEGORY_MAP = {
