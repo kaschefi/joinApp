@@ -8,8 +8,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     const searchInput = document.getElementById('event-search-input');
     const categoriesLink = document.getElementById('nav-categories-link');
 
+    // MAPPING: URL-Key -> Datenbank-Wert & Anzeige
+    const CATEGORY_MAP = {
+        'musik': 'Musik',
+        'sport': 'Sport',
+        'lernen': 'Lernen',
+        'gaming': 'Gaming',
+        'culture': 'Kunst & Kultur'
+    };
 
-    // Categories link
+    // --- SEARCH FUNCTION ---
+    searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const allCards = document.querySelectorAll('.event-card');
+
+        allCards.forEach(card => {
+            // Title
+            const title = card.querySelector('.event-title').textContent.toLowerCase();
+
+            // Tags
+            const tags = Array.from(card.querySelectorAll('.tag'))
+                .map(t => t.textContent.toLowerCase())
+                .join(' ');
+
+            const matches = title.includes(searchTerm) || tags.includes(searchTerm);
+
+            card.style.display = matches ? 'flex' : 'none';
+        });
+    });
+
+    // Categories
     if (categoriesLink) {
     categoriesLink.addEventListener('click', (e) => {
         e.preventDefault();
@@ -23,29 +51,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 }
 
-    // MAPPING: URL-Key -> Datenbank-Wert & Anzeige
-    const CATEGORY_MAP = {
-        'musik': 'Musik',
-        'sport': 'Sport',
-        'lernen': 'Lernen',
-        'gaming': 'Gaming',
-        'culture': 'Kunst & Kultur'
-    };
-
-    // --- SUCHFUNKTION ---
-    searchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const allCards = document.querySelectorAll('.event-card');
-
-        allCards.forEach(card => {
-            const title = card.querySelector('.event-title').textContent.toLowerCase();
-            card.style.display = title.includes(searchTerm) ? 'flex' : 'none';
-        });
-    });
-
     // --- HAUPTFUNKTION ---
     async function loadEvents() {
-        eventList.innerHTML = `<div class="loader">${window.i18n('loading_events')}</div>`;
+        eventList.innerHTML = '<div class="loader">Lade Events...</div>';
 
         // Titel-Anzeige aktualisieren
         if (heroTitle) {
@@ -53,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 heroTitle.innerHTML = 'Alle <span class="accent">Events</span>';
             } else {
                 // Zeigt den Namen der Kategorie (z.B. Musik) direkt an
-               heroTitle.textContent = CATEGORY_MAP[currentCategoryKey].label;
+                heroTitle.textContent = CATEGORY_MAP[currentCategoryKey];
             }
         }
 
@@ -69,7 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             eventList.innerHTML = '';
 
             if (filtered.length === 0) {
-               eventList.innerHTML = `<p class="no-results">${window.i18n('no_events_cat')}</p>`;
+                eventList.innerHTML = '<p class="no-results">Keine Events in dieser Kategorie gefunden.</p>';
             } else {
                 filtered.forEach(e => eventList.appendChild(createEventCard(e)));
             }
