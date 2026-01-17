@@ -52,22 +52,50 @@ function showSuccess(message) {
 }
 
 // Speichert token + user so, wie navbar.js es erwartet
+function decodeJwtPayload(token) {
+  try {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(
+      atob(base64).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')
+    );
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
+
 function saveSessionFromLoginResponse(data) {
   if (!data || !data.token) throw new Error('Login response missing token.');
 
   localStorage.setItem(STORAGE_KEY_TOKEN, data.token);
 
+  // ✅ 1) ID aus response versuchen
+  let idRaw = data.id ?? data.userId ?? data.user_id;
+
+  // ✅ 2) falls nicht vorhanden: aus JWT payload lesen
+  if (idRaw === undefined || idRaw === null) {
+    const payload = decodeJwtPayload(data.token);
+    idRaw = payload?.id ?? payload?.userId ?? payload?.user_id;
+    // username/role notfalls auch aus token
+    data.username = data.username ?? payload?.username;
+    data.role = data.role ?? payload?.role;
+  }
+
+  const id = Number.parseInt(idRaw, 10);
+  if (!Number.isFinite(id)) throw new Error('Login response/token missing valid user id.');
+
   const userObj = {
-    id: data.id,
+    id,
     username: data.username,
     role: data.role
   };
 
   localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userObj));
-
-  // navbar sofort updaten (falls navbar.js auf der Seite geladen ist)
   window.JoinAppAuth?.setCurrentUser?.(userObj);
 }
+
+
 
 function setMode(loginMode) {
   isLoginMode = loginMode;

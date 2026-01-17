@@ -43,6 +43,8 @@
 
   <main class="profile-main">
     <div class="container profile-grid">
+
+      <!-- LEFT CARD -->
       <section class="card">
         <h1 data-i18n="profile_h1">Mein Profil</h1>
 
@@ -77,11 +79,26 @@
           <p class="hint" id="msg-password"></p>
         </form>
 
+        <!-- ✅ ADMIN REPORTS BLOCK: direkt unter Passwort ändern -->
+        <div class="divider" id="admin-reports-divider" style="display:none;"></div>
+
+        <section id="admin-reports-block" style="display:none;">
+          <div class="row">
+            <h2>Reports</h2>
+            <button class="btn-outline small" id="reload-reports" type="button">Neu laden</button>
+          </div>
+
+          <div id="reports-list" class="list scrollable">
+            <p class="muted">Lade…</p>
+          </div>
+        </section>
+
         <div class="divider"></div>
 
         <button class="btn-danger full" id="btn-delete" type="button" data-i18n="btn_delete">Account löschen</button>
       </section>
 
+      <!-- RIGHT SIDE -->
       <aside class="side">
         <section class="card">
           <div class="row">
@@ -119,13 +136,13 @@
 
           <h3>Users</h3>
 
-          <input id="admin-user-search" class="input" type="text" placeholder="User suchen (Username / Email / ID)…"
+          <input id="admin-user-search" class="input" type="text"
+            placeholder="User suchen (Username / Email / ID)…"
             data-i18n-placeholder="placeholder_search_users" />
 
           <div class="list" id="admin-users">
             <p class="muted">Lade…</p>
           </div>
-
         </section>
 
       </aside>
