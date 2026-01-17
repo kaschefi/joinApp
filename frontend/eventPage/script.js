@@ -52,15 +52,27 @@ async function isUserParticipant(eventId) {
 
 async function renderEventDetails(event) {
   const user = getCurrentUser();
-
+  const lang = localStorage.getItem('joinapp_lang') || 'de';
+  const locale = lang === 'de' ? 'de-AT' : 'en-US';
   // Update text fields
   document.getElementById('event-title').textContent = event.title;
   document.getElementById('event-description').textContent = event.description;
-  document.getElementById('event-category').textContent = event.category;
+  // Translate category (uses cat_ prefix keys from translation file)
+  const categoryKey = `cat_${event.category.toLowerCase().replace(/ & /g, '_').replace(/ /g, '_')}`;
+  document.getElementById('event-category').textContent = window.i18n(categoryKey);
+
   document.getElementById('event-address').textContent = event.location;
   document.getElementById('event-organizer').textContent = event.organizer_name;
-  document.getElementById('event-price').textContent = event.price === 0 ? 'Kostenlos' : `${event.price}€`;
-  document.getElementById('event-date').textContent = new Date(event.event_date).toLocaleString('de-AT', { dateStyle: 'long', timeStyle: 'short' });
+
+  document.getElementById('event-price').textContent = event.price === 0
+    ? window.i18n('free')
+    : `${event.price}€`;
+
+  document.getElementById('event-date').textContent = new Date(event.event_date).toLocaleString(locale, {
+    dateStyle: 'long',
+    timeStyle: 'short'
+  });
+
   document.getElementById('event-participants').textContent = `${event.current_participants} / ${event.max_participants}`;
   document.getElementById('event-duration').textContent = event.duration;
 
@@ -72,8 +84,7 @@ async function renderEventDetails(event) {
     const isJoinedLocal = localStorage.getItem(joinKey) === '1';
 
     const isJoined = isJoinedLocal || isJoinedServer;
-    joinBtn.textContent = isJoined ? 'Canceln' : 'Joinen';
-
+    joinBtn.textContent = isJoined ? window.i18n('btn_cancel') : window.i18n('btn_join');
     if (isJoined) {
       joinBtn.classList.remove('state-join');
       joinBtn.classList.add('state-cancel');
@@ -131,7 +142,7 @@ async function handleJoinClick(event) {
     } catch (err) {
       console.error(err);
     }
-  }else{
+  } else {
     alert('Anmeldung schließt 1h vor Start.')
   }
 }
