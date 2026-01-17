@@ -76,6 +76,13 @@
 
     updateNavbar();
   });
+      // Language switcher: active button markieren
+    const lang = (localStorage.getItem('joinapp_lang') || 'de').toLowerCase();
+    document.querySelectorAll('.lang-switcher button').forEach((btn) => {
+      const btnLang = (btn.textContent || '').trim().toLowerCase();
+      btn.classList.toggle('active', btnLang === lang);
+    });
+
 
   window.JoinAppAuth = { getCurrentUser, getToken, setCurrentUser, updateNavbar, logout };
 })();
