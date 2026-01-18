@@ -156,19 +156,27 @@ class EventService {
     }
     return deleteOldEvents(events);
   }
-  async searchEvents(keyword) {
-    const allEvents = await eventRepository.findAll();
-    const result = [];
-    for (const event of allEvents) {
+async searchEvents(keyword) {
+  const allEvents = await eventRepository.findAll();
+  const lowerKeyword = keyword.toLowerCase();
+  const result = [];
 
-      if (event.title.toLowerCase().includes(keyword) ||
-        event.description.toLowerCase().includes(keyword) ||
-        event.tags.toLowerCase().includes(keyword)) {
-        result.push(event);
-      }
+  for (const event of allEvents) {
+    const tagMatches = event.tags.some(tag => 
+      tag.toLowerCase().includes(lowerKeyword)
+    );
+
+    if (
+      event.title.toLowerCase().includes(lowerKeyword) ||
+      event.description.toLowerCase().includes(lowerKeyword) ||
+      tagMatches
+    ) {
+      result.push(event);
     }
-    return deleteOldEvents(result);
   }
+  
+  return deleteOldEvents(result);
+}
   async setNewReport(eventId, reportText, reporterId) {
     const result = await eventRepository.setNewReport(eventId, reportText, reporterId);
     return result;
