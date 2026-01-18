@@ -113,7 +113,7 @@ function exportToIcs(events) {
   URL.revokeObjectURL(url);
 }
 
-// --- API helpers ---
+// --- APIs ---
 async function apiGet(url) {
   const res = await fetch(url, { headers: { ...authHeaders() } });
   const data = await res.json().catch(() => ({}));
@@ -131,14 +131,54 @@ async function apiSend(url, method, body) {
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;
 }
+async function addFavorite(eventId, userId) {
+  const token = getToken();
+  const res = await fetch(`/users/${userId}/${eventId}/favorites`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify({ userId, eventId })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+async function deleteFavorite(eventId, userId) {
+    const confirmed = confirm('Möchtest du dieses Event wirklich aus deiner Favoritenliste entfernen?');
+    if (!confirmed) return;
+  const token = getToken();
+  const res = await fetch(`/users/${userId}/${eventId}/favorites`, {
+    method: 'DELETE',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {})
+    },
+    body: JSON.stringify({ userId, eventId })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  localStorage.removeItem(`joinapp.fav.${eventId}`); 
+  localStorage.removeItem(`joinapp.fav.${userId}.${eventId}`);
+  return data;
+}
 
 // --- UI render helpers ---
-function eventItemHtml(e) {
+function eventItemHtml(e, showFavBtn = false) {
+  const topAction = showFavBtn ? `
+    <button class="event-fav active" data-id="${e.id}" type="button" aria-label="Favorit">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+      </svg>
+    </button>
+  ` : `<div class="pill">${e.category}</div>`;
+
   return `
     <div class="item">
       <div class="item-top">
         <div class="title">${e.title}</div>
-        <div class="pill">${e.category}</div>
+        ${topAction}
       </div>
       <div class="meta">
         <span>📅 ${fmtDate(e.event_date)}</span>
@@ -149,7 +189,7 @@ function eventItemHtml(e) {
         <span>👥 ${e.current_participants ?? 0}/${e.max_participants ?? '-'}</span>
       </div>
       <div class="actions">
-        <a class="btn-primary btn-details" id="event-btn" href="/event?id=${e.id}">
+        <a class="btn-primary btn-details" id="event-btn" href="/eventPage/index.html?id=${e.id}">
           <span class="details-icon-wrap" aria-hidden="true"></span>
           <span>${window.i18n('show-event')}</span>
         </a>
@@ -191,6 +231,28 @@ function wireReportButtons(container) {
       const eventId = btn.getAttribute('data-id');
       // This will redirect to the event page with the correct ID
       window.location.href = `/event?id=${eventId}`;
+    });
+  });
+}
+function wireFavoriteButtons(container) {
+  container.querySelectorAll('.event-fav').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const eventId = btn.getAttribute('data-id');
+      const user = getCurrentUser();
+      if (!user) return;
+
+      try {
+        await deleteFavorite(eventId, user.id); // Call API to remove
+        // Update LocalStorage to match main script sync logic
+        localStorage.removeItem(`joinapp.fav.${user.id}.${eventId}`);
+
+        // Refresh the profile UI to remove the item from the list
+        await loadProfile();
+      } catch (err) {
+        console.error(err);
+        alert(`Fehler: ${err.message}`);
+      }
     });
   });
 }
@@ -282,8 +344,8 @@ function wireAdminUserButtons(container) {
       const username = btn.closest('.item').querySelector('.title').textContent;
 
       // Confirmation Logic
-      const message = action === 'block' 
-        ? `Bist du sicher, dass du "${username}" sperren möchtest?` 
+      const message = action === 'block'
+        ? `Bist du sicher, dass du "${username}" sperren möchtest?`
         : `Möchtest du "${username}" wieder freischalten?`;
 
       if (!confirm(message)) return; // Stop if the user clicks "Cancel"
@@ -346,7 +408,6 @@ function initUserSearch() {
 
 // --- MAIN ---
 async function loadProfile() {
-  // wenn nicht auf Profilseite -> nichts tun
   if (!$('p-id') || !$('p-username') || !$('p-role')) return;
 
   const user = getCurrentUser();
@@ -371,17 +432,18 @@ async function loadProfile() {
     const joined = await apiGet(`/users/${user.id}/joined`);
     $('joined-list').innerHTML = (!joined || joined.length === 0)
       ? `<p class="muted">Du hast noch keine Events gejoined.</p>`
-      : joined.map(eventItemHtml).join('');
-    const exportCalendarBtn = document.getElementById('export-cal');
-    exportCalendarBtn.addEventListener('click', () => exportToIcs(joined));
+      : joined.map(e => eventItemHtml(e, false)).join('');
   }
 
   // Favs
   if ($('fav-list')) {
     const favs = await apiGet(`/users/${user.id}/favorites`);
-    $('fav-list').innerHTML = (!favs || favs.length === 0)
+    const listElement = $('fav-list');
+    listElement.innerHTML = (!favs || favs.length === 0)
       ? `<p class="muted">Keine Favorites gespeichert.</p>`
-      : favs.map(eventItemHtml).join('');
+      : favs.map(e => eventItemHtml(e, true)).join(''); // Pass 'true' to show heart
+
+    wireFavoriteButtons(listElement); // Wire the click listeners
   }
 
   const isAdmin = (u.role || user.role) === 'ADMIN';
