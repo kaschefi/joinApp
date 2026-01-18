@@ -32,20 +32,20 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             searchTimeout = setTimeout(async () => {
-                eventList.innerHTML = '<div class="loader">Suche läuft...</div>';
-
+                eventList.innerHTML = `<div class="loader">${window.i18n('search_loading')}</div>`;
                 try {
                     const response = await fetch(`/events/search/${encodeURIComponent(searchTerm)}`);
-                    if (!response.ok) throw new Error('Suchfehler');
+                    if (!response.ok) throw new Error('Search Error');
 
                     const results = await response.json();
 
-                    renderEvents(results, `Ergebnisse für "${searchTerm}"`);
+                    const titleText = window.i18n('search_results_for', { term: searchTerm });
+                    renderEvents(results, titleText);
 
                     filterButtons.forEach(btn => btn.classList.remove('active'));
                 } catch (err) {
                     console.error("Fehler bei der Suche:", err);
-                    eventList.innerHTML = '<p class="error-message">Fehler bei der Suche.</p>';
+                    eventList.innerHTML = `<p class="error-message">${window.i18n('error_search')}</p>`;
                 }
             }, 300);
         });
@@ -71,24 +71,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         eventList.innerHTML = '';
         if (events.length === 0) {
-            eventList.innerHTML = '<p class="no-results">Keine Events gefunden.</p>';
+            eventList.innerHTML = `<p class="no-results">${window.i18n('no_results')}</p>`;
         } else {
-            // Wir nutzen die createEventCard Funktion (stelle sicher, dass diese global verfügbar ist)
             events.forEach(e => eventList.appendChild(createEventCard(e)));
         }
     }
 
     // --- HAUPTFUNKTION ---
     async function loadEvents() {
-        eventList.innerHTML = '<div class="loader">Lade Events...</div>';
+        eventList.innerHTML = `<div class="loader">${window.i18n('loading_events')}</div>`;
 
         // Titel-Anzeige aktualisieren
         if (heroTitle) {
             if (currentCategoryKey === 'all') {
-                heroTitle.innerHTML = 'Alle <span class="accent">Events</span>';
+                heroTitle.innerHTML = window.i18n('events_title');
             } else {
-                // Zeigt den Namen der Kategorie (z.B. Musik) direkt an
-                heroTitle.textContent = CATEGORY_MAP[currentCategoryKey];
+                heroTitle.textContent = window.i18n(`cat_${currentCategoryKey}`);
             }
         }
 
@@ -104,19 +102,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             eventList.innerHTML = '';
 
             if (filtered.length === 0) {
-                eventList.innerHTML = '<p class="no-results">Keine Events in dieser Kategorie gefunden.</p>';
+                eventList.innerHTML = `<p class="no-results">${window.i18n('no_events_cat')}</p>`;
             } else {
                 filtered.forEach(e => eventList.appendChild(createEventCard(e)));
             }
 
-            // Aktiven Chip markieren
             filterButtons.forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === currentCategoryKey);
             });
 
         } catch (err) {
             console.error("Fehler:", err);
-            eventList.innerHTML = '<p>Fehler beim Abrufen der Events.</p>';
+            eventList.innerHTML = `<p>${window.i18n('error_fetch')}</p>`;
         }
     }
 
@@ -126,10 +123,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentCategoryKey = btn.dataset.cat;
             const newUrl = currentCategoryKey === 'all' ? '/all-events' : `/all-events?category=${currentCategoryKey}`;
             window.history.pushState({}, '', newUrl);
-            if (searchInput) searchInput.value = ''; // Suche bei Filterwechsel leeren
+            if (searchInput) searchInput.value = '';
             loadEvents();
         });
     });
 
-loadEvents();
+    loadEvents();
 });
