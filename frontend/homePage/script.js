@@ -35,7 +35,7 @@ function createEventCard(event) {
   editBtn.setAttribute('aria-label', 'Edit Event');
 
   const editIcon = document.createElement('img');
-  editIcon.src = 'assets/edit.svg';
+  editIcon.src = '../assets/icons/edit.svg';
   editIcon.style.width = '20px';
   editIcon.style.height = '20px';
   editBtn.appendChild(editIcon);

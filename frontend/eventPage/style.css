@@ -388,9 +388,11 @@
 
 /* Cancel State: CANCEL (Specific for this event page) */
 .state-cancel {
-    background: transparent;
-    color: var(--primary-color);
-    border-color: var(--primary-color);
+    background: transparent !important;
+    width: 100% !important;
+    margin: 0px 10px;
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
 }
 
 .state-cancel:hover {

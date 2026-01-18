@@ -74,14 +74,14 @@ async function sendCancelationEmail(receiverEmail, eventTitle, userFirstname) {
     }
 }
 
-async function sendBlockAccountEmail(receiverEmail, userFirstname, reason = 'no reason') {
+async function sendBlockAccountEmail(receiverEmail, userFirstname) {
     const mailOptions = {
         from: `Join App <${process.env.EMAIL_USER}>`,
         to: receiverEmail,
         subject: 'Your Account has been blocked',
-        text: `Dear ${userFirstname}, your account has been blocked for ${reason}.`,
+        text: `Dear ${userFirstname}, your account has been blocked.`,
         html: `<div style="font-family: sans-serif; line-height: 1.5;">
-                <p>Dear ${userFirstname},</p><p>Account blocked due to: <strong>${reason}</strong>.</p>
+                <p>Dear ${userFirstname},</p><p>your account has been blocked.</p>
                 <p>If you believe this was a mistake, or if you have any questions regarding this action, please feel free to contact our support team by replying to this email.</p>
                 <p>Link to our website: <a href="http://10.124.27.58:3000/"
                 style="color: #007bff; text-decoration: none;">JoinApp Website</a></p>

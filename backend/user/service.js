@@ -162,7 +162,7 @@ async function blockUser(userId) {
   const id = parseInt(userId, 10);
   if (Number.isNaN(id)) throw httpError(400, 'Invalid user id.');
   const updated = await userRepo.setBlocked(id, true);
-  mailer.sendBlockAccountEmail();
+  mailer.sendBlockAccountEmail(updated.email, updated.first_name); 
   if (!updated) throw httpError(404, 'User not found.');
   return updated;
 }

@@ -204,7 +204,7 @@ class UserRepository {
       UPDATE users
       SET is_blocked = $2
       WHERE id = $1
-      RETURNING id, username, email, role, is_blocked
+      RETURNING id, first_name, username, email, role, is_blocked
     `;
     const { rows } = await db.query(sql, [userId, blocked]);
     return rows[0] || null;
