@@ -158,10 +158,30 @@
                             <span id="event-duration"></span> <span data-i18n="unit_min">Min.</span>
                         </div>
                     </div>
-                    <div class="btn-holder">
-                        <button id="join-btn" class="btn-primary btn-join" type="button">Join</button>
-                        <button type="button" class="btn-chat-icon" aria-label="Chat"><img src="../homePage/assets/chat.svg"
-                                alt=""></button>
+                    <div class="event-actions">
+                        <div class="btn-holder">
+                            <button id="join-btn" class="btn-primary btn-join state-join" type="button">
+                            <span class="join-plus" aria-hidden="true">+</span>
+                            <span class="join-label">Joinen</span>
+                            </button>
+
+                            <p
+                            id="join-confirmation"
+                            class="join-confirmation"
+                            style="display:none;"
+                            >
+                            Du bist gejoint!
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="chat-btn"
+                            class="btn-chat-icon"
+                            aria-label="Chat"
+                        >
+                            <img src="../homePage/assets/chat.svg" alt="">
+                        </button>
                     </div>
                 </div>
             </aside>

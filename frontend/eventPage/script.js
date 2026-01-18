@@ -48,7 +48,24 @@ async function isUserParticipant(eventId) {
     return false;
   }
 }
+
 // --- UI UPDATERS ---
+function setJoinButtonUI(joinBtn, isJoined) {
+  // Klassen sicherstellen (damit er nicht "weiß" wird)
+  joinBtn.classList.add('btn-primary', 'btn-join');
+
+  // State togglen
+  joinBtn.classList.toggle('state-cancel', isJoined);
+  joinBtn.classList.toggle('state-join', !isJoined);
+
+  
+  joinBtn.innerHTML = `
+    <span class="join-plus" aria-hidden="true">${isJoined ? '✕' : '+'}</span>
+    <span class="join-label" data-i18n="${isJoined ? 'btn_cancel' : 'btn_join'}">
+      ${isJoined ? window.i18n('btn_cancel') : window.i18n('btn_join')}
+    </span>
+  `;
+}
 
 async function renderEventDetails(event) {
   const user = getCurrentUser();
@@ -82,14 +99,8 @@ async function renderEventDetails(event) {
     const isJoinedLocal = localStorage.getItem(joinKey) === '1';
 
     const isJoined = isJoinedLocal || isJoinedServer;
-    joinBtn.textContent = isJoined ? window.i18n('btn_cancel') : window.i18n('btn_join');
-    if (isJoined) {
-      joinBtn.classList.remove('state-join');
-      joinBtn.classList.add('state-cancel');
-    } else {
-      joinBtn.classList.remove('state-cancel');
-      joinBtn.classList.add('state-join');
-    }
+    setJoinButtonUI(joinBtn, isJoined);
+
   }
   const tagsContainer = document.getElementById('event-tags-container');
   if (tagsContainer && event.tags) {
@@ -108,6 +119,10 @@ async function renderEventDetails(event) {
 // --- ACTIONS ---
 
 async function handleJoinClick(event) {
+  const joinConfirmation = document.getElementById('join-confirmation');
+  if (joinConfirmation) joinConfirmation.style.display = 'block';
+  if (joinConfirmation) joinConfirmation.style.display = 'none';
+
   if (!isEventClose(event)) {
     const user = getCurrentUser();
     if (!user) return alert("Bitte logge dich ein.");
@@ -115,7 +130,7 @@ async function handleJoinClick(event) {
     const key = `joinapp.join.${user.id}.${event.id}`;
     const isJoinedServer = await isUserParticipant(event.id);
     const isJoinedLocal = localStorage.getItem(key) === '1';
-    const currentlyJoined = isJoinedServer;
+    const currentlyJoined = isJoinedLocal || isJoinedServer;
     const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
 
     try {
@@ -129,8 +144,11 @@ async function handleJoinClick(event) {
       if (!response.ok) {
         alert(data.error || 'Fehler beim Teilnehmen.');
         return;
+      }// Join / Cancel confirmation text
+      if (joinConfirmation) {
+        joinConfirmation.style.display = currentlyJoined ? 'none' : 'block';
       }
-
+      
       // 1. Update Local Storage
       localStorage.setItem(key, currentlyJoined ? '0' : '1');
 
@@ -227,11 +245,13 @@ async function report(reason, eventId) {
   }
 }
 
+
+const params = new URLSearchParams(window.location.search);
+const eventId = params.get('id');
+
 // --- MAIN INITIALIZATION ---
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const params = new URLSearchParams(window.location.search);
-  const eventId = params.get('id');
 
   if (!eventId) {
     window.location.href = '/all-events';
@@ -244,6 +264,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Initial Render
     await renderEventDetails(event);
+    const chatBtn = document.getElementById('chat-btn');
+      if (chatBtn) {
+        chatBtn.addEventListener('click', () => {
+          const user = getCurrentUser();
+          if (!user) {
+            alert('Bitte logge dich ein, um den Chat zu verwenden.');
+            window.location.href = '/login';
+            return;
+          }
+          window.location.href = `/chatRoom/index.html?eventId=${eventId}`;
+        });
+      }
+
 
     await handleParticipantListDisplay(event);
 

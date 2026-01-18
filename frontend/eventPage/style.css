@@ -323,41 +323,83 @@
     font-weight: 700;
 }
 
-/* Buttons */
-.full-width {
-    width: 100%;
-    padding: 16px;
-    border-radius: 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border: none;
-}
-
-.btn-holder {
-    display: flex;
-    justify-content: space-between;
-
-}
-
-.join-btn {
-    background: var(--primary-color);
-    color: white;
-    margin-bottom: 15px;
-}
-
-.join-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
-}
 
 .btn-primary {
     background: var(--primary-color) !important;
     color: white !important;
 }
 
-/* Keep your structural styles exactly as they are */
+/* ===== Join Button mit grünem Plus ===== */
+.btn-join {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 11px 18px;        
+  border-radius: 14px;       
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.btn-join .join-plus {
+  width: 22px;               
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-green);
+
+  color: #0f172a;              
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;             
+  font-weight: 900;
+  line-height: 1;
+}
+
+
+.btn-join .join-label {
+    display: inline-block;
+}
+
+/* Hover */
+.btn-join:hover {
+  box-shadow: 0 6px 18px rgba(108, 92, 231, 0.35);
+}
+
+/* Cancel-State: rotes X */
+.btn-join.state-cancel .join-plus {
+  background: #ef4444;  
+  color: #ffffff;        
+}
+
+
+.join-confirmation {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #7c3aed; /* lila */
+  text-align: center;
+}
+.event-actions{
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;   
+}
+
+.btn-holder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+
 .full-width {
     width: 100%;
     padding: 16px;
@@ -367,10 +409,8 @@
     cursor: pointer;
     transition: all 0.3s ease;
     border: 2px solid transparent;
-    /* Added to prevent jumping when border appears */
     display: block;
     box-sizing: border-box;
-    /* Ensures padding doesn't increase width */
 }
 
 /* Primary State: JOIN */
@@ -400,15 +440,6 @@
     transform: translateY(-3px);
 }
 
-#chat-link {
-    text-decoration: none;
-    background: #f1f2f6;
-    color: var(--text-main);
-}
-
-#chat-link:hover {
-    background: #dfe4ea;
-}
 
 .report-holder {
     display: flex;
