@@ -195,6 +195,15 @@ function isEventClose(event) {
   return diff > 0 && diff <= 3600000;
 }
 
+function openInGoogleCalendar(event) {
+    const start = formatCalDate(event.event_date);
+    const end = formatCalDate(new Date(new Date(event.event_date).getTime() + (event.duration * 60 * 1000)));
+
+    const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${start}/${end}&details=${encodeURIComponent(event.description || '')}&location=${encodeURIComponent(event.location)}`;
+
+    window.open(url, '_blank');
+}
+
 async function report(reason, eventId) {
   try {
     const user = getCurrentUser();
