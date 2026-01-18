@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const searchInput = document.getElementById('event-search-input');
     const categoriesLink = document.getElementById('nav-categories-link');
 
+    let searchTimeout;
+
     // MAPPING: URL-Key -> Datenbank-Wert & Anzeige
     const CATEGORY_MAP = {
         'musik': 'Musik',
@@ -18,50 +20,73 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     // --- SEARCH FUNCTION ---
-    searchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
-        const allCards = document.querySelectorAll('.event-card');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.trim();
 
-        allCards.forEach(card => {
-            // Title
-            const title = card.querySelector('.event-title').textContent.toLowerCase();
+            clearTimeout(searchTimeout);
 
-            // Tags
-            const tags = Array.from(card.querySelectorAll('.tag'))
-                .map(t => t.textContent.toLowerCase())
-                .join(' ');
+            if (!searchTerm) {
+                loadEvents();
+                return;
+            }
 
-            const matches = title.includes(searchTerm) || tags.includes(searchTerm);
+            searchTimeout = setTimeout(async () => {
+                eventList.innerHTML = `<div class="loader">${window.i18n('search_loading')}</div>`;
+                try {
+                    const response = await fetch(`/events/search/${encodeURIComponent(searchTerm)}`);
+                    if (!response.ok) throw new Error('Search Error');
 
-            card.style.display = matches ? 'flex' : 'none';
+                    const results = await response.json();
+
+                    const titleText = window.i18n('search_results_for', { term: searchTerm });
+                    renderEvents(results, titleText);
+
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                } catch (err) {
+                    console.error("Fehler bei der Suche:", err);
+                    eventList.innerHTML = `<p class="error-message">${window.i18n('error_search')}</p>`;
+                }
+            }, 300);
         });
-    });
+    }
 
     // Categories
     if (categoriesLink) {
-    categoriesLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        
-        const currentParams = window.location.search;
-        const baseUrl = "/all-events";
-        
-        const targetUrl = `${baseUrl}${currentParams}#categories`;
-        
-        window.location.href = targetUrl;
-    });
-}
+        categoriesLink.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const currentParams = window.location.search;
+            const baseUrl = "/all-events";
+
+            const targetUrl = `${baseUrl}${currentParams}#categories`;
+
+            window.location.href = targetUrl;
+        });
+    }
+
+    // --- RENDERING HELPER ---
+    function renderEvents(events, titleText) {
+        if (heroTitle && titleText) heroTitle.textContent = titleText;
+
+        eventList.innerHTML = '';
+        if (events.length === 0) {
+            eventList.innerHTML = `<p class="no-results">${window.i18n('no_results')}</p>`;
+        } else {
+            events.forEach(e => eventList.appendChild(createEventCard(e)));
+        }
+    }
 
     // --- HAUPTFUNKTION ---
     async function loadEvents() {
-        eventList.innerHTML = '<div class="loader">Lade Events...</div>';
+        eventList.innerHTML = `<div class="loader">${window.i18n('loading_events')}</div>`;
 
         // Titel-Anzeige aktualisieren
         if (heroTitle) {
             if (currentCategoryKey === 'all') {
-                heroTitle.innerHTML = 'Alle <span class="accent">Events</span>';
+                heroTitle.innerHTML = window.i18n('events_title');
             } else {
-                // Zeigt den Namen der Kategorie (z.B. Musik) direkt an
-                heroTitle.textContent = CATEGORY_MAP[currentCategoryKey];
+                heroTitle.textContent = window.i18n(`cat_${currentCategoryKey}`);
             }
         }
 
@@ -77,19 +102,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             eventList.innerHTML = '';
 
             if (filtered.length === 0) {
-                eventList.innerHTML = '<p class="no-results">Keine Events in dieser Kategorie gefunden.</p>';
+                eventList.innerHTML = `<p class="no-results">${window.i18n('no_events_cat')}</p>`;
             } else {
                 filtered.forEach(e => eventList.appendChild(createEventCard(e)));
             }
 
-            // Aktiven Chip markieren
             filterButtons.forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.cat === currentCategoryKey);
             });
 
         } catch (err) {
             console.error("Fehler:", err);
-            eventList.innerHTML = '<p>Fehler beim Abrufen der Events.</p>';
+            eventList.innerHTML = `<p>${window.i18n('error_fetch')}</p>`;
         }
     }
 
@@ -99,7 +123,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentCategoryKey = btn.dataset.cat;
             const newUrl = currentCategoryKey === 'all' ? '/all-events' : `/all-events?category=${currentCategoryKey}`;
             window.history.pushState({}, '', newUrl);
-            if (searchInput) searchInput.value = ''; // Suche bei Filterwechsel leeren
+            if (searchInput) searchInput.value = '';
             loadEvents();
         });
     });

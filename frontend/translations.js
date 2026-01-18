@@ -52,6 +52,13 @@ const translations = {
         "btn_show_map": "Auf Karte anzeigen",
         "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
         "error_fetch": "Fehler beim Abrufen der Events.",
+        "search_results_for": "Ergebnisse für \"{term}\"",
+        "search_loading": "Suche läuft...",
+        "error_search": "Fehler bei der Suche.",
+        "loading_events": "Lade Events...",
+        "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
+        "error_fetch": "Fehler beim Abrufen der Events.",
+        "no_results": "Keine Events gefunden.",
         //              --- eventPage ---
         "event_details_title": "JoinApp - Event Details",
         "loading_details": "Lade Event-Details...",
@@ -172,7 +179,7 @@ const translations = {
         "h3_users": "Benutzer",
         "placeholder_search_users": "User suchen...",
         "msg_loading": "Lade...",
-        "nofav_msg" : "Keine Favorites gespeichert.",
+        "nofav_msg": "Keine Favorites gespeichert.",
         "msg_no_joined": "Du hast noch keine Events gejoined.",
         "msg_no_favs": "Keine Favorites gespeichert.",
         "confirm_delete_account": "Willst du deinen Account wirklich löschen?",
@@ -232,6 +239,13 @@ const translations = {
         "btn_show_map": "Show on map",
         "no_events_cat": "No events found in this category.",
         "error_fetch": "Error fetching events.",
+        "search_results_for": "Results for \"{term}\"",
+        "search_loading": "Search in progress...",
+        "error_search": "Error during search.",
+        "loading_events": "Loading events...",
+        "no_events_cat": "No events found in this category.",
+        "error_fetch": "Error fetching events.",
+        "no_results": "No events found.",
         //              --- eventPage ---
         "event_details_title": "JoinApp - Event Details",
         "loading_details": "Loading event details...",
@@ -359,7 +373,7 @@ const translations = {
         "confirm_delete_account": "Do you really want to delete your account?",
         "success_username_saved": "Username saved ✅",
         "success_password_saved": "Password saved ✅",
-        "nofav_msg" : "No favorites saved.",
+        "nofav_msg": "No favorites saved.",
         "btn_view_details": "View details →"
     }
 };
