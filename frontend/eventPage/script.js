@@ -98,7 +98,7 @@ async function renderEventDetails(event) {
     const isJoinedServer = await isUserParticipant(event.id);
     const isJoinedLocal = localStorage.getItem(joinKey) === '1';
 
-    const isJoined = isJoinedLocal || isJoinedServer;
+    const isJoined = isJoinedServer;
     setJoinButtonUI(joinBtn, isJoined);
 
   }
