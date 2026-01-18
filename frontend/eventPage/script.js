@@ -151,7 +151,7 @@ function exportToIcs(event) {
 
   const veventBlocks = events.map(event => {
     const startTime = formatCalDate(event.event_date);
-    const endDate = new Date(new Date(event.event_date).getTime() + 2 * 60 * 60 * 1000);
+    const endDate = new Date(new Date(event.event_date).getTime() + (event.duration * 60 * 1000));
     const endTime = formatCalDate(endDate);
 
     return [
