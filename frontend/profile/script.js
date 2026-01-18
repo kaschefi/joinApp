@@ -279,10 +279,19 @@ function wireAdminUserButtons(container) {
     btn.addEventListener('click', async () => {
       const action = btn.getAttribute('data-action');
       const id = btn.getAttribute('data-id');
+      const username = btn.closest('.item').querySelector('.title').textContent;
+
+      // Confirmation Logic
+      const message = action === 'block' 
+        ? `Bist du sicher, dass du "${username}" sperren möchtest?` 
+        : `Möchtest du "${username}" wieder freischalten?`;
+
+      if (!confirm(message)) return; // Stop if the user clicks "Cancel"
 
       try {
         if (action === 'block') await apiSend(`/users/${id}/block`, 'PUT');
         if (action === 'unblock') await apiSend(`/users/${id}/unblock`, 'PUT');
+        // Refresh the list to show updated status
         await loadAdminUsers();
       } catch (err) {
         alert(`Fehler: ${err.message}`);

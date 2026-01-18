@@ -42,7 +42,7 @@ async function sendTicketEmail(receiverEmail, eventTitle, userFirstname, eventDa
             </div>`
     };
     try {
-        await transporter.sendMail(mailOptions);
+        //await transporter.sendMail(mailOptions);
         console.log(` Ticket sent to ${receiverEmail}`);
     } catch (error) {
         console.error(` Error sending ticket to ${receiverEmail}:`, error.message);
@@ -66,7 +66,7 @@ async function sendCancelationEmail(receiverEmail, eventTitle, userFirstname) {
             </div>`
     };
     try {
-        const info = await transporter.sendMail(mailOptions);
+        //const info = await transporter.sendMail(mailOptions);
         console.log(` Cancellation sent to ${receiverEmail}`);
         return info;
     } catch (error) {
@@ -91,7 +91,7 @@ async function sendBlockAccountEmail(receiverEmail, userFirstname) {
         `
     };
     try {
-        const info = await transporter.sendMail(mailOptions);
+        //const info = await transporter.sendMail(mailOptions);
         console.log(' Block Email sent successfully!');
         return info;
     } catch (error) {

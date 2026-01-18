@@ -375,7 +375,7 @@
 
 /* Primary State: JOIN */
 .state-join {
-    width: 100%;
+    width: 100% !important;
     margin: 0px 10px;
     background: var(--primary-color);
     color: white;
