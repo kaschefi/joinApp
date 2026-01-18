@@ -56,24 +56,34 @@ function createEventCard(event) {
   deleteIcon.style.height = '20px';
   deleteBtn.appendChild(deleteIcon);
 
-  deleteBtn.addEventListener('click', async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+deleteBtn.addEventListener('click', async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
 
-    const user = getCurrentUser();
-    if (!user || user.role !== 'ADMIN') return;
+  const user = getCurrentUser();
+  const isOwn = user && String(user.id) === String(event.organizer_id);
+  const isAdmin = user && user.role === 'ADMIN';
 
-    const confirmed = confirm('Event wirklich löschen?');
-    if (!confirmed) return;
+  if (!user || (!isAdmin && !isOwn)) {
+    alert('Du hast keine Berechtigung, dieses Event zu löschen.');
+    return;
+  }
 
-    const response = await fetch(`/events/${event.id}`, {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId: user.id })
-    });
+  const confirmed = confirm('Event wirklich löschen?');
+  if (!confirmed) return;
 
-    if (response.ok) loadEvents();
+  const response = await fetch(`/events/${event.id}`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userId: user.id })
   });
+
+  if (response.ok) {
+    loadEvents();
+  } else {
+    alert('Fehler beim Löschen des Events.');
+  }
+});
 
 
   const favBtn = document.createElement('button');

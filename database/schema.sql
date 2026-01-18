@@ -1,4 +1,3 @@
--- schema.sql (dein Inhalt)
 DROP TABLE IF EXISTS favorites;
 DROP TABLE IF EXISTS chat_messages;
 DROP TABLE IF EXISTS participations;
