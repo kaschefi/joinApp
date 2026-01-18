@@ -154,6 +154,7 @@ function createEventCard(event) {
     header.appendChild(icon);
     header.appendChild(badge);
   */
+
   // BODY
   const body = document.createElement('div');
   body.className = 'event-body';
@@ -225,7 +226,7 @@ function createEventCard(event) {
   actions.className = 'event-actions';
 
 
-//Details Button
+  //Details Button
   const detailsButton = document.createElement('button');
   detailsButton.type = 'button';
   detailsButton.className = 'btn-primary btn-details';

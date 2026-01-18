@@ -664,6 +664,6 @@ main section{padding:54px 0;}
   .hero-content h1{font-size:34px}
   .event-grid{grid-template-columns:1fr}
 
-  /* nur "Registrieren" ausblenden (optional) */
+  
   #signup-link{display:none;}
 }
