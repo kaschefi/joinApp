@@ -68,48 +68,72 @@ function formatCalDate(dateInput) {
   return date.toISOString().replace(/-|:|\.\d+/g, "");
 }
 
-function exportToIcs(events) {
 
-  //  Map through each event to create individual VEVENT blocks
+function exportToIcs(input) {
+  // Ensuring we have an array (handles single event or list of events)
+  const events = Array.isArray(input) ? input : [input];
+  if (events.length === 0) return;
+
+  //  Helper to escape characters that break .ics files
+  const escapeICA = (str) => {
+    return String(str || '')
+      .replace(/[\\;,]/g, (match) => `\\${match}`) // Escape \, ; and ,
+      .replace(/(?:\r\n|\r|\n)/g, '\\n');        // Escape newlines
+  };
+
+  // Map through each event to create individual VEVENT blocks
   const veventBlocks = events.map(event => {
     const startTime = formatCalDate(event.event_date);
-
-    // Set end time to 2 hours after start by default
-    const endDate = new Date(new Date(event.event_date).getTime() + 2 * 60 * 60 * 1000);
+    
+    // Calculate end time (use event.duration or default to 120 mins)
+    const durationMinutes = event.duration || 120;
+    const endDate = new Date(new Date(event.event_date).getTime() + (durationMinutes * 60 * 1000));
     const endTime = formatCalDate(endDate);
+
+    // Create a unique ID for this specific export
+    const uid = `${event.id}-${new Date(event.event_date).getTime()}@joinapp.com`;
 
     return [
       "BEGIN:VEVENT",
-      `UID:${event.id}@joinapp.com`,
+      `UID:${uid}`,
       `DTSTAMP:${formatCalDate(new Date())}`,
       `DTSTART:${startTime}`,
       `DTEND:${endTime}`,
-      `SUMMARY:${event.title}`,
-      `DESCRIPTION:${event.description || 'No description provided.'}`,
-      `LOCATION:${event.location || 'No location provided'}`,
+      `SUMMARY:${escapeICA(event.title)}`,
+      `DESCRIPTION:${escapeICA(event.description || 'No description provided.')}`,
+      `LOCATION:${escapeICA(event.location || 'No location provided')}`,
+      "STATUS:CONFIRMED",
+      "SEQUENCE:0",
       "END:VEVENT"
     ].join("\r\n");
   }).join("\r\n");
 
-  // Wrap all blocks in a single VCALENDAR container
+  //  Wrap in VCALENDAR container with proper metadata
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//JoinApp//Event Export//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
     veventBlocks,
     "END:VCALENDAR"
   ].join("\r\n");
 
-  // Create the download link (Same as before)
+  // Create and trigger download
   const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
-
   const link = document.createElement("a");
+  
   link.href = url;
-  link.download = `all_events_${new Date().getTime()}.ics`; // Generic name for multiple events
+  link.download = events.length === 1 
+    ? `event_${events[0].id}.ics` 
+    : `joined_events_${Date.now()}.ics`;
+    
+  document.body.appendChild(link); // Required for some browsers
   link.click();
-
+  
   // Cleanup
+  document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
 
@@ -146,8 +170,8 @@ async function addFavorite(eventId, userId) {
   return data;
 }
 async function deleteFavorite(eventId, userId) {
-    const confirmed = confirm('Möchtest du dieses Event wirklich aus deiner Favoritenliste entfernen?');
-    if (!confirmed) return;
+  const confirmed = confirm('Möchtest du dieses Event wirklich aus deiner Favoritenliste entfernen?');
+  if (!confirmed) return;
   const token = getToken();
   const res = await fetch(`/users/${userId}/${eventId}/favorites`, {
     method: 'DELETE',
@@ -159,7 +183,7 @@ async function deleteFavorite(eventId, userId) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-  localStorage.removeItem(`joinapp.fav.${eventId}`); 
+  localStorage.removeItem(`joinapp.fav.${eventId}`);
   localStorage.removeItem(`joinapp.fav.${userId}.${eventId}`);
   return data;
 }
@@ -433,6 +457,8 @@ async function loadProfile() {
     $('joined-list').innerHTML = (!joined || joined.length === 0)
       ? `<p class="muted">Du hast noch keine Events gejoined.</p>`
       : joined.map(e => eventItemHtml(e, false)).join('');
+    const exportCalendarBtn = document.getElementById('export-cal');
+    exportCalendarBtn.addEventListener('click', () => exportToIcs(joined));
   }
 
   // Favs

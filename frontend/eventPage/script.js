@@ -130,7 +130,7 @@ async function handleJoinClick(event) {
     const key = `joinapp.join.${user.id}.${event.id}`;
     const isJoinedServer = await isUserParticipant(event.id);
     const isJoinedLocal = localStorage.getItem(key) === '1';
-    const currentlyJoined = isJoinedLocal || isJoinedServer;
+    const currentlyJoined =isJoinedServer;
     const url = currentlyJoined ? `/events/${event.id}/cancel` : `/events/${event.id}/join`;
 
     try {
