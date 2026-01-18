@@ -17,7 +17,7 @@ DB_HOST=localhost
 DB_PORT=5432
 DB_NAME= name of your db
 EMAIL_USER=email address of you email account that sends the info to users
-EMAIL_PASS=app password that you can find in your email settings
+EMAIL_PASS= open account manangement and search for app passwords genrate a new password it should be a 12 letter password
 JWT_SECRET= a random hash you can generate 
 
 

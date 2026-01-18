@@ -163,7 +163,7 @@ class EventService {
 
       if (event.title.toLowerCase().includes(keyword) ||
         event.description.toLowerCase().includes(keyword) ||
-        event.organizer_name.toLowerCase().includes(keyword)) {
+        event.tags.toLowerCase().includes(keyword)) {
         result.push(event);
       }
     }
