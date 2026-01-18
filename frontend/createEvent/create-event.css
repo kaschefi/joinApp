@@ -71,6 +71,7 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
+  resize: none;
   padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: 12px;

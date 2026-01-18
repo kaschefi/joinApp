@@ -145,6 +145,8 @@ async function loadMessages(eventId, force = false) {
 }
 
 async function deleteMessage(eventId, messageId) {
+  const confirmed = confirm('Möchtest du diese Nachricht wirklich löschen?');
+    if (!confirmed) return;
   try {
     const response = await fetch(`/events/${eventId}/chatRoom`, {
       method: 'DELETE',
