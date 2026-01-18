@@ -59,6 +59,7 @@ const translations = {
         "no_events_cat": "Keine Events in dieser Kategorie gefunden.",
         "error_fetch": "Fehler beim Abrufen der Events.",
         "no_results": "Keine Events gefunden.",
+        "show-event": "event öffnen",
         //              --- eventPage ---
         "event_details_title": "JoinApp - Event Details",
         "loading_details": "Lade Event-Details...",
@@ -246,6 +247,7 @@ const translations = {
         "no_events_cat": "No events found in this category.",
         "error_fetch": "Error fetching events.",
         "no_results": "No events found.",
+        "show-event": "show event",
         //              --- eventPage ---
         "event_details_title": "JoinApp - Event Details",
         "loading_details": "Loading event details...",
@@ -410,8 +412,8 @@ window.applyTranslations = () => {
 
     document.querySelectorAll('[data-i18n-tooltip]').forEach(el => {
         const key = el.getAttribute('data-i18n-tooltip');
-        if (langData[key]) {
-            el.setAttribute('data-tooltip', langData[key]);
+        if (translations[lang][key]) {
+            el.setAttribute('data-tooltip', translations[lang][key]);
         }
     });
 };

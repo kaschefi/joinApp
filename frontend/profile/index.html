@@ -22,27 +22,27 @@
       </a>
 
       <nav class="nav-links">
-        <a href="/#events">Events</a>
-        <a href="/all-events">Alle Events</a>
-        <a href="/create-event" id="create-event-link">Event erstellen</a>
-        <a href="/profile" id="profile-link" style="display:none;">Profil</a>
+        <a href="/#events" data-i18n="nav_events">Events</a>
+        <a href="/all-events" data-i18n="nav_all_events">Alle Events</a>
+        <a href="/create-event" id="create-event-link" data-i18n="nav_create_event">Event erstellen</a>
+        <a href="/profile" id="profile-link" style="display:none;" data-i18n="nav_profile"></a>
       </nav>
 
-            <div class="nav-actions">
-                <div class="lang-switcher">
-                    <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
-                    <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
-                </div>
-                <span id="user-greeting" class="user-greeting" style="display:none;"></span>
-                <div id="user-menu-container" class="dropdown" style="display:none;">
-                    <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
-                        <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
-                    <div class="dropdown-content" id="user-dropdown">
-                        <hr class="dropdown-divider">
-                        <a href="#" id="logout-link-new">Logout</a>
-                    </div>
-                </div>
-            </div>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button onclick="localStorage.setItem('joinapp_lang', 'de'); location.reload();">DE</button>
+          <button onclick="localStorage.setItem('joinapp_lang', 'en'); location.reload();">EN</button>
+        </div>
+        <span id="user-greeting" class="user-greeting" style="display:none;"></span>
+        <div id="user-menu-container" class="dropdown" style="display:none;">
+          <button class="dropdown-trigger" id="dropdown-btn" aria-label="User Menu">
+            <img src="../assets/icons/account.svg" alt="User Icon" class="nav-icon" /> </button>
+          <div class="dropdown-content" id="user-dropdown">
+            <hr class="dropdown-divider">
+            <a href="#" id="logout-link-new">Logout</a>
+          </div>
+        </div>
+      </div>
   </header>
 
   <main class="profile-main">
@@ -83,13 +83,11 @@
           <p class="hint" id="msg-password"></p>
         </form>
 
-        <!-- ✅ ADMIN REPORTS BLOCK: direkt unter Passwort ändern -->
         <div class="divider" id="admin-reports-divider" style="display:none;"></div>
 
         <section id="admin-reports-block" style="display:none;">
           <div class="row">
             <h2>Reports</h2>
-            <button class="btn-outline small" id="reload-reports" type="button">Neu laden</button>
           </div>
 
           <div id="reports-list" class="list scrollable">
@@ -132,7 +130,7 @@
 
           <div class="divider"></div>
 
-          <h3>Statistics</h3>
+          <h3 >Statistics</h3>
           <div class="info-grid" id="admin-stats">
             <p class="muted">Lade…</p>
           </div>

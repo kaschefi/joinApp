@@ -151,7 +151,7 @@ function eventItemHtml(e) {
       <div class="actions">
         <a class="btn-primary btn-details" id="event-btn" href="/event?id=${e.id}">
           <span class="details-icon-wrap" aria-hidden="true"></span>
-          <span>Öffnen</span>
+          <span>${window.i18n('show-event')}</span>
         </a>
       </div>
     </div>
@@ -178,7 +178,7 @@ function renderReportItem(r) {
         <span>Reporter ID: ${r.reporter_id}</span>
         <button type="button" class="btn-primary btn-show-event" data-id="${r.event_id}">
           <span class="details-icon-wrap" aria-hidden="true"></span>
-          <span>show event</span>
+          <span>${window.i18n('show-event')}</span>
         </button>
       </div>
     </div>
