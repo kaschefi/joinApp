@@ -35,7 +35,6 @@ async function signup(body) {
   const existingEmail = await userRepo.findByEmail(email);
   if (existingEmail) throw httpError(409, 'Email already exists.');
 
-  // optional: blacklist email (if you use it)
   // const isBlacklisted = await userRepo.isEmailBlacklisted(email);
   // if (isBlacklisted) throw httpError(403, 'This email is blocked.');
 
