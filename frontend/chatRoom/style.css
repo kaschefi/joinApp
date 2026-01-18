@@ -59,7 +59,20 @@ main {
     flex-direction: column;
     overflow: hidden;
 }
-
+#event-p {
+    /* Absolute positioning removes it from the flex "line" */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    /* Styling */
+    color: white !important;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 0;
+    white-space: nowrap; /* Keeps title on one line */
+    z-index: 5; /* Ensures it stays above background but below dropdowns */
+}
 /* --- Messages Area --- */
 #messages-area {
     flex-grow: 1;

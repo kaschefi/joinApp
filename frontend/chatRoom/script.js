@@ -182,8 +182,13 @@ async function editMessage(eventId, messageId, newContent) {
     console.error(err);
   }
 }
-document.addEventListener('DOMContentLoaded', () => {
-  //  1) Auth Check: Chat nur wenn eingeloggt
+async function getEventTitle(eventId) {
+  const response = await fetch(`/events/${eventId}`); 
+  const event = await response.json(); 
+  return event.title; 
+}
+document.addEventListener('DOMContentLoaded', async () => {
+
   const user = getCurrentUser();
   if (!user) {
     alert('Bitte logge dich ein, um den Chat zu verwenden.');
@@ -191,21 +196,23 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  // 2) Event ID holen
   const urlParams = new URLSearchParams(window.location.search);
   const eventId = urlParams.get('eventId');
 
+const eventTitle = await getEventTitle(eventId); 
+
+  const eventP = document.getElementById('event-p');
+  if (eventP) {
+    eventP.textContent = `${eventTitle}`;
+  }
   if (!eventId) {
     const messagesArea = document.getElementById('messages-area');
     if (messagesArea) messagesArea.textContent = 'Error: No Event ID provided.';
     return;
   }
-
-  // 3) Initial load + polling
   loadChatRoom(eventId);
   setInterval(() => loadMessages(eventId), 3000);
 
-  // 4) Send Button + Enter
   const sendButton = document.getElementById('send-button');
   const messageInput = document.getElementById('message-input');
 
@@ -213,7 +220,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentUser = getCurrentUser();
     const text = messageInput.value.trim();
 
-    //  nochmal Schutz
     if (!currentUser) {
       alert('Bitte logge dich ein, um Nachrichten zu senden.');
       window.location.href = '/login';
