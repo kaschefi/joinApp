@@ -163,42 +163,71 @@ async function handleJoinClick(event) {
   }
 }
 
-function exportToIcs(event) {
-  // Wrap single event in array because your function uses .map()
-  const events = Array.isArray(event) ? event : [event];
+function exportToIcs(input) {
+  // Ensuring we have an array (handles single event or list of events)
+  const events = Array.isArray(input) ? input : [input];
+  if (events.length === 0) return;
 
+  //  Helper to escape characters that break .ics files
+  const escapeICA = (str) => {
+    return String(str || '')
+      .replace(/[\\;,]/g, (match) => `\\${match}`) // Escape \, ; and ,
+      .replace(/(?:\r\n|\r|\n)/g, '\\n');        // Escape newlines
+  };
+
+  // Map through each event to create individual VEVENT blocks
   const veventBlocks = events.map(event => {
     const startTime = formatCalDate(event.event_date);
-    const endDate = new Date(new Date(event.event_date).getTime() + (event.duration * 60 * 1000));
+    
+    // Calculate end time (use event.duration or default to 120 mins)
+    const durationMinutes = event.duration || 120;
+    const endDate = new Date(new Date(event.event_date).getTime() + (durationMinutes * 60 * 1000));
     const endTime = formatCalDate(endDate);
+
+    // Create a unique ID for this specific export
+    const uid = `${event.id}-${new Date(event.event_date).getTime()}@joinapp.com`;
 
     return [
       "BEGIN:VEVENT",
-      `UID:${event.id}@joinapp.com`,
+      `UID:${uid}`,
       `DTSTAMP:${formatCalDate(new Date())}`,
       `DTSTART:${startTime}`,
       `DTEND:${endTime}`,
-      `SUMMARY:${event.title}`,
-      `DESCRIPTION:${event.description || 'No description provided.'}`,
-      `LOCATION:${event.location || 'No location provided'}`,
+      `SUMMARY:${escapeICA(event.title)}`,
+      `DESCRIPTION:${escapeICA(event.description || 'No description provided.')}`,
+      `LOCATION:${escapeICA(event.location || 'No location provided')}`,
+      "STATUS:CONFIRMED",
+      "SEQUENCE:0",
       "END:VEVENT"
     ].join("\r\n");
   }).join("\r\n");
 
+  //  Wrap in VCALENDAR container with proper metadata
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//JoinApp//Event Export//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
     veventBlocks,
     "END:VCALENDAR"
   ].join("\r\n");
 
+  // Create and trigger download
   const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+  
   link.href = url;
-  link.download = `event_${event.id}.ics`;
+  link.download = events.length === 1 
+    ? `event_${events[0].id}.ics` 
+    : `joined_events_${Date.now()}.ics`;
+    
+  document.body.appendChild(link); // Required for some browsers
   link.click();
+  
+  // Cleanup
+  document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
 
@@ -213,11 +242,40 @@ function isEventClose(event) {
   return diff > 0 && diff <= 3600000;
 }
 
-function openInGoogleCalendar(event) {
-    const start = formatCalDate(event.event_date);
-    const end = formatCalDate(new Date(new Date(event.event_date).getTime() + (event.duration * 60 * 1000)));
+function formatGoogleDate(dateInput) {
+  const date = new Date(dateInput);
+  
+  // Extract parts manually to avoid the 'Z' from .toISOString()
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  const h = String(date.getUTCHours()).padStart(2, '0');
+  const min = String(date.getUTCMinutes()).padStart(2, '0');
+  const s = String(date.getUTCSeconds()).padStart(2, '0');
 
-    const url = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${start}/${end}&details=${encodeURIComponent(event.description || '')}&location=${encodeURIComponent(event.location)}`;
+  return `${y}${m}${d}T${h}${min}${s}Z`; // Google handles UTC best with a 'Z' at the end of the whole range
+}
+
+function openInGoogleCalendar(event) {
+    // 1. Format dates correctly for URL
+    const start = formatGoogleDate(event.event_date);
+    const durationMs = (event.duration || 120) * 60 * 1000;
+    const end = formatGoogleDate(new Date(new Date(event.event_date).getTime() + durationMs));
+
+    // 2. Build the URL
+    // Note: The 'dates' parameter is Start/End
+    const baseUrl = "https://calendar.google.com/calendar/render";
+    const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: event.title,
+        dates: `${start}/${end}`, // Format: YYYYMMDDTHHMMSSZ/YYYYMMDDTHHMMSSZ
+        details: event.description || 'No description provided.',
+        location: event.location || '',
+        sf: 'true',
+        output: 'xml'
+    });
+
+    const url = `${baseUrl}?${params.toString()}`;
 
     window.open(url, '_blank');
 }
