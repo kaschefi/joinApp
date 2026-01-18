@@ -97,13 +97,17 @@ function eventItemHtml(e) {
         <span>👥 ${e.current_participants ?? 0}/${e.max_participants ?? '-'}</span>
       </div>
       <div class="actions">
-        <a class="btn-outline small" href="/event?id=${e.id}">Öffnen</a>
+        <a class="btn-primary btn-details" id="event-btn" href="/event?id=${e.id}">
+          <span class="details-icon-wrap" aria-hidden="true"></span>
+          <span>Öffnen</span>
+        </a>
       </div>
     </div>
   `;
 }
 
 // --- REPORTS ---
+
 function renderReportItem(r) {
   const eventTitle = r.event_title ?? `Event #${r.event_id ?? '–'}`;
   const reporter = r.reporter_username ?? `User #${r.reporter_id ?? '–'}`;
@@ -114,61 +118,74 @@ function renderReportItem(r) {
     <div class="item">
       <div class="item-top">
         <div class="title">${eventTitle}</div>
-        <div class="pill">Report</div>
       </div>
       <div class="meta">
-        <span>👤 ${reporter}</span>
-        <span>📅 ${date}</span>
+        <span> ${text}</span>
       </div>
       <div class="meta">
-        <span>📝 ${text}</span>
+        <span>Reporter ID: ${r.reporter_id}</span>
+        <button type="button" class="btn-primary btn-show-event" data-id="${r.event_id}">
+          <span class="details-icon-wrap" aria-hidden="true"></span>
+          <span>show event</span>
+        </button>
       </div>
     </div>
   `;
 }
+function wireReportButtons(container) {
+  // Use the class name from the HTML above
+  container.querySelectorAll('.btn-show-event').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const eventId = btn.getAttribute('data-id');
+      // This will redirect to the event page with the correct ID
+      window.location.href = `/event?id=${eventId}`;
+    });
+  });
+}
 async function loadReports() {
-    const token = localStorage.getItem('joinapp_token');
+  const token = localStorage.getItem('joinapp_token');
 
-    try {
-        const response = await fetch('/events/reports', {
-            method: 'GET',
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Content-Type': 'application/json'
-            }
-        });
+  try {
+    const response = await fetch('/events/reports', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
 
-        if (!response.ok) {
-            const data = await response.json().catch(() => ({}));
-            if (response.status === 403) throw new Error("Zugriff verweigert: Nur Admins!");
-            throw new Error(data.error || "Fehler beim Laden der Meldungen.");
-        }
-
-        // IMPORTANT: Return the data so loadAdminReports can use it!
-        return await response.json(); 
-
-    } catch (error) {
-        console.error("Report Error:", error);
-        showError(error.message);
-        return []; // Return empty array on error to prevent map() crashes
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 403) throw new Error("Zugriff verweigert: Nur Admins!");
+      throw new Error(data.error || "Fehler beim Laden der Meldungen.");
     }
+
+    // IMPORTANT: Return the data so loadAdminReports can use it!
+    return await response.json();
+
+  } catch (error) {
+    console.error("Report Error:", error);
+    showError(error.message);
+    return []; // Return empty array on error to prevent map() crashes
+  }
 }
 async function loadAdminReports() {
-    const box = $('reports-list');
-    if (!box) return;
+  const box = $('reports-list');
+  if (!box) return;
 
-    box.innerHTML = `<p class="muted">Lade…</p>`;
-    
-    // Now this will actually contain the data
-    const reports = await loadReports();
+  box.innerHTML = `<p class="muted">Lade…</p>`;
 
-    if (!Array.isArray(reports) || reports.length === 0) {
-        box.innerHTML = `<p class="muted">Keine Reports vorhanden.</p>`;
-        return;
-    }
+  // Now this will actually contain the data
+  const reports = await loadReports();
 
-    // Render the items
-    box.innerHTML = reports.map(renderReportItem).join('');
+  if (!Array.isArray(reports) || reports.length === 0) {
+    box.innerHTML = `<p class="muted">Keine Reports vorhanden.</p>`;
+    return;
+  }
+
+  // Render the items
+  box.innerHTML = reports.map(renderReportItem).join('');
+  wireReportButtons(box);
 }
 
 // --- ADMIN USERS ---

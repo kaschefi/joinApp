@@ -103,11 +103,12 @@
         <section class="card">
           <div class="row">
             <h2 data-i18n="h2_joined_events">Joined Events</h2>
-            <button class="btn-outline" id="export-cal">
+            <button class="btn-outline" id="export-cal" data-tooltip="Click to export to calendar"
+              data-i18n-tooltip="tooltip_export_cal">
               <img class="cal-img" src="../assets/icons/calendar.svg">
             </button>
           </div>
-          <div id="joined-list" class="list">
+          <div id="joined-list" class="list scrollable">
             <p class="muted">Lade…</p>
           </div>
         </section>
@@ -117,7 +118,7 @@
             <h2>Favorites</h2>
             <button class="btn-outline small" id="reload-favs" type="button">Neu laden</button>
           </div>
-          <div id="fav-list" class="list">
+          <div id="fav-list" class="list scrollable">
             <p class="muted">Lade…</p>
           </div>
         </section>
@@ -136,11 +137,10 @@
 
           <h3>Users</h3>
 
-          <input id="admin-user-search" class="input" type="text"
-            placeholder="User suchen (Username / Email / ID)…"
+          <input id="admin-user-search" class="input" type="text" placeholder="User suchen (Username / Email / ID)…"
             data-i18n-placeholder="placeholder_search_users" />
 
-          <div class="list" id="admin-users">
+          <div class="list scrollable" id="admin-users">
             <p class="muted">Lade…</p>
           </div>
         </section>

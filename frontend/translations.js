@@ -86,6 +86,7 @@ const translations = {
         "btn_report": "melden",
         //          --- Auth ---
         "auth_title": "JoinApp - Login & Registrierung",
+        "tooltip_export_cal": "Klicken zum Kalender-Export",
         "tab_login": "Login",
         "tab_signup": "Registrieren",
         "login_welcome": "Willkommen zurück!",
@@ -310,6 +311,7 @@ const translations = {
         "placeholder_tags": "e.g. Volleyball, Outdoor, ...",
         "tags_help": "Only one word per tag allowed!",
         "label_zip_city": "ZIP & City",
+        "tooltip_export_cal": "Click to export to calendar",
         "placeholder_city": "1234 City",
         "label_address": "Street & House Number",
         "label_date": "Date",
@@ -390,6 +392,13 @@ window.applyTranslations = () => {
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         if (translations[lang][key]) el.placeholder = translations[lang][key];
+    });
+
+    document.querySelectorAll('[data-i18n-tooltip]').forEach(el => {
+        const key = el.getAttribute('data-i18n-tooltip');
+        if (langData[key]) {
+            el.setAttribute('data-tooltip', langData[key]);
+        }
     });
 };
 

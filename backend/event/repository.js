@@ -254,6 +254,7 @@ async function getAllReportsWithEvents() {
       r.report_text, 
       r.event_id,
       r.sent_at,
+      r.reporter_id,
       e.title AS event_title, 
       e.location, 
       e.event_date
