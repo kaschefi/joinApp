@@ -72,7 +72,7 @@ app.use('/events', eventController);
 app.use('/api/events', eventController);
 
 // * * * * * means every minute
-
+/*
 cron.schedule('* * * * *', async () => {
   console.log('--- Checking for upcoming events ---');
   try {
@@ -81,7 +81,7 @@ cron.schedule('* * * * *', async () => {
     console.error('Error in Ticket Cron Job:', err);
   }
 });
-
+*/
 
 app.listen(PORT, () => {
   console.log(`Server is running at http://localhost:${PORT}`);

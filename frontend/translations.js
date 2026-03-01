@@ -10,6 +10,7 @@ const translations = {
         "nav_login": "Login",
         "nav_signup": "Registrieren",
         "nav_logout": "Logout",
+        "nav_map": "Karte",
         "nav_hello": "Hallo, {username}!",
 
         "hero_title": "Finde Events.<br />Triff Menschen.<br />Erlebe mehr.",
@@ -198,6 +199,7 @@ const translations = {
         "nav_login": "Login",
         "nav_signup": "Sign Up",
         "nav_logout": "Logout",
+        "nav_map": "Map View",
         "nav_hello": "Hello, {username}!",
 
         "hero_title": "Find Events.<br />Meet People.<br />Experience More.",

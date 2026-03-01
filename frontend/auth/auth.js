@@ -70,10 +70,10 @@ function saveSessionFromLoginResponse(data) {
 
   localStorage.setItem(STORAGE_KEY_TOKEN, data.token);
 
-  // ✅ 1) ID aus response versuchen
+  // 1) ID aus response versuchen
   let idRaw = data.id ?? data.userId ?? data.user_id;
 
-  // ✅ 2) falls nicht vorhanden: aus JWT payload lesen
+  // 2) falls nicht vorhanden: aus JWT payload lesen
   if (idRaw === undefined || idRaw === null) {
     const payload = decodeJwtPayload(data.token);
     idRaw = payload?.id ?? payload?.userId ?? payload?.user_id;

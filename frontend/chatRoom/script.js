@@ -37,7 +37,6 @@ async function loadMessages(eventId, force = false) {
 
   if (!messagesArea) return;
 
-  //Extra-Schutz: falls User doch nicht da ist
   if (!currentUser) {
     alert('Bitte logge dich ein, um den Chat zu verwenden.');
     window.location.href = '/login';

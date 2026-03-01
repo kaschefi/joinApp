@@ -82,49 +82,64 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Postcode Validation ---
-zipInput.addEventListener('input', (e) => {
+  zipInput.addEventListener('input', (e) => {
     const value = e.target.value.trim();
     const zipPart = value.split(' ')[0];
     const zipRegex = /^[0-9]{4}$/;
-    
+
     const parent = zipInput.closest('.form-group');
     const errorDisplay = parent.querySelector('.zip-error');
-    
-    if (zipPart.length > 0 && !zipRegex.test(zipPart)) {
-        parent.classList.add('has-error');
-        errorDisplay.innerText = "Ungültige PLZ (4 Ziffern nötig)";
-        errorDisplay.style.display = 'block';
-        errorDisplay.style.color = '#dc2626';
-    } else {
-        parent.classList.remove('has-error');
-        errorDisplay.style.display = 'none';
-    }
-});
 
-// Date & Time Validation
-function validateDate() {
+    if (zipPart.length > 0 && !zipRegex.test(zipPart)) {
+      parent.classList.add('has-error');
+      errorDisplay.innerText = "Ungültige PLZ (4 Ziffern nötig)";
+      errorDisplay.style.display = 'block';
+      errorDisplay.style.color = '#dc2626';
+    } else {
+      parent.classList.remove('has-error');
+      errorDisplay.style.display = 'none';
+    }
+  });
+
+  // Date & Time Validation and Flatpickr Initialization
+  if (typeof flatpickr !== 'undefined') {
+    flatpickr(dateInput, {
+      dateFormat: "Y-m-d",
+      minDate: "today",
+      onChange: validateDate
+    });
+    flatpickr(timeInput, {
+      enableTime: true,
+      noCalendar: true,
+      dateFormat: "H:i",
+      time_24hr: true
+    });
+  }
+
+  function validateDate() {
     const dateVal = dateInput.value;
-    
+
     if (!dateVal) return;
 
     const selectedDate = new Date(`${dateVal}`);
     const now = new Date();
-    
+    //now.setHours(0,0,0);
+
     const dateParent = dateInput.closest('.form-group');
     const dateError = dateParent.querySelector('.date-error');
 
     if (selectedDate <= now) {
-        dateParent.classList.add('has-error');
-        dateError.innerText = "Das Event muss in der Zukunft liegen.";
-        dateError.style.display = 'block';
-        dateError.style.color = '#dc2626';
+      dateParent.classList.add('has-error');
+      dateError.innerText = "Das Event muss in der Zukunft liegen.";
+      dateError.style.display = 'block';
+      dateError.style.color = '#dc2626';
     } else {
-        dateParent.classList.remove('has-error');
-        dateError.style.display = 'none';
+      dateParent.classList.remove('has-error');
+      dateError.style.display = 'none';
     }
-}
+  }
 
-dateInput.addEventListener('change', validateDate);
+  dateInput.addEventListener('change', validateDate);
 
   // Abbrechen Button
   if (cancelBtn) {
@@ -150,7 +165,7 @@ dateInput.addEventListener('change', validateDate);
 
     // Prüfen, ob mehr als ein Wort eingegeben wurde
     if (rawValue.includes(' ')) {
-      showTagError( window.i18n('tags_help'));
+      showTagError(window.i18n('tags_help'));
       return;
     }
 
